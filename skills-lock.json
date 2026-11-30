@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "accessibility": {
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github",
+      "skillPath": "skills/accessibility/SKILL.md",
+      "computedHash": "88c64dead9bb55925c7b983f5fd95cfecf30bd8c076fd384cdb17019d1becd87"
+    },
+    "honey-superpowers": {
+      "source": "Green-PT/honey-for-devs",
+      "sourceType": "github",
+      "skillPath": "skills/honey-superpowers/SKILL.md",
+      "computedHash": "ae9c2aecd7b2b97a65ae98eb2d96e03cf1634f0117c2e6892da6094bf0760899"
+    }
+  }
+}

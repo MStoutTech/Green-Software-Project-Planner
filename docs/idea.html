@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An overview of an MVP for planning sustainable AI and greener web projects.">
+  <title>Green Project Planner — MVP Overview</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20352d;
+      --muted: #64746c;
+      --paper: #f7f8f2;
+      --surface: #fff;
+      --green: #245c43;
+      --green-light: #e7f0e9;
+      --line: #e1e7df;
+      --amber: #f5edda;
+      --blue: #e8eff4;
+      --purple: #eeeaf5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--green); }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 58px 0 46px;
+      background: var(--green);
+      color: #fff;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #d3e6d7;
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 14px;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+
+    header .intro {
+      max-width: 720px;
+      margin-bottom: 0;
+      color: #e5eee7;
+      font-size: 1.1rem;
+    }
+
+    main { padding: 34px 0 64px; }
+
+    section { margin: 0 0 30px; }
+
+    .panel {
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .section-label {
+      margin-bottom: 8px;
+      color: var(--green);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .muted { color: var(--muted); }
+
+    .summary-grid, .principles, .columns, .card-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .summary-grid { grid-template-columns: repeat(3, 1fr); margin-top: 22px; }
+    .principles { grid-template-columns: repeat(3, 1fr); margin-top: 20px; }
+    .columns { grid-template-columns: repeat(4, 1fr); margin-top: 20px; }
+    .card-grid { grid-template-columns: repeat(2, 1fr); margin-top: 20px; }
+
+    .summary-item, .principle, .column, .example-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .summary-item { background: #fbfcf9; }
+    .summary-item strong { display: block; margin-bottom: 4px; }
+    .summary-item p, .principle p, .column p, .example-card p { margin-bottom: 0; }
+
+    .principle { background: var(--green-light); }
+    .principle .number {
+      display: inline-grid;
+      width: 27px;
+      height: 27px;
+      margin-bottom: 12px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .column { background: #fafbf8; }
+    .column:nth-child(2) { background: var(--amber); }
+    .column:nth-child(3) { background: var(--blue); }
+    .column:nth-child(4) { background: var(--purple); }
+
+    .stage {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .example-card { background: #fff; }
+    .example-card ul { margin: 12px 0 0; padding-left: 19px; }
+    .example-card li + li { margin-top: 5px; }
+
+    .resource {
+      display: inline-block;
+      margin: 4px 5px 0 0;
+      padding: 3px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f7f8f5;
+      color: #42584b;
+      font-size: .78rem;
+    }
+
+    .callout {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--green);
+      border-radius: 0 10px 10px 0;
+      background: #f0f5ef;
+    }
+
+    .callout p { margin-bottom: 0; }
+
+    .footer-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    @media (max-width: 760px) {
+      .summary-grid, .principles { grid-template-columns: 1fr; }
+      .columns { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1080px); }
+      header { padding: 42px 0 36px; }
+      .columns, .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">MVP concept · Product overview</p>
+      <h1>Plan projects with a lighter footprint.</h1>
+      <p class="intro">A simple kanban-style project planner that helps teams bring sustainable AI and green web practices into the work they already do—and find useful resources at every step.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" aria-labelledby="idea-title">
+      <p class="section-label">The idea</p>
+      <h2 id="idea-title">Make sustainability part of the project plan</h2>
+      <p class="muted">Teams often consider performance, energy use, and AI impact late in a project, if at all. This MVP adds practical sustainability actions to the familiar stages of planning and delivery. Each task can point to relevant tools and learning resources, while giving the team a place to track ownership and progress.</p>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <strong>Who it's for</strong>
+          <p class="muted">Small product and engineering teams planning a web product or AI-enabled feature.</p>
+        </div>
+        <div class="summary-item">
+          <strong>The problem</strong>
+          <p class="muted">Green practices are easy to overlook when they are not visible in everyday project workflows.</p>
+        </div>
+        <div class="summary-item">
+          <strong>The MVP</strong>
+          <p class="muted">One example project, a small set of actionable tasks, and suggested resources organized as a kanban board.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="approach-title">
+      <p class="section-label">Guiding approach</p>
+      <h2 id="approach-title">Useful actions, not another compliance checklist</h2>
+      <div class="principles">
+        <article class="principle">
+          <span class="number">1</span>
+          <h3>Start with the need</h3>
+          <p class="muted">Clarify the user problem and whether AI is needed before choosing a model or building a feature.</p>
+        </article>
+        <article class="principle">
+          <span class="number">2</span>
+          <h3>Make impact visible</h3>
+          <p class="muted">Include efficiency, energy, data, and performance considerations alongside normal project work.</p>
+        </article>
+        <article class="principle">
+          <span class="number">3</span>
+          <h3>Help teams take action</h3>
+          <p class="muted">Pair each practice with a concrete next step and a tool or resource to help complete it.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="workflow-title">
+      <p class="section-label">Illustrative board</p>
+      <h2 id="workflow-title">Example project: a neighborhood garden guide</h2>
+      <p class="muted">The sample project is a lightweight website that helps residents find local gardens and seasonal growing advice. These example columns show how sustainability actions could fit into a team's planning process; they are illustrative, not a working board.</p>
+
+      <div class="columns" aria-label="Example kanban stages">
+        <article class="column">
+          <span class="stage">Plan</span>
+          <h3>Define a useful, lean solution</h3>
+          <p class="muted">Agree on the user need, intended outcomes, and a simple baseline before adding features.</p>
+        </article>
+        <article class="column">
+          <span class="stage">Design</span>
+          <h3>Design for efficiency</h3>
+          <p class="muted">Keep pages, assets, data collection, and any AI interaction focused on what users need.</p>
+        </article>
+        <article class="column">
+          <span class="stage">Build</span>
+          <h3>Choose proportionate technology</h3>
+          <p class="muted">Use efficient implementation patterns and assess whether AI is appropriate for the task.</p>
+        </article>
+        <article class="column">
+          <span class="stage">Measure &amp; improve</span>
+          <h3>Check real-world impact</h3>
+          <p class="muted">Review performance and usage, then prioritize improvements based on evidence.</p>
+        </article>
+      </div>
+
+      <div class="card-grid">
+        <article class="example-card">
+          <span class="stage">Plan · Example task</span>
+          <h3>Write down the user need before considering AI</h3>
+          <p class="muted">Describe who needs growing advice, what they need to do, and whether a searchable guide is enough.</p>
+          <ul>
+            <li><strong>Track:</strong> owner, status, and a decision note</li>
+            <li><strong>Suggested resource:</strong> AI Need Finder</li>
+          </ul>
+          <span class="resource">Green Software Foundation</span>
+          <span class="resource">AI Need Finder</span>
+        </article>
+        <article class="example-card">
+          <span class="stage">Design · Example task</span>
+          <h3>Set a lightweight page-weight budget</h3>
+          <p class="muted">Choose a performance target and plan to avoid oversized images, unnecessary scripts, and excess data.</p>
+          <ul>
+            <li><strong>Track:</strong> target, owner, and review status</li>
+            <li><strong>Suggested resource:</strong> Website Carbon Calculator</li>
+          </ul>
+          <span class="resource">Website Carbon Calculator</span>
+          <span class="resource">Web sustainability guidelines</span>
+        </article>
+        <article class="example-card">
+          <span class="stage">Build · Example task</span>
+          <h3>Choose the simplest suitable advice feature</h3>
+          <p class="muted">Compare a curated content library with an AI option; if AI is justified, consider model size and request frequency.</p>
+          <ul>
+            <li><strong>Track:</strong> approach, rationale, and safeguards</li>
+            <li><strong>Suggested resource:</strong> model efficiency guidance</li>
+          </ul>
+          <span class="resource">ML.ENERGY</span>
+          <span class="resource">Green Software Patterns</span>
+        </article>
+        <article class="example-card">
+          <span class="stage">Measure &amp; improve · Example task</span>
+          <h3>Review performance and actual feature usage</h3>
+          <p class="muted">Check page performance and whether the feature helps residents; remove or improve work that adds cost without value.</p>
+          <ul>
+            <li><strong>Track:</strong> baseline, findings, and next action</li>
+            <li><strong>Suggested resource:</strong> Lighthouse</li>
+          </ul>
+          <span class="resource">Lighthouse</span>
+          <span class="resource">WebPageTest</span>
+        </article>
+      </div>
+      <p class="footer-note">Tool names are suggestions for the concept. The MVP can link to selected resources and let a team record progress without requiring a specific vendor or framework.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="scope-title">
+      <p class="section-label">MVP boundaries</p>
+      <h2 id="scope-title">Keep the first version focused</h2>
+      <p class="muted">The first release is intended to demonstrate a useful planning workflow: a single example project, a small set of sustainability-focused tasks, and resource suggestions attached to each step. A team should be able to understand the process and see what needs attention without learning a new methodology.</p>
+      <div class="callout">
+        <p><strong>Success looks like:</strong> a team can identify practical sustainability actions during planning, find a relevant resource for each action, and see which tasks are still in progress or complete.</p>
+      </div>
+      <p class="footer-note"><strong>Out of scope for this concept:</strong> live integrations, automated carbon accounting, AI model execution, team accounts, and a fully configurable project-management platform.</p>
+    </section>
+  </main>
+</body>
+</html>
