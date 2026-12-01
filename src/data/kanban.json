@@ -1,0 +1,1022 @@
+{
+  "source": "docs/kanban-categories.md",
+  "stages": [
+    {
+      "number": 1,
+      "title": "Ideation & Requirements",
+      "items": [
+        {
+          "id": "s1-1",
+          "stage": 1,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Score the request with RICE (Reach, Impact, Confidence, Effort) and attach the result"
+        },
+        {
+          "id": "s1-2",
+          "stage": 1,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Apply YAGNI: name the features deliberately not being built"
+        },
+        {
+          "id": "s1-3",
+          "stage": 1,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Answer three questions in writing: do we need it, do we need to build it or can it be sourced, does it need AI to build or to run"
+        },
+        {
+          "id": "s1-4",
+          "stage": 1,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Record the energy and security consequence of sourcing rather than building: third-party processing, encryption overhead, trust boundary"
+        },
+        {
+          "id": "s1-5",
+          "stage": 1,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Declare the measurement plan before design freezes — metric, baseline, target, tool, reporting destination"
+        },
+        {
+          "id": "s1-6",
+          "stage": 1,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Name the source of every emissions number: the measurement tool, the vendor disclosure or the model used (CO₂.js, SCI), and mark estimates as estimates"
+        },
+        {
+          "id": "s1-7",
+          "stage": 1,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Record the region and any published energy data for each service or supplier the numbers depend on"
+        },
+        {
+          "id": "s1-8",
+          "stage": 1,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Write down what data will not be collected"
+        },
+        {
+          "id": "s1-9",
+          "stage": 1,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Declare redundancy and availability targets as a deliberate energy cost, since replicas and failover draw power permanently"
+        },
+        {
+          "id": "s1-10",
+          "stage": 1,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "ai"
+          ],
+          "text": "`ai` — justification for a model at all; model card; where inference runs; prompt and data governance"
+        },
+        {
+          "id": "s1-11",
+          "stage": 1,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "auth"
+          ],
+          "text": "`auth` — retention schedule and the energy cost of encryption acknowledged as a trade-off"
+        },
+        {
+          "id": "s1-12",
+          "stage": 1,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "third-party"
+          ],
+          "text": "`third-party` — request region, energy data and procurement evidence from the vendor, and mark it verified or unverified"
+        },
+        {
+          "id": "s1-13",
+          "stage": 1,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "traffic"
+          ],
+          "text": "`traffic` — expected request volume and peak profile, which decides caching and hosting strategy"
+        },
+        {
+          "id": "s1-14",
+          "stage": 1,
+          "mark": "stretch",
+          "group": null,
+          "flags": [],
+          "text": "Set a carbon budget per user journey, or an SCI-style intensity target in gCO₂e per functional unit"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Architecture and technology selection",
+      "items": [
+        {
+          "id": "s2-1",
+          "stage": 2,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Choose serverless, managed service, container or self-hosted, and record the energy rationale"
+        },
+        {
+          "id": "s2-2",
+          "stage": 2,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Select the region closest to the user base and note its grid intensity if known"
+        },
+        {
+          "id": "s2-3",
+          "stage": 2,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Design stateless: no session affinity, idempotent handlers, retries that do not duplicate work"
+        },
+        {
+          "id": "s2-4",
+          "stage": 2,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Queue non-urgent processing off the request path"
+        },
+        {
+          "id": "s2-5",
+          "stage": 2,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Scale logical components independently rather than as one unit"
+        },
+        {
+          "id": "s2-6",
+          "stage": 2,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Define cache boundaries at design time: what is cached, where, for how long, invalidated how"
+        },
+        {
+          "id": "s2-7",
+          "stage": 2,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Add circuit breakers and backpressure so failure degrades instead of amplifying retries"
+        },
+        {
+          "id": "s2-8",
+          "stage": 2,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Map the data flow: what is stored, transmitted, duplicated and expired"
+        },
+        {
+          "id": "s2-9",
+          "stage": 2,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Budget dependencies: count them, inspect transitive weight, and check maintenance and release cadence so the stack runs for years rather than months"
+        },
+        {
+          "id": "s2-10",
+          "stage": 2,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Match instance and hardware type to measured load, not to peak-plus-headroom"
+        },
+        {
+          "id": "s2-11",
+          "stage": 2,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Record hosting region and any published PUE or energy figures for each chosen service"
+        },
+        {
+          "id": "s2-12",
+          "stage": 2,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "ai"
+          ],
+          "text": "`ai` — edge inference where latency and transport cost justify it; right-sized accelerators and instance types; on-demand execution instead of always-warm endpoints; orchestration capped to the minimum model calls; pre-trained models and transfer learning over training from scratch; efficient ML framework and inference runtime chosen explicitly; training and inference data stored in formats optimised for sequential read"
+        },
+        {
+          "id": "s2-13",
+          "stage": 2,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "k8s"
+          ],
+          "text": "`k8s` — autoscale on demand metrics such as queue depth or concurrency rather than CPU alone"
+        },
+        {
+          "id": "s2-14",
+          "stage": 2,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "data"
+          ],
+          "text": "`data` — storage format and compression chosen for read and write cost, with a TTL on every table"
+        },
+        {
+          "id": "s2-15",
+          "stage": 2,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "traffic"
+          ],
+          "text": "`traffic` — CDN and edge caching in the design; server-side rendering for high-traffic templates"
+        },
+        {
+          "id": "s2-16",
+          "stage": 2,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "ui"
+          ],
+          "text": "`ui` — framework weighed by bundle size and hydration cost, not familiarity"
+        },
+        {
+          "id": "s2-17",
+          "stage": 2,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "third-party"
+          ],
+          "text": "`third-party` — exit plan if the vendor disappears, changes terms or raises emissions"
+        },
+        {
+          "id": "s2-18",
+          "stage": 2,
+          "mark": "stretch",
+          "group": null,
+          "flags": [],
+          "text": "Carbon-aware routing between regions for batch or deferrable workloads"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Design",
+      "items": [
+        {
+          "id": "s3-1",
+          "stage": 3,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "System-first typography: limit families and weights, subset fonts, use the system stack where possible"
+        },
+        {
+          "id": "s3-2",
+          "stage": 3,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "SVG icons only — inline or sprite, never icon fonts; apply the icon practice below"
+        },
+        {
+          "id": "s3-3",
+          "stage": 3,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Dark mode shipped as a user preference, with any energy claim made only where it has been measured"
+        },
+        {
+          "id": "s3-4",
+          "stage": 3,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Lite or low-data mode"
+        },
+        {
+          "id": "s3-5",
+          "stage": 3,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Media policy fixed before components are built: modern formats (AVIF or WebP), responsive `srcset`, lazy by default, no GIF, no autoplay video"
+        },
+        {
+          "id": "s3-6",
+          "stage": 3,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Accessibility built into the component, not audited later: semantic markup, visible focus order, native controls over custom widgets, and respect for `prefers-reduced-motion`"
+        },
+        {
+          "id": "s3-7",
+          "stage": 3,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Page-weight and interaction budget set per template"
+        },
+        {
+          "id": "s3-8",
+          "stage": 3,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Copy edited for payload: shorter text, no duplicated wording, no decorative filler"
+        },
+        {
+          "id": "s3-9",
+          "stage": 3,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Specify behaviour for slow networks and low-end devices, not the designer's laptop"
+        },
+        {
+          "id": "s3-10",
+          "stage": 3,
+          "mark": "core",
+          "group": "SVG icon practice",
+          "flags": [],
+          "text": "Stroke-first: one stroked path using `stroke-width`, `stroke-linejoin` and `stroke-linecap`, rather than filled \"outline\" shapes that trace both sides of a line and duplicate the geometry"
+        },
+        {
+          "id": "s3-11",
+          "stage": 3,
+          "mark": "core",
+          "group": "SVG icon practice",
+          "flags": [],
+          "text": "Whole-number coordinates: no decimal places, except a single `.5` where the geometry genuinely requires it — excess precision adds bytes and forces renderer work that cannot improve accuracy"
+        },
+        {
+          "id": "s3-12",
+          "stage": 3,
+          "mark": "core",
+          "group": "SVG icon practice",
+          "flags": [],
+          "text": "Simpler paths: quadratic beziers where they fit, redundant points removed, and complex component shapes reused instead of redrawn where the transformation is simple"
+        },
+        {
+          "id": "s3-13",
+          "stage": 3,
+          "mark": "core",
+          "group": "SVG icon practice",
+          "flags": [],
+          "text": "Only visual attributes that affect appearance — no translate-by-zero, no baked-in rotation used once; accessibility attributes (`aria-label`, `title`, `role`) stay"
+        },
+        {
+          "id": "s3-14",
+          "stage": 3,
+          "mark": "core",
+          "group": "SVG icon practice",
+          "flags": [],
+          "text": "One grid and one viewBox across the whole set so icons align and scale predictably at small sizes and can be bulk-styled, packed and replaced without visual drift"
+        },
+        {
+          "id": "s3-15",
+          "stage": 3,
+          "mark": "if",
+          "group": "SVG icon practice",
+          "flags": [
+            "ui",
+            "traffic"
+          ],
+          "text": "`ui` `traffic` — sprite sheet: `<symbol>` definitions in one external file, cached once and reused across pages, instead of separate linked SVG image files downloaded per instance"
+        },
+        {
+          "id": "s3-16",
+          "stage": 3,
+          "mark": "if",
+          "group": "SVG icon practice",
+          "flags": [
+            "ui"
+          ],
+          "text": "`ui` — generate weight, colour and size variants from a single source so the set stays consistent and unique symbol IDs are not duplicated"
+        },
+        {
+          "id": "s3-17",
+          "stage": 3,
+          "mark": "stretch",
+          "group": "SVG icon practice",
+          "flags": [],
+          "text": "Use a set already built to these constraints — Susty Icons publishes an average of about 200 bytes per icon against sets that run to multiple kilobytes (the project's own figure; its formal test results were still pending)"
+        },
+        {
+          "id": "s3-18",
+          "stage": 3,
+          "mark": "if",
+          "group": "SVG icon practice",
+          "flags": [
+            "media"
+          ],
+          "text": "`media` — poster frames and captions instead of autoplay; bitrate ladder defined"
+        },
+        {
+          "id": "s3-19",
+          "stage": 3,
+          "mark": "if",
+          "group": "SVG icon practice",
+          "flags": [
+            "ui"
+          ],
+          "text": "`ui` — progressive enhancement for maps, charts and interactive widgets"
+        },
+        {
+          "id": "s3-20",
+          "stage": 3,
+          "mark": "if",
+          "group": "SVG icon practice",
+          "flags": [
+            "auth"
+          ],
+          "text": "`auth` — forms that avoid repeated submission and validation round trips"
+        },
+        {
+          "id": "s3-21",
+          "stage": 3,
+          "mark": "stretch",
+          "group": "SVG icon practice",
+          "flags": [],
+          "text": "A low-carbon mode that drops imagery and third-party scripts on request"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Development",
+      "items": [
+        {
+          "id": "s4-1",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "No work on the request path that can be deferred, cached or precomputed"
+        },
+        {
+          "id": "s4-2",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Flatten critical request chains; async network calls instead of synchronous blocking ones"
+        },
+        {
+          "id": "s4-3",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Set a request-count budget per page and per journey and audit against it"
+        },
+        {
+          "id": "s4-4",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Keep the DOM small and main-thread work low; animate with CSS transforms rather than JavaScript"
+        },
+        {
+          "id": "s4-5",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Remove unused CSS and JavaScript; tree-shake; delete dead components"
+        },
+        {
+          "id": "s4-6",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Compress transmitted data (Brotli or gzip), compress stored data, reduce payload size"
+        },
+        {
+          "id": "s4-7",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Serve static assets with long-lived immutable cache headers"
+        },
+        {
+          "id": "s4-8",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Resize and optimise images, serve modern formats, defer offscreen images"
+        },
+        {
+          "id": "s4-9",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Terminate TLS at the border gateway so backend compute is not spent on handshakes"
+        },
+        {
+          "id": "s4-10",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Keep deployed environments to the minimum the work needs — idle environments draw power"
+        },
+        {
+          "id": "s4-11",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Track only the data declared in Stage 1"
+        },
+        {
+          "id": "s4-12",
+          "stage": 4,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Server-side render high-traffic pages"
+        },
+        {
+          "id": "s4-13",
+          "stage": 4,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "ai"
+          ],
+          "text": "`ai` — tight, direct prompts; right-sized and energy-efficient models; a split of a cheap model to gather and a stronger one to reason; agent orchestration capped so no unnecessary model calls occur; the AI Fluency frame applied (Delegation, Description, Discernment, Diligence) with a 20-60-20 split of planning, working and review"
+        },
+        {
+          "id": "s4-14",
+          "stage": 4,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "ai"
+          ],
+          "text": "`ai` — batch or cache identical inference requests rather than re-running them"
+        },
+        {
+          "id": "s4-15",
+          "stage": 4,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "ui"
+          ],
+          "text": "`ui` — reuse already-optimised components rather than rebuilding them per feature"
+        },
+        {
+          "id": "s4-16",
+          "stage": 4,
+          "mark": "stretch",
+          "group": null,
+          "flags": [],
+          "text": "A shared library of optimised components so the next card starts ahead"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Testing & optimisation",
+      "items": [
+        {
+          "id": "s5-1",
+          "stage": 5,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Measure on a throttled network and a low-end device — the client device carries most of the energy, and a fast laptop hides it"
+        },
+        {
+          "id": "s5-2",
+          "stage": 5,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Measure payload weight, request count and main-thread time per template"
+        },
+        {
+          "id": "s5-3",
+          "stage": 5,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Estimate energy and carbon per request or per journey, recording the tool and the date"
+        },
+        {
+          "id": "s5-4",
+          "stage": 5,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Turn performance and weight budgets into CI checks so regressions fail the build"
+        },
+        {
+          "id": "s5-5",
+          "stage": 5,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Compare against the Stage 1 baseline and record the delta"
+        },
+        {
+          "id": "s5-6",
+          "stage": 5,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "ai"
+          ],
+          "text": "`ai` — measure tokens, model calls and inference time per task; compare model sizes on the real workload"
+        },
+        {
+          "id": "s5-7",
+          "stage": 5,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "media"
+          ],
+          "text": "`media` — measure delivered bytes per image or video variant"
+        },
+        {
+          "id": "s5-8",
+          "stage": 5,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "data"
+          ],
+          "text": "`data` — measure query cost, indices actually used, and storage growth"
+        },
+        {
+          "id": "s5-9",
+          "stage": 5,
+          "mark": "stretch",
+          "group": null,
+          "flags": [],
+          "text": "Test on older hardware and slower networks that represent the actual audience"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Deployment",
+      "items": [
+        {
+          "id": "s6-1",
+          "stage": 6,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Host with scale-to-zero or on-demand capacity rather than always-on"
+        },
+        {
+          "id": "s6-2",
+          "stage": 6,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Configure CDN and cache headers correctly; immutable assets; HTTP/2 or HTTP/3"
+        },
+        {
+          "id": "s6-3",
+          "stage": 6,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Deploy only changed artifacts, cache build dependencies, and skip rebuilds of unchanged output"
+        },
+        {
+          "id": "s6-4",
+          "stage": 6,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Serve media through an image CDN with responsive variants; never upscale"
+        },
+        {
+          "id": "s6-5",
+          "stage": 6,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Confirm the environment count and its idle cost before going live"
+        },
+        {
+          "id": "s6-6",
+          "stage": 6,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "traffic"
+          ],
+          "text": "`traffic` — static generation at build time; drop client hydration where interaction is not needed"
+        },
+        {
+          "id": "s6-7",
+          "stage": 6,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "ai"
+          ],
+          "text": "`ai` — route inference to the lowest-carbon region available"
+        },
+        {
+          "id": "s6-8",
+          "stage": 6,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "media"
+          ],
+          "text": "`media` — pre-generate the bitrate ladder instead of transcoding on demand"
+        },
+        {
+          "id": "s6-9",
+          "stage": 6,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "third-party"
+          ],
+          "text": "`third-party` — verify the CDN and host region pinned in the live configuration, not just the contract"
+        },
+        {
+          "id": "s6-10",
+          "stage": 6,
+          "mark": "stretch",
+          "group": null,
+          "flags": [],
+          "text": "Deploy in a region chosen for grid intensity where latency permits"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Operations & maintenance",
+      "items": [
+        {
+          "id": "s7-1",
+          "stage": 7,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Monitor request volume, allocated versus actual CPU, and storage growth"
+        },
+        {
+          "id": "s7-2",
+          "stage": 7,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Right-size compute against average and peak utilisation measured separately"
+        },
+        {
+          "id": "s7-3",
+          "stage": 7,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Scale applications and Kubernetes workloads down or to zero when idle"
+        },
+        {
+          "id": "s7-4",
+          "stage": 7,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Delete or auto-expire unused storage, snapshots, logs and orphaned volumes"
+        },
+        {
+          "id": "s7-5",
+          "stage": 7,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Remove unused assets and unused services from the estate"
+        },
+        {
+          "id": "s7-6",
+          "stage": 7,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Extend service life: update dependencies and keep the running system alive rather than forcing a rewrite or hardware replacement"
+        },
+        {
+          "id": "s7-7",
+          "stage": 7,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Shed low-priority traffic under load instead of scaling up to serve it"
+        },
+        {
+          "id": "s7-8",
+          "stage": 7,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Keep circuit breakers active in production"
+        },
+        {
+          "id": "s7-9",
+          "stage": 7,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Keep AI off the runtime hot path unless a model genuinely belongs there"
+        },
+        {
+          "id": "s7-10",
+          "stage": 7,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "k8s"
+          ],
+          "text": "`k8s` — scale on the demand metric that matters (queue depth, concurrency); time-shift cron jobs to low-carbon hours"
+        },
+        {
+          "id": "s7-11",
+          "stage": 7,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "ai"
+          ],
+          "text": "`ai` — carbon-aware scheduling and region selection for batch inference; optimise power draw for edge inference"
+        },
+        {
+          "id": "s7-12",
+          "stage": 7,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "data"
+          ],
+          "text": "`data` — storage utilisation review and retention enforcement check"
+        },
+        {
+          "id": "s7-13",
+          "stage": 7,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "third-party"
+          ],
+          "text": "`third-party` — annual necessity review; terminate unused seats and services"
+        },
+        {
+          "id": "s7-14",
+          "stage": 7,
+          "mark": "stretch",
+          "group": null,
+          "flags": [],
+          "text": "Publish a sustainability statement with dates, metrics and the criteria met"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Retirement & reuse",
+      "items": [
+        {
+          "id": "s8-1",
+          "stage": 8,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Set a decommission date and own it"
+        },
+        {
+          "id": "s8-2",
+          "stage": 8,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Redirect or retire DNS and traffic so residual requests stop"
+        },
+        {
+          "id": "s8-3",
+          "stage": 8,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Decide archive versus delete per data set and record the decision"
+        },
+        {
+          "id": "s8-4",
+          "stage": 8,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Shut down environments, projects, service accounts, scheduled jobs and paid seats"
+        },
+        {
+          "id": "s8-5",
+          "stage": 8,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Delete backups and replicas, not just the primary"
+        },
+        {
+          "id": "s8-6",
+          "stage": 8,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Reuse what remains valuable: components, content, hardware, licences"
+        },
+        {
+          "id": "s8-7",
+          "stage": 8,
+          "mark": "core",
+          "group": null,
+          "flags": [],
+          "text": "Measure the saving — energy, cost, seats, storage — and record it"
+        },
+        {
+          "id": "s8-8",
+          "stage": 8,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "ai"
+          ],
+          "text": "`ai` — retire fine-tuned models, embedding stores and inference endpoints"
+        },
+        {
+          "id": "s8-9",
+          "stage": 8,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "third-party"
+          ],
+          "text": "`third-party` — confirm contract exit and data deletion in writing"
+        },
+        {
+          "id": "s8-10",
+          "stage": 8,
+          "mark": "if",
+          "group": null,
+          "flags": [
+            "data"
+          ],
+          "text": "`data` — verify retention obligations before deletion"
+        },
+        {
+          "id": "s8-11",
+          "stage": 8,
+          "mark": "stretch",
+          "group": null,
+          "flags": [],
+          "text": "Open-source the reusable parts so the next project starts ahead"
+        }
+      ]
+    }
+  ]
+}
