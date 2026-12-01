@@ -6,6 +6,7 @@ import {
   ITEM_CATEGORY,
   ITEM_OVERRIDES,
 } from "../src/data/impact.ts";
+import type { ImpactCategory } from "../src/data/impact.ts";
 import { combine, estimate } from "../src/model/impact.ts";
 import type { KanbanDoc } from "../src/types.ts";
 
@@ -149,6 +150,8 @@ test("estimate treats inherited property names as unknown ids", () => {
 });
 
 test("estimate ignores inherited override properties", () => {
-  const result = estimate(["toString"], { toString: "data" }, {});
+  const itemCategory: Record<string, ImpactCategory> = Object.create(null);
+  Object.defineProperty(itemCategory, "toString", { value: "data", enumerable: true });
+  const result = estimate(["toString"], itemCategory, {});
   assert.deepEqual(result.byCategory.data, { low: 5, high: 25 });
 });
