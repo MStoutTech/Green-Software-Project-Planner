@@ -1,0 +1,2325 @@
+{
+  "source": "docs/green-software-resources-by-kanban-stage.xlsx",
+  "stages": [
+    {
+      "stage": 1,
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "W3C Web Sustainability Guidelines",
+              "url": "https://www.w3.org/TR/web-sustainability-guidelines/",
+              "description": "Business and Product criteria for whether to build, source or govern, plus the conformance rules for reporting a claim.",
+              "flags": []
+            },
+            {
+              "name": "Web Sustainability Guidelines (WSG) Impact Ratings",
+              "url": "https://www.w3.org/TR/wsg-ir/",
+              "description": "Scores guidelines by people, planet and prosperity impact over a stated timeframe; ranks candidate work at intake.",
+              "flags": []
+            },
+            {
+              "name": "ISO/IEC 21031:2024 — Software Carbon Intensity (SCI)",
+              "url": "https://www.iso.org/standard/86612.html",
+              "description": "ISO standard for SCI; the basis for an intensity target in gCO2e per functional unit.",
+              "flags": []
+            },
+            {
+              "name": "ITU L.1801",
+              "url": "https://www.itu.int/rec/T-REC-L.1801-202602-I/en",
+              "description": "Guidelines for assessing the environmental impact of AI systems; supports the ai-flag justification step.",
+              "flags": []
+            },
+            {
+              "name": "ISO/IEC TR 20226:2025",
+              "url": "https://www.iso.org/standard/86177.html",
+              "description": "Technical report on environmental sustainability aspects of AI; reference for model and inference decisions.",
+              "flags": []
+            },
+            {
+              "name": "IEEE SA P7100",
+              "url": "https://standards.ieee.org/ieee/7100/11671/",
+              "description": "IEEE standards project on measuring and reporting environmental impact; check its status before relying on it.",
+              "flags": []
+            },
+            {
+              "name": "ISO/IEC 42001:2023",
+              "url": "https://www.iso.org/standard/42001",
+              "description": "AI management systems standard; the governance layer above the project stages.",
+              "flags": []
+            },
+            {
+              "name": "GHG Protocol Corporate Standard",
+              "url": "https://ghgprotocol.org/corporate-standard",
+              "description": "Scopes 1, 2 and 3 accounting standard; sets the boundary for any emissions number quoted on a card.",
+              "flags": []
+            },
+            {
+              "name": "ISO 14040:2006 — Life cycle assessment",
+              "url": "https://www.iso.org/standard/37456.html",
+              "description": "LCA principles and framework; the methodology behind lifecycle emissions claims.",
+              "flags": []
+            },
+            {
+              "name": "ISO 14044:2006 — Life cycle assessment",
+              "url": "https://www.iso.org/standard/38498.html",
+              "description": "LCA requirements and guidelines, companion to ISO 14040.",
+              "flags": []
+            },
+            {
+              "name": "IFRS S2 Climate-related Disclosures",
+              "url": "https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/",
+              "description": "Disclosure standard; relevant if measured savings feed external reporting.",
+              "flags": []
+            },
+            {
+              "name": "carbontxt.org",
+              "url": "https://carbontxt.org/",
+              "description": "Reporting format for software carbon claims, so results are comparable and auditable.",
+              "flags": []
+            },
+            {
+              "name": "Carbon.txt",
+              "url": "https://github.com/thegreenwebfoundation/carbon.txt",
+              "description": "Proposed convention for demonstrating that your infrastructure uses green power, so a supplier claim can be checked rather than trusted.",
+              "flags": []
+            },
+            {
+              "name": "Greenpixie AI methodology",
+              "url": "https://greenpixie.com/docs/methodology/ai",
+              "description": "Documented methodology for AI emissions estimates, so a quoted figure has a stated basis.",
+              "flags": []
+            },
+            {
+              "name": "Website Carbon Calculator v4",
+              "url": "https://www.websitecarbon.com/",
+              "description": "Per-page-load emissions estimate; baseline a template before design freezes.",
+              "flags": []
+            },
+            {
+              "name": "CO2.js — Green Web Foundation",
+              "url": "https://www.thegreenwebfoundation.org/co2-js/",
+              "description": "Library for estimating emissions from data transfer and green hosting status.",
+              "flags": []
+            },
+            {
+              "name": "CO2.js (repository)",
+              "url": "https://github.com/thegreenwebfoundation/co2.js/",
+              "description": "Estimates emissions from transferred bytes, returns annual average and marginal grid intensity by country, and queries the Green Domains dataset.",
+              "flags": []
+            },
+            {
+              "name": "CodeCarbon",
+              "url": "https://codecarbon.io/",
+              "description": "Tracks emissions from compute and recommends reductions; reference tool for training and inference runs.",
+              "flags": []
+            },
+            {
+              "name": "Codecarbon (repository)",
+              "url": "https://github.com/mlco2/codecarbon",
+              "description": "Python package estimating GPU, CPU and RAM power use, then applying regional carbon intensity.",
+              "flags": []
+            },
+            {
+              "name": "Carbontracker (repository)",
+              "url": "https://github.com/lfwa/carbontracker",
+              "description": "Tracks and predicts the energy and carbon footprint of training deep learning models.",
+              "flags": []
+            },
+            {
+              "name": "Carbontracker (bookmark copy)",
+              "url": "https://github.com/saintslab/carbontracker/blob/master/README.md",
+              "description": "README copy of the carbontracker project saved separately in the bookmarks.",
+              "flags": []
+            },
+            {
+              "name": "Machine Learning CO2 Impact Calculator",
+              "url": "https://mlco2.github.io/impact/",
+              "description": "Calculates ML emissions from hardware, hours and region, and generates a latex snippet for a paper.",
+              "flags": []
+            },
+            {
+              "name": "Impact (repository)",
+              "url": "https://github.com/mlco2/impact/",
+              "description": "Backing repository for the ML CO2 impact calculator.",
+              "flags": []
+            },
+            {
+              "name": "EcoLogits Calculator",
+              "url": "https://calculator.ecologits.ai/",
+              "description": "Estimates the energy and environmental impact of LLM inference per request.",
+              "flags": []
+            },
+            {
+              "name": "EcoLogits (repository)",
+              "url": "https://github.com/genai-impact/ecologits",
+              "description": "Code behind EcoLogits, estimating impacts of generative AI models called through APIs.",
+              "flags": []
+            },
+            {
+              "name": "GenAI Impact",
+              "url": "https://genai-impact.org/",
+              "description": "GenAI impact measurement project; the bookmark notes it has joined CodeCarbon.",
+              "flags": []
+            },
+            {
+              "name": "Energic — Planet Tech'Care",
+              "url": "https://planet-techcare.green/2024/04/22/energic/",
+              "description": "French tool for measuring a digital service's environmental footprint.",
+              "flags": []
+            },
+            {
+              "name": "AI Wattch (extension)",
+              "url": "https://chromewebstore.google.com/detail/ai-wattch-track-your-ai-f/dicpbfeifndejijbnhenndlnbnglkgcl?pli=1",
+              "description": "Chrome extension estimating the carbon emissions of ChatGPT conversations in real time.",
+              "flags": []
+            },
+            {
+              "name": "AI Wattch (repository)",
+              "url": "https://github.com/AIWattch/browser-extension",
+              "description": "Source for the AI Wattch browser extension.",
+              "flags": []
+            },
+            {
+              "name": "Aspen — GitHub Actions Carbon Estimator",
+              "url": "https://github.com/marketplace/actions/aspen-github-actions-carbon-estimator",
+              "description": "CI action estimating the carbon cost of a pipeline run.",
+              "flags": []
+            },
+            {
+              "name": "Experiment-impact-tracker",
+              "url": "https://github.com/Breakend/experiment-impact-tracker",
+              "description": "Drop-in tracker for energy use, carbon emissions and compute utilisation; the awesome list marks it unmaintained, archived October 2025.",
+              "flags": []
+            },
+            {
+              "name": "Eco2AI",
+              "url": "https://github.com/sb-ai-lab/Eco2AI",
+              "description": "Python library tracking CO2 from CPU and GPU energy, applying the regional emission coefficient.",
+              "flags": []
+            },
+            {
+              "name": "Greenframe-cli",
+              "url": "https://github.com/marmelab/greenframe-cli",
+              "description": "Estimates the carbon footprint of a user scenario on a web application.",
+              "flags": []
+            },
+            {
+              "name": "Green Metrics Tool",
+              "url": "https://github.com/green-coding-solutions/green-metrics-tool",
+              "description": "Measures energy and CO2 of software through a software life cycle analysis.",
+              "flags": []
+            },
+            {
+              "name": "Carbonalyser",
+              "url": "https://github.com/carbonalyser/Carbonalyser",
+              "description": "Browser add-on visualising the electricity and GHG emissions of browsing.",
+              "flags": []
+            },
+            {
+              "name": "GreenIT-Analysis",
+              "url": "https://github.com/cnumr/GreenIT-Analysis",
+              "description": "DevTools extension measuring a site's ecoIndex and checking web eco-design practice.",
+              "flags": []
+            },
+            {
+              "name": "PyJoules",
+              "url": "https://github.com/powerapi-ng/pyJoules",
+              "description": "Python library capturing the energy consumption of code snippets.",
+              "flags": []
+            },
+            {
+              "name": "Eco CI Energy Estimation",
+              "url": "https://github.com/green-coding-solutions/eco-ci-energy-estimation",
+              "description": "Plugin for GitHub Actions and GitLab measuring CI runs and estimating their energy use.",
+              "flags": []
+            },
+            {
+              "name": "Perun",
+              "url": "https://github.com/Helmholtz-AI-Energy/perun",
+              "description": "Calculates energy of Python scripts from Intel, Nvidia or AMD hardware counters; handles MPI runs.",
+              "flags": []
+            },
+            {
+              "name": "Energy-consumption-measuring-toolkit",
+              "url": "https://github.com/Accenture/energy-consumption-measuring-toolkit",
+              "description": "RAPL-based toolkit measuring the energy consumption of Python applications.",
+              "flags": []
+            },
+            {
+              "name": "Carbon-tools",
+              "url": "https://github.com/dvelasquez/carbon-tools",
+              "description": "Set of CO2 footprint tools measuring the impact of the code shipped.",
+              "flags": []
+            },
+            {
+              "name": "Green Algorithms tool",
+              "url": "https://github.com/GreenAlgorithms/green-algorithms-tool",
+              "description": "Calculators for the carbon footprint of computational projects, plus tips and training material.",
+              "flags": []
+            },
+            {
+              "name": "Carbonara",
+              "url": "https://github.com/digital4better/carbonara/",
+              "description": "Custom element computing a web navigation's carbon footprint.",
+              "flags": []
+            },
+            {
+              "name": "Cardamon",
+              "url": "https://github.com/Root-Branch/cardamon-core",
+              "description": "Measures front-end pages and back-end processes end to end, compatible with ISO 21031 SCI.",
+              "flags": []
+            },
+            {
+              "name": "Experiment Runner",
+              "url": "https://github.com/S2-group/experiment-runner",
+              "description": "Framework for measurement-based experiments, with plugins for energy metrics.",
+              "flags": []
+            },
+            {
+              "name": "Android Runner",
+              "url": "https://github.com/S2-group/android-runner",
+              "description": "Same framework for native and web apps running on Android devices.",
+              "flags": []
+            },
+            {
+              "name": "Robot Runner",
+              "url": "https://github.com/S2-group/robot-runner",
+              "description": "Same framework for robotics software.",
+              "flags": []
+            },
+            {
+              "name": "IF — Impact Framework",
+              "url": "https://github.com/Green-Software-Foundation/if",
+              "description": "Green Software Foundation framework for modelling environmental impacts of software.",
+              "flags": []
+            },
+            {
+              "name": "Carmen",
+              "url": "https://github.com/Green-Software-Foundation/if-carmen",
+              "description": "Carbon Measurement Engine measuring cloud software footprint at infrastructure and application level.",
+              "flags": []
+            },
+            {
+              "name": "Aether",
+              "url": "https://github.com/re-cinq/aether",
+              "description": "Calculation engine turning infrastructure metrics into real-time emissions estimates.",
+              "flags": []
+            },
+            {
+              "name": "PowDroid",
+              "url": "https://github.com/powdroid-project/powdroid",
+              "description": "Off-device Android energy profiler deriving metrics from a device trace via CLI or GUI.",
+              "flags": []
+            },
+            {
+              "name": "EcoSurf Analyser",
+              "url": "https://github.com/les-enovateurs/estimate-good-website",
+              "description": "Browser extension giving sustainability scores for websites.",
+              "flags": []
+            },
+            {
+              "name": "DIMPACT",
+              "url": "https://dimpact.org",
+              "description": "SLR-convened coalition giving 17+ media firms, including BBC, Netflix, Disney and Spotify, a Bristol-developed tool and methodology for measuring digital-service emissions.",
+              "flags": []
+            },
+            {
+              "name": "CLEER Dashboard",
+              "url": "https://cleerdash.sustainableaigroup.com/",
+              "description": "Dashboard of measured AI inference energy and CO2e, as a benchmark source.",
+              "flags": []
+            },
+            {
+              "name": "CLEER dashboard dataset (CSV)",
+              "url": "https://github.com/sustainableaigroup/CLEER/blob/main/data/v1/cleer-dashboard-data.csv",
+              "description": "Raw CSV behind the CLEER dashboard, for comparing a workload against published figures.",
+              "flags": []
+            },
+            {
+              "name": "Sustainable AI Group launches CLEER",
+              "url": "https://sustainableaigroup.com/cleerlaunch",
+              "description": "Launch post describing the CLEER AI inference energy dataset.",
+              "flags": []
+            },
+            {
+              "name": "EnergiBridge",
+              "url": "https://github.com/tdurieux/EnergiBridge",
+              "description": "Cross-platform tool measuring software energy consumption across operating systems and hardware architectures.",
+              "flags": []
+            },
+            {
+              "name": "TCS Estimator",
+              "url": "https://github.com/ScottLogic/sl-tech-carbon-estimator",
+              "description": "Maps an organisation's technology emissions using the Tech Carbon Standard structure.",
+              "flags": []
+            },
+            {
+              "name": "Nvidia-co2",
+              "url": "https://github.com/kylemcdonald/nvidia-co2",
+              "description": "Shows gCO2eq emissions alongside nvidia-smi output, e.g. 79.2gCO2eq/h or 23.76mm²/h of sea ice.",
+              "flags": []
+            },
+            {
+              "name": "Ethereum-nft-activity",
+              "url": "https://github.com/kylemcdonald/ethereum-nft-activity",
+              "description": "Measures how much energy powers popular Ethereum-backed CryptoArt platforms and the emissions associated with it.",
+              "flags": []
+            },
+            {
+              "name": "AXIOMAX ESG Carbon Shield",
+              "url": "https://github.com/axiomaxllc/esg-carbon-shield",
+              "description": "MIT-licensed SDK for Python, Node.js and Bash that signs AI inference calls with ed25519 and SHA-256 hash chains to produce auditable carbon attestations for CSRD and SEC reporting; advertises a pending patent.",
+              "flags": []
+            },
+            {
+              "name": "claude-carbon",
+              "url": "https://github.com/gwittebolle/claude-carbon",
+              "description": "MIT-licensed Bash and SQLite tool tracking the carbon footprint of Claude Code sessions, with a live CO2 estimate, per-model reports and a published methodology.",
+              "flags": []
+            },
+            {
+              "name": "SOMA AI Emission Factors (SAEF)",
+              "url": "https://doi.org/10.5281/zenodo.20443585",
+              "description": "Open CC BY 4.0 dataset of carbon and water factors per million tokens for AI inference by model class and 143 AWS, Azure and Google Cloud regions; the method is a preprint under review.",
+              "flags": []
+            },
+            {
+              "name": "Customer Carbon Footprint Tool (AWS)",
+              "url": "https://aws.amazon.com/blogs/aws/new-customer-carbon-footprint-tool/",
+              "description": "Free AWS Billing console dashboard reporting Scope 1 and Scope 2 emissions by month, service and geography, with a three-month data lag.",
+              "flags": []
+            },
+            {
+              "name": "Azure Carbon Optimization",
+              "url": "https://learn.microsoft.com/azure/carbon-optimization/",
+              "description": "Resource-level emissions detail plus recommendations to reduce them, available from the Azure Portal.",
+              "flags": []
+            },
+            {
+              "name": "Carbon Service REST API (Azure)",
+              "url": "https://learn.microsoft.com/rest/api/carbon/carbon-service",
+              "description": "Programmatic export of the data behind the Emissions Impact Dashboard and Azure Carbon Optimization.",
+              "flags": []
+            },
+            {
+              "name": "Carbon Footprint (Google Cloud)",
+              "url": "https://cloud.google.com/carbon-footprint",
+              "description": "Console dashboard reporting Scope 1, 2 and 3 emissions per project, service, region and month, with dual Scope 2 accounting and BigQuery export.",
+              "flags": []
+            },
+            {
+              "name": "OVHcloud Carbon Calculator",
+              "url": "https://www.ovhcloud.com/sites/default/files/external_files/ovh-calculatrice-onepager.pdf",
+              "description": "Calculator estimating monthly and yearly greenhouse gas emissions from manufacturing, use and indirect phases across over 300,000 bare metal servers outside the USA.",
+              "flags": []
+            },
+            {
+              "name": "GreenCalculus",
+              "url": "https://github.com/greencalculus/greencalculus-sdk",
+              "description": "Python and JavaScript clients for grid carbon intensity and 16,673 other emission factors from DEFRA, US EPA, ADEME and the IPCC, each returned with its source cell and data version.",
+              "flags": []
+            },
+            {
+              "name": "carbon-budget-action",
+              "url": "https://github.com/fabiocicerchia/carbon-budget-action",
+              "description": "GitHub Action that fails a pull request when its estimated carbon cost exceeds a configurable budget.",
+              "flags": []
+            },
+            {
+              "name": "carbon-badge",
+              "url": "https://github.com/fabiocicerchia/carbon-badge",
+              "description": "GitHub Action summing 30 days of CI energy use and publishing the repo footprint as a README badge, marked with how the figure was derived.",
+              "flags": []
+            },
+            {
+              "name": "carbon-text",
+              "url": "https://github.com/ShayokhShorfuddin/carbon-text",
+              "description": "Syntax highlighter and snippets extension for carbon.txt files.",
+              "flags": []
+            },
+            {
+              "name": "CarbonLint",
+              "url": "https://github.com/nishal21/CarbonLint",
+              "description": "Tauri/Rust desktop app and npm CLI tracking CPU, memory, disk, network and GPU use, converting it to CO2 via grid intensity and scoring projects 0–100.",
+              "flags": []
+            },
+            {
+              "name": "JoularJX",
+              "url": "https://github.com/joular/joularjx",
+              "description": "Java software power monitoring at source-code level, in real time.",
+              "flags": []
+            },
+            {
+              "name": "Joule Profiler",
+              "url": "https://joule-profiler.github.io",
+              "description": "Measures program metrics from RAPL, perf_event or NVML, with a focus on energy consumption.",
+              "flags": []
+            },
+            {
+              "name": "CO2_RAPL",
+              "url": "https://github.com/Institut-du-Numerique-Responsable/CO2_RAPL",
+              "description": "CC0 Bash script reading Intel RAPL counters to monitor a Linux server's CPU energy in real time and estimate the associated emissions.",
+              "flags": []
+            },
+            {
+              "name": "powercfg",
+              "url": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options",
+              "description": "Built-in Windows command-line tool whose /energy, /batteryreport and /sleepstudy switches report energy-efficiency problems and battery wear.",
+              "flags": []
+            },
+            {
+              "name": "turbostress",
+              "url": "https://github.com/teads/turbostress",
+              "description": "Generates load on a machine and outputs the computer's power metrics for that load.",
+              "flags": []
+            },
+            {
+              "name": "Alumet",
+              "url": "https://github.com/alumet-dev/alumet",
+              "description": "Rust measurement framework reading hardware energy counters and attributing energy to processes, cgroups and Kubernetes pods.",
+              "flags": []
+            }
+          ]
+        },
+        {
+          "heading": "Articles",
+          "resources": [
+            {
+              "name": "3 tools to measure AI emissions (slides)",
+              "url": "https://docs.google.com/presentation/d/1G73fwdixzzfqn7tCQZJYptDQGLqi-LpnwyDjoWHKPCc/edit",
+              "description": "Slide deck comparing three AI emissions measurement tools.",
+              "flags": []
+            },
+            {
+              "name": "Azure Carbon Optimization API: Postman setup guide",
+              "url": "https://www.matthewdresser.com/sustainability/azure-carbon-optimization-exploration-and-postman-collection",
+              "description": "Walkthrough for querying Azure carbon optimisation data from Postman.",
+              "flags": []
+            },
+            {
+              "name": "Measure your product carbon footprint — Amazon Sustainability Exchange",
+              "url": "https://sustainabilityexchange.amazon.com/news-and-highlights/measure-your-product-carbon-footprint-in-minutes-not-months",
+              "description": "Walkthrough of product carbon footprint measurement; vendor method, use as a comparison.",
+              "flags": []
+            },
+            {
+              "name": "Epoch AI: how much energy does ChatGPT use",
+              "url": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
+              "description": "Analysis estimating from first principles how much energy one LLM query uses.",
+              "flags": []
+            },
+            {
+              "name": "Measuring the environmental impact of AI inference (Google)",
+              "url": "https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference",
+              "description": "Google disclosure of the energy, carbon and water footprint of a median Gemini Apps text prompt.",
+              "flags": []
+            },
+            {
+              "name": "Green Algorithms: Quantifying the Carbon Emissions of Computation",
+              "url": "https://arxiv.org/abs/2007.07610",
+              "description": "Standardised framework and free online tool estimating a computation's CO2e from runtime, hardware and facility location, applied to physics, weather and NLP workloads.",
+              "flags": []
+            },
+            {
+              "name": "EnergiBridge: Cross-Platform Energy Measurement",
+              "url": "https://arxiv.org/abs/2312.13897",
+              "description": "Introduces an open-source measurement utility spanning Linux, Windows and macOS with Intel, AMD and Apple ARM support.",
+              "flags": []
+            },
+            {
+              "name": "Measuring IT Carbon Footprint: What is the Current Status Actually?",
+              "url": "https://arxiv.org/abs/2306.10049",
+              "description": "Groups IT emissions measurement obstacles into software energy, server overhead, energy mix and embodied carbon, and offers a CPU-based estimation framework.",
+              "flags": []
+            },
+            {
+              "name": "The Attributional Consequential Distinction (GHG Institute)",
+              "url": "https://ghginstitute.org/2021/04/21/the-most-important-ghg-accounting-concept-you-may-not-have-heard-of-the-attributional-consequential-distinction/",
+              "description": "Conflating attributional inventory methods with consequential decision analysis drives bad decisions; both are needed, each for its own purpose.",
+              "flags": []
+            },
+            {
+              "name": "Assessing GHG Protocol suitability for public cloud workloads",
+              "url": "https://link.springer.com/article/10.1186/s13677-020-00185-8",
+              "description": "Concludes cloud customers cannot apply the GHG Protocol's ICT guidance because AWS, Azure and GCP withhold PUE, server counts and utilisation data.",
+              "flags": []
+            },
+            {
+              "name": "Software Carbon Intensity (SCI): Crafting a Standard",
+              "url": "https://greensoftware.foundation/articles/software-carbon-intensity-crafting-a-standard",
+              "description": "Explains why SCI excludes market-based offsets and infrastructure measures, scoring consequentially to reward efficiency.",
+              "flags": []
+            },
+            {
+              "name": "Bilan Carbone methodological guide (French)",
+              "url": "https://www.associationbilancarbone.fr/wp-content/uploads/2018/03/bilan-carbone-v8-guide-methodologique-final.pdf",
+              "description": "Six-step Bilan Carbone v8 procedure for organisational greenhouse gas inventories, boundary setting, emission factors and reduction plans, aligned with ISO 14064-1.",
+              "flags": []
+            },
+            {
+              "name": "The Staggering Ecological Impacts of Computation and the Cloud",
+              "url": "https://thereader.mitpress.mit.edu/the-staggering-ecological-impacts-of-computation-and-the-cloud/",
+              "description": "MIT Press essay quantifying the cloud's materiality: 200 TWh yearly, 0.3% of global emissions, and seven million gallons of water daily at the NSA's Utah facility.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "Carbon Aware SDK",
+              "url": "https://github.com/Green-Software-Foundation/carbon-aware-sdk",
+              "description": "Web API and command line for unified forecast and historical grid emissions data by location and time, to help build carbon-aware software.",
+              "flags": []
+            },
+            {
+              "name": "Carbon-Aware-Computing",
+              "url": "https://github.com/bluehands/Carbon-Aware-Computing",
+              "description": "NuGet package, PowerShell cmdlets and a live SDK instance, plus an open carbon forecast for Europe in the Carbon Aware SDK's JSON format.",
+              "flags": []
+            },
+            {
+              "name": "Carbonifer",
+              "url": "https://github.com/carboniferio/carbonifer",
+              "description": "Reads Terraform files to estimate the future carbon emissions of planned infrastructure.",
+              "flags": []
+            },
+            {
+              "name": "Ecoinfra",
+              "url": "https://github.com/eco-infra/ecoinfra",
+              "description": "Predicts and reduces the environmental impact of cloud infrastructure from an IaC project.",
+              "flags": []
+            },
+            {
+              "name": "Sustainability-scanner",
+              "url": "https://github.com/awslabs/sustainability-scanner",
+              "description": "Scans a CloudFormation template against sustainability best practices and returns a score with suggested changes.",
+              "flags": []
+            },
+            {
+              "name": "BoaviztAPI",
+              "url": "https://github.com/Boavizta/boaviztapi",
+              "description": "Multi-criteria impacts of IT resources including hardware manufacturing, as a self-hostable API.",
+              "flags": []
+            },
+            {
+              "name": "E-footprint",
+              "url": "https://github.com/publicissapient-france/e-footprint",
+              "description": "Carbon footprint of the servers, storage, network and end-user devices a digital service needs.",
+              "flags": []
+            },
+            {
+              "name": "Region-carbon-info",
+              "url": "https://github.com/GoogleCloudPlatform/region-carbon-info",
+              "description": "Sustainability characteristics of Google Cloud regions in machine-readable form, for region choice.",
+              "flags": []
+            },
+            {
+              "name": "Vessim",
+              "url": "https://github.com/dos-group/vessim",
+              "description": "Co-simulation testbed for carbon-aware applications, connecting renewable generation and energy storage simulators to real software and hardware.",
+              "flags": []
+            },
+            {
+              "name": "Leaf",
+              "url": "https://github.com/dos-group/leaf",
+              "description": "Simulator modelling energy consumption in cloud, fog and edge environments, for testing placement, routing and energy-aware scheduling before committing.",
+              "flags": []
+            },
+            {
+              "name": "FedZero",
+              "url": "https://github.com/dos-group/fedzero",
+              "description": "Federated learning system for zero-carbon distributed AI training, successor to Lowcarb, which won the GSF CarbonHack 2022.",
+              "flags": []
+            },
+            {
+              "name": "FrameworkBenchmarks",
+              "url": "https://github.com/TechEmpower/FrameworkBenchmarks",
+              "description": "Representative performance measures across a wide field of web application frameworks.",
+              "flags": []
+            },
+            {
+              "name": "Energy-Languages",
+              "url": "https://github.com/greensoftwarelab/Energy-Languages",
+              "description": "Tools for energy consumption analysis of programming languages, using the Computer Language Benchmark Game.",
+              "flags": []
+            },
+            {
+              "name": "ecobenchmark-applicationweb-backend",
+              "url": "https://github.com/Boavizta/ecobenchmark-applicationweb-backend",
+              "description": "Benchmarks webapp scenarios to compare energy consumption across languages and dev practices.",
+              "flags": []
+            },
+            {
+              "name": "AI Energy Score Leaderboard",
+              "url": "https://huggingface.co/spaces/AIEnergyScore/Leaderboard",
+              "description": "Leaderboard comparing AI models on energy use; supports right-sizing the model choice.",
+              "flags": []
+            },
+            {
+              "name": "ML.ENERGY Leaderboard",
+              "url": "https://ml.energy/leaderboard",
+              "description": "Public leaderboard showing time and energy consumption of generative AI models on GPU inference, covering LLMs, multimodal LLMs and diffusion models.",
+              "flags": []
+            },
+            {
+              "name": "The AI Footprint",
+              "url": "https://theaifootprint.com/",
+              "description": "Leaderboard of electricity used per answer across 266 of 273 tracked generative AI models, computed with the same open formula and calibrated against measured data.",
+              "flags": []
+            },
+            {
+              "name": "Well-Architected Framework for Sustainable Workloads",
+              "url": "https://learn.microsoft.com/azure/well-architected/sustainability/sustainability-get-started",
+              "description": "Microsoft guidance on designing an Azure workload following Green Software Foundation best practices.",
+              "flags": []
+            },
+            {
+              "name": "vLLM",
+              "url": "https://github.com/vllm-project/vllm",
+              "description": "Serving engine using PagedAttention to manage KV-cache memory in blocks.",
+              "flags": []
+            },
+            {
+              "name": "SGLang",
+              "url": "https://github.com/sgl-project/sglang",
+              "description": "Serving framework for large language and multimodal models.",
+              "flags": []
+            },
+            {
+              "name": "TensorRT-LLM",
+              "url": "https://github.com/NVIDIA/TensorRT-LLM",
+              "description": "Inference engine with KV-cache reuse, in-flight batching and prefill-decode disaggregation.",
+              "flags": []
+            },
+            {
+              "name": "LMCache",
+              "url": "https://github.com/LMCache/LMCache",
+              "description": "Self-hosted KV-cache layer beneath vLLM giving token-level cache-hit observability for teams that own their GPUs.",
+              "flags": []
+            },
+            {
+              "name": "prompt-cache",
+              "url": "https://github.com/messkan/prompt-cache",
+              "description": "Go LLM proxy with a three-tier semantic cache that uses a cheap verification model for borderline similarity matches.",
+              "flags": []
+            },
+            {
+              "name": "Redis LangCache",
+              "url": "https://redis.io/langcache/",
+              "description": "Managed semantic cache with a REST API returning a stored response when a new query resembles a past one.",
+              "flags": []
+            },
+            {
+              "name": "llama.cpp",
+              "url": "https://github.com/ggml-org/llama.cpp",
+              "description": "Local LLM inference engine with a built-in OpenAI-compatible server.",
+              "flags": []
+            },
+            {
+              "name": "Ollama",
+              "url": "https://github.com/ollama/ollama",
+              "description": "Runtime for running open-weight models locally on hardware you already own.",
+              "flags": []
+            },
+            {
+              "name": "Magnitude",
+              "url": "https://github.com/magnitudedev/magnitude",
+              "description": "Local Rust inference engine for agents that tunes GPU kernels on-device and shares prefix caches; its maker reports 92% faster decode than llama.cpp on an M4 Pro.",
+              "flags": []
+            },
+            {
+              "name": "vLLM Semantic Router",
+              "url": "https://github.com/vllm-project/semantic-router",
+              "description": "Self-hostable router sending routine queries to cheap or local models and hard ones to stronger backends.",
+              "flags": []
+            },
+            {
+              "name": "Frugal AI Switchboard — BetterTech",
+              "url": "https://bettertech.blog/frugal-ai-switchboard/",
+              "description": "Approach for routing AI requests to the cheapest sufficient model instead of the largest one.",
+              "flags": []
+            },
+            {
+              "name": "Lean Agentic AI",
+              "url": "https://leanagenticai.com/",
+              "description": "Material on keeping agentic AI lean and capping unnecessary model calls.",
+              "flags": []
+            },
+            {
+              "name": "Jev router",
+              "url": "https://jevrouter.io/",
+              "description": "Model API routing with transparent pricing, per the bookmark title.",
+              "flags": []
+            },
+            {
+              "name": "Laya AI playground — Jev AI",
+              "url": "https://thejevai.com/laya-ai",
+              "description": "Playground and workflow examples for trialling routing before committing.",
+              "flags": []
+            },
+            {
+              "name": "tret — the climate-friendly AI wrangler",
+              "url": "https://tret.kithclimate.com/",
+              "description": "Tool for handling AI requests with climate considerations built into the routing.",
+              "flags": []
+            },
+            {
+              "name": "Neuralwatt",
+              "url": "https://neuralwatt.com/",
+              "description": "Cloud positioning more AI output from the energy already available; accelerator efficiency angle.",
+              "flags": []
+            },
+            {
+              "name": "GreenPT carbon-aware API",
+              "url": "https://greenpt.com/carbon-aware-api",
+              "description": "Carbon and price aware API for AI agents, for deferrable or region-flexible inference.",
+              "flags": []
+            }
+          ]
+        },
+        {
+          "heading": "Articles",
+          "resources": [
+            {
+              "name": "Green Coding: Comparing Programming Languages' Environmental Impact",
+              "url": "https://bioscore.com/blog/green-coding-the-environmental-footprint-of-programming-languages-and-frameworks",
+              "description": "Compares languages by environmental footprint, to weigh stack choices rather than default to familiarity.",
+              "flags": []
+            },
+            {
+              "name": "The Most Efficient and Environmentally Friendly Programming Languages",
+              "url": "https://softjourn.com/insights/environmentally-friendly-programming-languages",
+              "description": "Article ranking languages on energy efficiency; a second opinion alongside the Bioscore comparison.",
+              "flags": []
+            },
+            {
+              "name": "Architectural Tactics to Optimize Software for Energy Efficiency in the Public Cloud",
+              "url": "https://github.com/so-vos/thesis/blob/main/Thesis_Vos_2021.pdf",
+              "description": "Interviews with 17 practitioners produced a reusable model of architectural tactics for cloud energy efficiency; provider opacity still blocks straightforward energy-aware design.",
+              "flags": []
+            },
+            {
+              "name": "The Case for Energy-Proportional Computing",
+              "url": "https://static.googleusercontent.com/media/research.google.com/en/us/pubs/archive/33387.pdf",
+              "description": "Servers spend most time at 10–50% utilisation where efficiency is under half of peak; energy-proportional hardware could cut datacenter energy use roughly 50%.",
+              "flags": []
+            },
+            {
+              "name": "Treehouse: A Case For Carbon-Aware Datacenter Software",
+              "url": "https://arxiv.org/abs/2201.02120",
+              "description": "Proposes exposing fine-grained energy and carbon metrics to developers so datacenter software can trade performance against emissions.",
+              "flags": []
+            },
+            {
+              "name": "The Dirty Secret of SSDs: Embodied Carbon",
+              "url": "https://arxiv.org/abs/2207.10793",
+              "description": "Flash manufacturing emits about 0.16 kg CO2 per gigabyte, so embodied carbon dominates SSD footprints, with storage device production at 20 Mt CO2 in 2021.",
+              "flags": []
+            },
+            {
+              "name": "Measuring the Carbon Intensity of AI in Cloud Instances",
+              "url": "https://arxiv.org/abs/2206.05229",
+              "description": "Measuring Azure workloads up to a 6.1-billion-parameter language model, region choice yielded the largest operational emissions reduction, ahead of time-shifting or pausing.",
+              "flags": []
+            },
+            {
+              "name": "Towards Environmentally Equitable AI via Geographical Load Balancing",
+              "url": "https://arxiv.org/abs/2307.05494",
+              "description": "Shows conventional geographical load balancing worsens regional environmental inequity, while an equity-aware alternative narrows carbon and water disparities across ten simulated data centers.",
+              "flags": []
+            },
+            {
+              "name": "How to incorporate carbon-free energy for Google Cloud regions",
+              "url": "https://cloud.google.com/sustainability/region-carbon",
+              "description": "Per-region table of hourly carbon-free-energy share and grid intensity, from Stockholm's 100% CFE and 3 gCO2eq/kWh down to 1% in Hong Kong and Doha.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "Susty Icons",
+              "url": "https://sustyicons.com/",
+              "description": "Open-source SVG icon set built for low byte count and cheap rendering; the icon practice the kanban document cites.",
+              "flags": []
+            },
+            {
+              "name": "Lite-youtube-embed",
+              "url": "https://github.com/paulirish/lite-youtube-embed",
+              "description": "Custom element that renders a lightweight facade instead of the full YouTube player, reported as approximately 224× faster; fits the media policy card.",
+              "flags": []
+            },
+            {
+              "name": "Globemallow.io",
+              "url": "https://globemallow.io/",
+              "description": "Browser extension producing sustainable web development and design best-practice reports, with an analytics and ad blocker that reduces page-load energy.",
+              "flags": []
+            },
+            {
+              "name": "GreenSEO",
+              "url": "https://greenseo.org/",
+              "description": "Sustainable SEO resource; the content-side design decisions that carry page weight.",
+              "flags": []
+            },
+            {
+              "name": "SUX — The Sustainable UX Network",
+              "url": "https://sustainableuxnetwork.com/",
+              "description": "Network and resources for sustainable UX, covering the decisions that fix page weight early.",
+              "flags": []
+            },
+            {
+              "name": "From Pixel to Planet earth",
+              "url": "https://www.pixeltoplanet.earth/",
+              "description": "Design-facing resource connecting interface decisions to environmental impact.",
+              "flags": []
+            },
+            {
+              "name": "Verdant — Sustainable Defaults for the Green Web",
+              "url": "https://verdant-design.org/",
+              "description": "Sustainable defaults for web design, usable as the component-level baseline.",
+              "flags": []
+            },
+            {
+              "name": "lowwwcarbon website showcase",
+              "url": "https://lowwwcarbon.com/",
+              "description": "Showcase of low-carbon websites to benchmark a design against real examples.",
+              "flags": []
+            }
+          ]
+        },
+        {
+          "heading": "Articles",
+          "resources": [
+            {
+              "name": "Digital = Physical. Green Design Principles — Microsoft Design",
+              "url": "https://medium.com/microsoft-design/digital-physical-4df9eceb63b2",
+              "description": "Treats digital artefacts as physical resources; useful for framing media policy and low-data mode.",
+              "flags": []
+            },
+            {
+              "name": "How to Make an Eco-Friendly Website — GreenGeeks",
+              "url": "https://www.greengeeks.com/blog/make-eco-friendly-website/",
+              "description": "Guide to eco-friendly site design, from a host that sells the service.",
+              "flags": []
+            },
+            {
+              "name": "Sustainable Web Design: How to Build a Sustainable Website? — Bowwe",
+              "url": "https://bowwe.com/blog/sustainable-website",
+              "description": "Builder-side guide to sustainable site design; vendor content, useful for component choices.",
+              "flags": []
+            },
+            {
+              "name": "6 steps to a greener website — Green the web",
+              "url": "https://greentheweb.com/6-steps-to-a-greener-website/",
+              "description": "Six-step checklist for greening a site, mapping onto the design-stage cards.",
+              "flags": []
+            },
+            {
+              "name": "How to Make Your Website More Eco-Friendly — 10 Green Tips",
+              "url": "https://www.websitebuilderexpert.com/building-websites/make-website-eco-friendly/",
+              "description": "Ten design and content tips aimed at reducing page weight.",
+              "flags": []
+            },
+            {
+              "name": "Power consumption of JPEG, WebP and AVIF",
+              "url": "https://fershad.com/writing/power-consumption-jpeg-webp-and-avif",
+              "description": "Firefox power-profiler tests on Apple Silicon found WebP cheapest at roughly 100–106 µWh per page load while AVIF cost 133–137 µWh, on admittedly small samples.",
+              "flags": []
+            },
+            {
+              "name": "Quantifying Carbon Emissions due to Online Third-Party Tracking",
+              "url": "https://arxiv.org/abs/2304.00927",
+              "description": "Third-party tracking inflates web data transmission by upwards of 21%, implying roughly 11 megatonnes of additional greenhouse gas emissions each year.",
+              "flags": []
+            },
+            {
+              "name": "CarbonTag: approximating energy consumption of online ads",
+              "url": "https://arxiv.org/abs/2211.00071",
+              "description": "Model trained on 25,000+ ads predicts per-ad rendering energy with R² of 0.67–0.97 and negligible overhead, enabling A–G energy labels for ads.",
+              "flags": []
+            },
+            {
+              "name": "Beyond Single-Dimensional Metrics for Digital Sustainability",
+              "url": "https://branch.climateaction.tech/issues/issue-3/beyond-single-dimensional-metrics-for-digital-sustainability/",
+              "description": "Argues single metrics invite Goodhart's-law gaming: halving server draw from 50W to 25W paradoxically worsened PUE from 2.0 to 3.0.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "NoLoJS — Reduce the JS Workload",
+              "url": "https://aarontgrogg.github.io/NoLoJS/",
+              "description": "Patterns for no-JS or low-JS builds, for cutting main-thread work on the request path.",
+              "flags": []
+            },
+            {
+              "name": "NoLoJS component index",
+              "url": "https://aarontgrogg.github.io/NoLoJS/components/filter/basic/index.html",
+              "description": "Filterable index of the NoLoJS components, ready to reuse instead of rebuilding per feature.",
+              "flags": []
+            },
+            {
+              "name": "Sustainable-software-guidelines",
+              "url": "https://github.com/sustainable-software-guidelines/Sustainable-Software-Development",
+              "description": "Guidelines for developing energy-efficient and sustainable software, from the Green Computing Pillar of the Green Digital Action Initiative.",
+              "flags": []
+            },
+            {
+              "name": "neuland/tokendashboard-frontend",
+              "url": "https://github.com/neuland/tokendashboard-frontend",
+              "description": "Frontend for a token dashboard; example of surfacing usage data inside the product.",
+              "flags": []
+            },
+            {
+              "name": "agentics efficiency-improver",
+              "url": "https://github.com/githubnext/agentics/blob/main/docs/efficiency-improver.md",
+              "description": "Agent definition for finding and fixing efficiency problems in a codebase.",
+              "flags": []
+            },
+            {
+              "name": "Alloy CSS",
+              "url": "https://alloyhtml.com/",
+              "description": "One stylesheet for server-rendered HTML, for keeping CSS payload small and static.",
+              "flags": []
+            },
+            {
+              "name": "Amazon Bedrock Prompt Shortening",
+              "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/advanced-prompt-optimization-shorten.html",
+              "description": "Prompt shortening setting in Bedrock Advanced Prompt Optimization that returns a shorter template only when it scores at least as high as the original on your own evaluation.",
+              "flags": []
+            },
+            {
+              "name": "Context Mode",
+              "url": "https://github.com/mksglu/context-mode",
+              "description": "MCP server that sandboxes tool calls and returns only the distilled result to the model.",
+              "flags": []
+            },
+            {
+              "name": "headroom",
+              "url": "https://github.com/headroomlabs-ai/headroom",
+              "description": "Context-compression tool for LLM and agent pipelines.",
+              "flags": []
+            },
+            {
+              "name": "lean-ctx",
+              "url": "https://github.com/yvgude/lean-ctx",
+              "description": "Rust MCP server mediating what a coding agent reads, with a savings ledger and an accounting of its own context overhead.",
+              "flags": []
+            },
+            {
+              "name": "LLMLingua",
+              "url": "https://github.com/microsoft/LLMLingua",
+              "description": "Microsoft prompt-compression library using a small model to drop low-information tokens before a prompt reaches the target model.",
+              "flags": []
+            },
+            {
+              "name": "llmtrim",
+              "url": "https://github.com/fkiene/llmtrim",
+              "description": "Local proxy compressing a coding agent's prompt, tool schemas and history before forwarding.",
+              "flags": []
+            },
+            {
+              "name": "rtk",
+              "url": "https://github.com/rtk-ai/rtk",
+              "description": "Single-binary Rust CLI proxy compressing the output of common dev commands before it reaches an agent's context window.",
+              "flags": []
+            },
+            {
+              "name": "snip",
+              "url": "https://github.com/edouard-claude/snip",
+              "description": "Single-binary Go CLI proxy filtering dev-command output before it reaches a coding agent, using declarative YAML filter pipelines.",
+              "flags": []
+            },
+            {
+              "name": "TOON",
+              "url": "https://github.com/toon-format/toon",
+              "description": "Compact, human-readable, lossless serialization of the JSON data model, designed for LLM input.",
+              "flags": []
+            },
+            {
+              "name": "CliffCompaction",
+              "url": "https://github.com/nguyenvuthientrang/cliffcompaction",
+              "description": "Autocompaction proxy that shrinks an agent's context only by truncating or dropping content, never by LLM rewriting.",
+              "flags": []
+            },
+            {
+              "name": "CTXAgent",
+              "url": "https://arxiv.org/abs/2610.34425",
+              "description": "Paper and open-source agent in which the model decides when to compact and curate its own context; compared on cost and task success against Claude Code, Codex and OpenCode.",
+              "flags": []
+            },
+            {
+              "name": "Repomix",
+              "url": "https://github.com/yamadashy/repomix",
+              "description": "Packs an entire repository into one AI-friendly file, reports token counts and uses Tree-sitter to compress code to signatures.",
+              "flags": []
+            },
+            {
+              "name": "Serena",
+              "url": "https://github.com/oraios/serena",
+              "description": "MCP toolkit giving a coding agent IDE-grade semantic code retrieval and editing.",
+              "flags": []
+            },
+            {
+              "name": "trace-mcp",
+              "url": "https://github.com/nikolai-vysotskyi/trace-mcp",
+              "description": "MCP server pre-indexing a repository into a symbol and dependency graph so an agent can query call graphs instead of reading files.",
+              "flags": []
+            },
+            {
+              "name": "SoL-Pi",
+              "url": "https://nvlabs.github.io/SoL-Pi/",
+              "description": "NVIDIA Labs extension for the Pi coding harness that packages four token-efficiency mechanisms.",
+              "flags": []
+            },
+            {
+              "name": "Anthropic Context Management",
+              "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+              "description": "Documentation for context editing, the memory tool and server-side compaction in the Claude API.",
+              "flags": []
+            }
+          ]
+        },
+        {
+          "heading": "Articles",
+          "resources": [
+            {
+              "name": "Energy-Efficient Node.js: Optimizing Backends for Green Computing",
+              "url": "https://systemweakness.com/energy-efficient-node-js-optimizing-backends-for-green-computing-9b8aef72d58f",
+              "description": "Backend optimisation write-up for Node.js: payload, async work and deferral.",
+              "flags": []
+            },
+            {
+              "name": "Energy Efficiency Across Programming Languages",
+              "url": "https://greenlab.di.uminho.pt/wp-content/uploads/2017/10/sleFinal.pdf",
+              "description": "Benchmarks ranked C most energy-efficient, with interpreted languages averaging 2,365J versus 120J for compiled languages; faster languages are not always greener.",
+              "flags": []
+            },
+            {
+              "name": "What are the greenest programming languages?",
+              "url": "https://medium.com/codex/what-are-the-greenest-programming-languages-e738774b1957",
+              "description": "Relays the 2017 Portuguese study benchmarking energy use across 27 programming languages, arguing its rankings still held after a 2021 update.",
+              "flags": []
+            },
+            {
+              "name": "Minification of State-in-Context Agents",
+              "url": "https://arxiv.org/abs/2606.01326",
+              "description": "ICPC 2026 study of minifying code in a coding agent's context, measuring input-token savings against the accuracy cost.",
+              "flags": []
+            },
+            {
+              "name": "AgentDiet",
+              "url": "https://arxiv.org/abs/2509.23586",
+              "description": "Paper on an inference-time module that strips useless, redundant and expired information from an agent's trajectory.",
+              "flags": []
+            },
+            {
+              "name": "Claude Code Compaction Engine",
+              "url": "https://barazany.dev/blog/claude-codes-compaction-engine",
+              "description": "Blog post on the three-tier compaction engine Claude Code uses to trim a filling context window, and its cache and correctness failure modes.",
+              "flags": []
+            },
+            {
+              "name": "Context Rot",
+              "url": "https://www.trychroma.com/research/context-rot",
+              "description": "Chroma study of how LLM output quality changes as input length grows, with task difficulty held fixed.",
+              "flags": []
+            },
+            {
+              "name": "The Physical Cost of Context",
+              "url": "https://arxiv.org/abs/2610.34763",
+              "description": "Measures coding-agent context policies by model calls, uncached prefill and GPU energy, and shows observation masking that cuts prompt tokens can raise uncached prefill.",
+              "flags": []
+            },
+            {
+              "name": "The Harness Tax",
+              "url": "https://www.eishanlawrence.com/blog/harness-bench/harness-efficiency-paper.pdf",
+              "description": "Holds model, tasks and gateway fixed across coding-harness configurations and compares tokens per solved task.",
+              "flags": []
+            },
+            {
+              "name": "When Instruction Files Go Stale",
+              "url": "https://arxiv.org/abs/2611.09802",
+              "description": "Measures tool calls, tokens and task success when an AGENTS.md or CLAUDE.md file holds a stale, corrected or removed line, across 732 Claude Code runs.",
+              "flags": []
+            },
+            {
+              "name": "Stop When Reasoning Converges",
+              "url": "https://arxiv.org/abs/2605.17672",
+              "description": "Paper on stopping reasoning once a solution has stabilised, to avoid wasted tokens and latency from overthinking.",
+              "flags": []
+            },
+            {
+              "name": "When More Reasoning Hurts",
+              "url": "https://arxiv.org/abs/2604.10739",
+              "description": "Paper on how giving a model more reasoning budget can lower performance and raise cost.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "CodeWeave",
+              "url": "https://github.com/HighTech-Innovators/CodeWeave",
+              "description": "Pipeline that finds energy and CO2 hotspots in a codebase and ships fixes; the code-optimisation side of the stage.",
+              "flags": []
+            },
+            {
+              "name": "Ec0lint",
+              "url": "https://github.com/ec0lint/ec0lint",
+              "description": "Static code analysis giving hints on reducing a website's carbon footprint during development; lower emissions per visit and quicker loading.",
+              "flags": []
+            },
+            {
+              "name": "ecoCode",
+              "url": "https://github.com/green-code-initiative/ecoCode",
+              "description": "Collective project providing static analysers that flag code structures with negative ecological impact: energy over-consumption, fatware, shortened device lifespan.",
+              "flags": []
+            },
+            {
+              "name": "Ecocode-mobile",
+              "url": "https://github.com/green-code-initiative/ecocode-mobile",
+              "description": "Android-specific edition of ecoCode, aimed at battery-limited devices.",
+              "flags": []
+            },
+            {
+              "name": "EcoCode-ios",
+              "url": "https://github.com/green-code-initiative/ecoCode-ios",
+              "description": "iOS-specific edition of ecoCode, same static analysers for battery-limited devices.",
+              "flags": []
+            },
+            {
+              "name": "Creedengo (formerly ecoCode)",
+              "url": "https://github.com/green-code-initiative/creedengo-rules-specifications",
+              "description": "SonarQube plugins for PHP, Python, Java, JavaScript and more, providing static analyzers that highlight code structures with a negative ecological impact.",
+              "flags": []
+            },
+            {
+              "name": "Green CodeQL",
+              "url": "https://github.com/green-code-initiative/green-codeql-queries",
+              "description": "GPL-3.0 collection of custom CodeQL queries flagging energy-related sustainability issues across six packs covering Java/Kotlin, Python, C/C++, JavaScript, C# and GitHub Actions.",
+              "flags": []
+            },
+            {
+              "name": "Greenlint",
+              "url": "https://github.com/fabiocicerchia/greenlint",
+              "description": "Static linter for carbon-inefficient patterns in code and CI: oversized images, missing caches, wasted compute.",
+              "flags": []
+            },
+            {
+              "name": "EcoSonar",
+              "url": "https://github.com/Accenture/EcoSonar",
+              "description": "Raises delivery-team awareness of environmental impact during development and promotes eco-design and accessibility practice.",
+              "flags": []
+            },
+            {
+              "name": "CAST Highlight",
+              "url": "https://learn.castsoftware.com/green-software/",
+              "description": "Automated source code analysis that identifies green deficiencies and tracks improvement across an application portfolio.",
+              "flags": []
+            },
+            {
+              "name": "oaklean.io",
+              "url": "https://oaklean.io/",
+              "description": "VS Code extension and test-framework integration that visualises JavaScript and TypeScript energy consumption, identifies energy-intensive code sections and suggests alternatives.",
+              "flags": []
+            },
+            {
+              "name": "Kernel_tuner",
+              "url": "https://github.com/kerneltuner/kernel_tuner",
+              "description": "Builds optimised GPU applications in CUDA, HIP, OpenCL or OpenACC; the project demonstrates optimising GPU code for energy efficiency.",
+              "flags": []
+            },
+            {
+              "name": "pruna",
+              "url": "https://github.com/PrunaAI/pruna",
+              "description": "AI inference optimisation framework integrating major model-compression algorithms for faster, smaller, greener models.",
+              "flags": []
+            },
+            {
+              "name": "CacheLint",
+              "url": "https://arxiv.org/abs/2610.34817",
+              "description": "Paper and static-analysis detector for prompt-caching mis-integration in agent code, built from 120 caching-related pull requests in 10 open-source agent systems.",
+              "flags": []
+            },
+            {
+              "name": "Coppers",
+              "url": "https://github.com/ThijsRay/coppers",
+              "description": "Measures the energy consumption of unit tests, in Rust.",
+              "flags": []
+            },
+            {
+              "name": "Zeus",
+              "url": "https://github.com/ml-energy/zeus",
+              "description": "Library for measuring and optimising deep learning energy use across NVIDIA and AMD GPUs, Apple Silicon, Jetson and CPU/DRAM, with power-limit and batch-size optimizers.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "CarbonRunner",
+              "url": "https://carbonrunner.io/",
+              "description": "Shifts compute, including AI training and GitHub Actions, to the lowest-carbon regions across AWS, Azure, GCP and Heata in real time; reports ESG data and never runs on servers above 100gCO2/kWh.",
+              "flags": []
+            },
+            {
+              "name": "Krystal Hosting",
+              "url": "https://krystalhosting.com/",
+              "description": "UK web host marketed on environmental commitments; a candidate for the hosting choice.",
+              "flags": []
+            },
+            {
+              "name": "GreenGeeks web hosting",
+              "url": "https://www.greengeeks.com/",
+              "description": "Eco-marketed shared and managed hosting; check the green claim before pinning it in the live configuration.",
+              "flags": []
+            },
+            {
+              "name": "Reforest Hosting",
+              "url": "https://www.reforesthosting.com/",
+              "description": "Eco web hosting tied to nature restoration; offset-based, so record it as such.",
+              "flags": []
+            },
+            {
+              "name": "Green Hosting — Make Hay Ethical E-Media",
+              "url": "https://www.green-hosting.co.uk/",
+              "description": "Green website hosting from an ethical e-media agency.",
+              "flags": []
+            },
+            {
+              "name": "Web Neutral Project",
+              "url": "https://www.webneutralproject.com/",
+              "description": "Carbon-neutral website service; verify the claim's basis before citing it.",
+              "flags": []
+            },
+            {
+              "name": "Cloud-carbon-footprint",
+              "url": "https://github.com/cloud-carbon-footprint/cloud-carbon-footprint",
+              "description": "Estimates energy use (kWh) and carbon emissions (metric tons CO2e) from public cloud usage.",
+              "flags": []
+            },
+            {
+              "name": "Cloud-scanner",
+              "url": "https://github.com/Boavizta/cloud-scanner",
+              "description": "Gets Boavizta impact data for an AWS cloud account's usage.",
+              "flags": []
+            },
+            {
+              "name": "Cloud Assess",
+              "url": "https://github.com/kleis-technology/cloud-assess",
+              "description": "Open-source cloud carbon calculator assessing a cloud service's footprint automatically.",
+              "flags": []
+            },
+            {
+              "name": "Green-cost-explorer",
+              "url": "https://github.com/thegreenwebfoundation/green-cost-explorer",
+              "description": "Shows how much of an AWS cloud bill is spent on fossil fuels; the awesome list marks it unmaintained, archived September 2023.",
+              "flags": []
+            },
+            {
+              "name": "PSElectricityMaps",
+              "url": "https://github.com/cloudyspells/PSElectricityMaps",
+              "description": "PowerShell module fetching CO2 Signal emissions data for an Azure region during deployments; free-account data, so simulation rather than production.",
+              "flags": []
+            },
+            {
+              "name": "PSWattTime",
+              "url": "https://github.com/cloudyspells/PSWattTime",
+              "description": "PowerShell module fetching WattTime emissions data for an Azure region during deployments.",
+              "flags": []
+            },
+            {
+              "name": "Carbon-appinsights",
+              "url": "https://github.com/cloudyspells/carbon-appinsights",
+              "description": "Azure Functions solution logging Electricity Maps emissions data for Azure regions into Azure Monitor for alerting and automated actions.",
+              "flags": []
+            },
+            {
+              "name": "Cloud-jewels",
+              "url": "https://github.com/etsy/cloud-jewels",
+              "description": "Energy-estimation coefficients and scripts converting GCP billing data into 30-day kWh estimates for CPU, GPU, memory, storage and network; unmaintained since 2020.",
+              "flags": []
+            }
+          ]
+        },
+        {
+          "heading": "Articles",
+          "resources": [
+            {
+              "name": "Your DevOps Pipeline Is Already a Sustainability Program",
+              "url": "https://devops.com/your-devops-pipeline-is-already-a-sustainability-program/",
+              "description": "Argues CI/CD practice already delivers sustainability gains: deploy only changes, cache builds, skip rebuilds.",
+              "flags": []
+            },
+            {
+              "name": "How we're making Dropbox data centers 100% carbon neutral",
+              "url": "https://dropbox.tech/infrastructure/making-dropbox-data-centers-carbon-neutral",
+              "description": "Details a 15% data-centre footprint cut in 18 months via PUE 17% below industry average and HDD standby saving 50% on storage hosts.",
+              "flags": []
+            },
+            {
+              "name": "Google Apps: Energy Efficiency in the Cloud",
+              "url": "https://static.googleusercontent.com/media/www.google.com/en//green/pdf/google-apps.pdf",
+              "description": "A typical company switching to cloud-hosted office apps saves an estimated 68–87% of office computing energy; GSA's migration cut server energy nearly 90%.",
+              "flags": []
+            },
+            {
+              "name": "Hiding Greenhouse Gas Emissions in the Cloud",
+              "url": "https://www.nature.com/articles/s41558-020-0837-6",
+              "description": "Moving IT to the cloud shifts emissions out of Scope 1 and 2 into Scope 3, letting firms obscure footprints as cloud spending reached $288 billion in 2019.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "Kepler",
+              "url": "https://github.com/sustainable-computing-io/kepler",
+              "description": "Kubernetes-based Efficient Power Level Exporter: uses eBPF to probe energy-related system stats and exports them as Prometheus metrics.",
+              "flags": []
+            },
+            {
+              "name": "Scaphandre",
+              "url": "https://github.com/hubblo-org/scaphandre",
+              "description": "Power measurement for bare-metal hosts, Prometheus and workloads inside Docker containers.",
+              "flags": []
+            },
+            {
+              "name": "Ipmitool",
+              "url": "https://github.com/ipmitool/ipmitool",
+              "description": "Open-source tool reading the power consumption of a bare-metal machine through DCMI, the IPMI extension.",
+              "flags": []
+            },
+            {
+              "name": "FreeIPMI",
+              "url": "https://www.gnu.org/software/freeipmi/",
+              "description": "Reads the power consumption of a bare-metal machine through DCMI, the IPMI extension.",
+              "flags": []
+            },
+            {
+              "name": "PowerTOP",
+              "url": "https://github.com/fenrus75/powertop",
+              "description": "Linux tool to diagnose issues with power consumption and power management.",
+              "flags": []
+            },
+            {
+              "name": "Kube-green",
+              "url": "https://github.com/kube-green/kube-green",
+              "description": "Kubernetes add-on that automatically shuts down selected resources when you do not need them.",
+              "flags": []
+            },
+            {
+              "name": "Compute Gardener — Carbon-Aware Kubernetes Scheduling",
+              "url": "https://www.compute-gardener.com/",
+              "description": "Carbon-aware scheduling for Kubernetes, to time-shift workloads into cleaner hours.",
+              "flags": []
+            },
+            {
+              "name": "Compute Gardener Scheduler",
+              "url": "https://github.com/elevated-systems/compute-gardener-scheduler",
+              "description": "Kubernetes scheduler plugin shifting flexible compute in time and location using real-time carbon intensity and time-of-use prices, with workload energy budgets and Kepler metrics.",
+              "flags": []
+            },
+            {
+              "name": "Carbon-aware-keda-operator",
+              "url": "https://github.com/Azure/carbon-aware-keda-operator",
+              "description": "Kubernetes operator that helps KEDA scale Kubernetes workloads based on carbon intensity.",
+              "flags": []
+            },
+            {
+              "name": "Grid-intensity-go",
+              "url": "https://github.com/thegreenwebfoundation/grid-intensity-go",
+              "description": "Go tool designed for Kubernetes, Nomad and other schedulers, to factor carbon intensity into where and when jobs run.",
+              "flags": []
+            },
+            {
+              "name": "Carbon-minimiser",
+              "url": "https://github.com/bbc/carbon-minimiser",
+              "description": "Estimates the optimal time to run actions across England, Scotland and Wales from the National Grid Carbon Intensity API.",
+              "flags": []
+            },
+            {
+              "name": "Hangfire.Community.CarbonAwareExecution",
+              "url": "https://github.com/bluehands/Hangfire.Community.CarbonAwareExecution",
+              "description": "Hangfire extension scheduling tasks into the window of minimal grid carbon intensity, based on emission forecasts.",
+              "flags": []
+            },
+            {
+              "name": "GreenScheduled",
+              "url": "https://github.com/carbonintensityio/green-scheduler",
+              "description": "Apache-2.0 Java library adding a @GreenScheduled annotation for Spring Boot and Quarkus that shifts jobs to the lowest-carbon hour in a window using the carbonintensity.io API.",
+              "flags": []
+            },
+            {
+              "name": "ebb-ai",
+              "url": "https://www.ebb-ai.com",
+              "description": "Apache-2.0 MCP server exposing nine tools that defer non-urgent LLM jobs to the cleanest grid hour within a deadline across 31 regions, logging per-task carbon receipts.",
+              "flags": []
+            },
+            {
+              "name": "CEEMS",
+              "url": "https://ceems-dev.github.io/ceems/",
+              "description": "Compute Energy and Emissions Monitoring Stack: energy and equivalent emissions alongside performance, I/O and network metrics for SLURM, OpenStack and Kubernetes workloads.",
+              "flags": []
+            },
+            {
+              "name": "CO2Scope",
+              "url": "https://www.easyvirt.com/en/co2scope-reduce-the-carbon-footprint-of-it-services/",
+              "description": "Commercial solution monitoring the real-time CO2 emissions of IT services, virtual machines and servers.",
+              "flags": []
+            },
+            {
+              "name": "Geopm",
+              "url": "https://github.com/geopm/geopm",
+              "description": "Global Extensible Open Power Manager, a framework for exploring power and energy optimisations on platforms with heterogeneous computing hardware.",
+              "flags": []
+            },
+            {
+              "name": "PowerAPI",
+              "url": "https://powerapi.org",
+              "description": "Linux software-defined power meter estimating process-scale power consumption in real time.",
+              "flags": []
+            },
+            {
+              "name": "PowerJoular",
+              "url": "https://github.com/joular/powerjoular",
+              "description": "Monitors the power consumption of software and hardware components in real time.",
+              "flags": []
+            },
+            {
+              "name": "Power Hog",
+              "url": "https://github.com/green-coding-solutions/hog/",
+              "description": "macOS tool visualising the resource usage (energy, carbon, energy impact) of processes over time.",
+              "flags": []
+            },
+            {
+              "name": "PowerLetrics",
+              "url": "https://github.com/green-kernel/powerletrics",
+              "description": "Framework monitoring and analysing power consumption metrics at process level on Linux.",
+              "flags": []
+            },
+            {
+              "name": "Green Kernel",
+              "url": "https://github.com/green-kernel",
+              "description": "Linux kernel addition letting developers and end users see and quantify the energy cost of running software per process.",
+              "flags": []
+            },
+            {
+              "name": "Cpu-energy-meter",
+              "url": "https://github.com/sosy-lab/cpu-energy-meter",
+              "description": "Tool for measuring the energy consumption of Intel CPUs.",
+              "flags": []
+            },
+            {
+              "name": "Tracarbon",
+              "url": "https://github.com/fvaleye/tracarbon",
+              "description": "Tracks a device's energy consumption and calculates carbon emissions using your location.",
+              "flags": []
+            },
+            {
+              "name": "greenops-observability-reference-architecture",
+              "url": "https://github.com/didiViking/greenops-observability-reference-architecture",
+              "description": "Reference architecture for green observability, wiring energy data into monitoring.",
+              "flags": []
+            },
+            {
+              "name": "Gravity — carbon and energy management",
+              "url": "https://www.gravityplatform.com/",
+              "description": "Enterprise carbon and energy management platform, for the reporting layer above telemetry.",
+              "flags": []
+            },
+            {
+              "name": "ISO/IEC 30134-1:2016 — Data centre KPIs",
+              "url": "https://www.iso.org/standard/63450.html",
+              "description": "Overview of data centre key performance indicators, including energy metrics.",
+              "flags": []
+            }
+          ]
+        },
+        {
+          "heading": "Articles",
+          "resources": [
+            {
+              "name": "How to build your own green observability pipeline",
+              "url": "https://www.youtube.com/watch?v=YInhHfUZsLc",
+              "description": "Conference talk on building a green observability pipeline from telemetry.",
+              "flags": []
+            },
+            {
+              "name": "Let's Wait Awhile: Temporal Workload Shifting in the Cloud",
+              "url": "https://arxiv.org/abs/2110.13234",
+              "description": "Characterising delay-tolerant workloads, it quantifies emission savings from shifting them to low-carbon hours across Germany, Great Britain, France and California during 2020.",
+              "flags": []
+            },
+            {
+              "name": "Carbon-Aware Computing for Datacenters",
+              "url": "https://arxiv.org/abs/2106.11750",
+              "description": "Google's production system uses day-ahead carbon-intensity forecasts and Virtual Capacity Curves to delay temporally flexible workloads into greener hours while preserving daily fleet capacity.",
+              "flags": []
+            },
+            {
+              "name": "Quantifying the Benefits of Carbon-Aware Temporal and Spatial Workload Shifting",
+              "url": "https://arxiv.org/abs/2306.06502",
+              "description": "Across carbon-intensity data from 123 cloud regions, practical spatiotemporal shifting gains are limited, simple policies capture most of them, and benefits shrink as grids decarbonise.",
+              "flags": []
+            },
+            {
+              "name": "Zeus: Understanding and Optimizing GPU Energy Consumption of DNN Training",
+              "url": "https://www.usenix.org/conference/nsdi23/presentation/you",
+              "description": "Automatically tunes job- and GPU-level knobs to navigate the energy-performance tradeoff, improving DNN training energy efficiency 15.3% to 75.8% without offline profiling.",
+              "flags": []
+            },
+            {
+              "name": "Carbon-Neutralized Task Scheduling for Green Computing Networks",
+              "url": "https://arxiv.org/abs/2209.02198",
+              "description": "A carbon-intensity-aware scheduling policy built on Lyapunov drift-plus-penalty optimisation cut cumulative emissions from AI training tasks by 54% versus queue-length-based scheduling.",
+              "flags": []
+            },
+            {
+              "name": "Power consumption and efficiency of cooling in a Data Center",
+              "url": "https://ieeexplore.ieee.org/document/5697800",
+              "description": "Roughly half of CRAC airflow bypassed the racks; adding front covers to direct airflow raised cooling efficiency from 1.9 to 12.9.",
+              "flags": []
+            },
+            {
+              "name": "Verifiable Sustainability in Data Centers",
+              "url": "https://arxiv.org/abs/2307.11993",
+              "description": "Argues existing pipelines for collecting, aggregating and reporting data centre sustainability data are vulnerable to cyberattack and misuse.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "GitHub Green Software Directory",
+              "url": "https://github.com/github/GreenSoftwareDirectory",
+              "description": "Index of green software tools on GitHub, so parts of a retiring project can be reused rather than rebuilt.",
+              "flags": []
+            },
+            {
+              "name": "Open Sustainable Technology",
+              "url": "https://opensustain.tech/",
+              "description": "Curated directory of open projects in climate and sustainability, a source of components to reuse.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "beyond": [
+    {
+      "sheet": "Organizations",
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "Green Software Foundation",
+              "url": "https://greensoftware.foundation",
+              "description": "Linux Foundation-affiliated nonprofit of over 100 member organisations publishing green software standards, including the ISO-certified SCI specification, plus free practitioner training.",
+              "flags": []
+            },
+            {
+              "name": "Patterns",
+              "url": "https://github.com/Green-Software-Foundation/patterns",
+              "description": "Open-source database of software patterns reviewed and curated by the Green Software Foundation across a wide range of categories.",
+              "flags": []
+            },
+            {
+              "name": "Tech Carbon Standard",
+              "url": "https://github.com/ScottLogic/Technology-Carbon-Standard",
+              "description": "Proposed standard giving a unified structure for understanding, quantifying and reducing an organisation's technology emissions.",
+              "flags": []
+            },
+            {
+              "name": "Green Web Foundation",
+              "url": "https://www.thegreenwebfoundation.org/",
+              "description": "Independent nonprofit in Amsterdam and Berlin working toward a fossil-free internet by 2030; maintains the green hosting dataset, CO2.js and carbon.txt.",
+              "flags": []
+            },
+            {
+              "name": "Who supports our mission — Green Web Foundation",
+              "url": "https://www.thegreenwebfoundation.org/who-supports-our-mission/",
+              "description": "Supporters and partners page; useful for supplier shortlisting.",
+              "flags": []
+            },
+            {
+              "name": "Eco-Friendly Web Alliance",
+              "url": "https://ecofriendlyweb.org/",
+              "description": "Standards and advocacy group for a lower-carbon web.",
+              "flags": []
+            },
+            {
+              "name": "Sustainable Web Manifesto",
+              "url": "https://www.sustainablewebmanifesto.com/",
+              "description": "Public commitment for teams to sign, useful for framing the project's stated intent.",
+              "flags": []
+            },
+            {
+              "name": "Clean Creatives",
+              "url": "https://cleancreatives.org/",
+              "description": "Campaign for agencies to drop fossil fuel clients.",
+              "flags": []
+            },
+            {
+              "name": "Wholegrain Digital",
+              "url": "https://www.wholegraindigital.com/",
+              "description": "Sustainable WordPress agency, co-author of the Sustainable Web Design Model.",
+              "flags": []
+            },
+            {
+              "name": "Make Hay — Green & Ethical Web Design",
+              "url": "https://www.makehay.co.uk/",
+              "description": "Green and ethical web design agency.",
+              "flags": []
+            },
+            {
+              "name": "Low-Carbon Digital",
+              "url": "https://low-carbon.digital/",
+              "description": "Sustainable digital consultancy; a partner rather than a tool.",
+              "flags": []
+            },
+            {
+              "name": "Green IT (greenit.fr)",
+              "url": "https://www.greenit.fr/",
+              "description": "French specialists in digital sobriety, web ecodesign, slow tech and frugal AI.",
+              "flags": []
+            },
+            {
+              "name": "Green Code Initiative",
+              "url": "https://green-code-initiative.org",
+              "description": "France-based open-source community of 36 repositories maintaining Creedengo, a set of SonarQube plugins flagging eco-design rule violations in Java, Python and PHP.",
+              "flags": []
+            },
+            {
+              "name": "Green Software Design (Bundesverband Green Software e.V.)",
+              "url": "https://www.greensoftwaredesign.com/en/",
+              "description": "German association uniting companies and research institutes, offering the Green Software Expertyzer assessment tool and a Green Software Design certification label.",
+              "flags": []
+            },
+            {
+              "name": "Green Software Landscape",
+              "url": "https://landscape.bundesverband-green-software.de/",
+              "description": "Catalog of green-software tools maintained by Bundesverband Green Software e.V., with AI training and inference energy subcategories.",
+              "flags": []
+            },
+            {
+              "name": "Digital Emissions",
+              "url": "https://www.digitalemissions.org",
+              "description": "US 501(c)(3) nonprofit focused on responsible, green and ethical AI, publishing educational resources, digital carbon footprint simulators and a sustainability learning platform.",
+              "flags": []
+            },
+            {
+              "name": "Roll the Cloud",
+              "url": "https://rtc.eco/",
+              "description": "US 501(c)(3) nonprofit building low-carbon software tools, plus community gardens and awareness apparel.",
+              "flags": []
+            },
+            {
+              "name": "SustainableIT.org",
+              "url": "https://www.sustainableIT.org",
+              "description": "501(c)(6) trade association of 70+ member organisations publishing IT sustainability standards covering 240 ESG topics and metrics.",
+              "flags": []
+            },
+            {
+              "name": "The Green Grid",
+              "url": "https://www.thegreengrid.org/",
+              "description": "ITI-affiliated industry association founded in 2007 that develops data centre efficiency metrics such as Water Usage Impact and Data Center Resource Effectiveness.",
+              "flags": []
+            },
+            {
+              "name": "The Shift Project",
+              "url": "https://theshiftproject.org/en/publications/lean-ict/",
+              "description": "French think tank whose Lean ICT project produced the widely cited report on digital sobriety and the energy footprint of information technology.",
+              "flags": []
+            },
+            {
+              "name": "Nonzero Sum",
+              "url": "https://nonzerosumsolutions.com/",
+              "description": "Climate and sustainability consultancy.",
+              "flags": []
+            },
+            {
+              "name": "systemstree.net",
+              "url": "https://systemstree.net/",
+              "description": "Systems-change consultancy for sustainable tech.",
+              "flags": []
+            },
+            {
+              "name": "Strategically Green",
+              "url": "https://www.strategically.green/",
+              "description": "Sustainability strategy consultancy content.",
+              "flags": []
+            },
+            {
+              "name": "Unravel Carbon",
+              "url": "https://www.unravelcarbon.com/",
+              "description": "AI platform for business sustainability and emissions accounting.",
+              "flags": []
+            },
+            {
+              "name": "Brightest",
+              "url": "https://www.brightest.io/",
+              "description": "ESG and CSR measurement and reporting software.",
+              "flags": []
+            },
+            {
+              "name": "Sustainability Exchange — Amazon",
+              "url": "https://sustainabilityexchange.amazon.com/",
+              "description": "Amazon sustainability resource hub; vendor content.",
+              "flags": []
+            },
+            {
+              "name": "Climate Change AI",
+              "url": "https://www.climatechange.ai/",
+              "description": "Global nonprofit catalysing work at the intersection of machine learning and climate change through workshops, summer schools and innovation grants.",
+              "flags": []
+            },
+            {
+              "name": "Centre for AI & Climate",
+              "url": "https://www.c-ai-c.org/",
+              "description": "Policy and research organisation on AI's climate impact.",
+              "flags": []
+            },
+            {
+              "name": "Climate AI Nordics",
+              "url": "https://climateainordics.com/",
+              "description": "Nordic network on AI and climate.",
+              "flags": []
+            },
+            {
+              "name": "Sustainability in the Digital Age and Future Earth Canada Hub",
+              "url": "https://sustainabilitydigitalage.org/",
+              "description": "Research network on digital sustainability.",
+              "flags": []
+            },
+            {
+              "name": "Bits & Trees",
+              "url": "https://bits-und-baeume.org/",
+              "description": "German movement for digitalisation and sustainability.",
+              "flags": []
+            },
+            {
+              "name": "Data For Good",
+              "url": "https://dataforgood.fr/",
+              "description": "French citizen tech collective applying data to social and environmental causes.",
+              "flags": []
+            },
+            {
+              "name": "Planetary Computer",
+              "url": "https://planetarycomputer.microsoft.com/",
+              "description": "Microsoft environmental data platform; climate-domain data rather than software carbon.",
+              "flags": []
+            },
+            {
+              "name": "Sustainable AI Group",
+              "url": "https://sustainableaigroup.com/",
+              "description": "Group publishing AI inference energy and CO2e data, behind CLEER.",
+              "flags": []
+            },
+            {
+              "name": "GreenPT",
+              "url": "https://greenpt.com/us",
+              "description": "Privacy-first AI service publishing measured energy and carbon.",
+              "flags": []
+            },
+            {
+              "name": "GreenPT pricing",
+              "url": "https://greenpt.com/us/pricing",
+              "description": "Pricing page for the same service, from $5.00 per month per the bookmark title.",
+              "flags": []
+            },
+            {
+              "name": "Be Green AI",
+              "url": "https://www.begreenai.com/",
+              "description": "Responsible AI guidance site.",
+              "flags": []
+            },
+            {
+              "name": "True Price of AI",
+              "url": "https://truepriceofai.org/",
+              "description": "Campaign on the real cost of AI; awareness rather than implementation.",
+              "flags": []
+            },
+            {
+              "name": "Enabled Emissions",
+              "url": "https://www.enabledemissions.com/",
+              "description": "Campaign holding big tech accountable for emissions.",
+              "flags": []
+            },
+            {
+              "name": "Cloud Sustainability Watch",
+              "url": "https://cloud.sustainability.watch/",
+              "description": "Advocacy to cut the climate impact of cloud, AI and data centres.",
+              "flags": []
+            },
+            {
+              "name": "Data Center Policy Map",
+              "url": "https://dcopposition.carbon-direct.com/",
+              "description": "Map of data centre policy positions, for region and policy context.",
+              "flags": []
+            },
+            {
+              "name": "Koru Labs",
+              "url": "https://www.korulabs.ai/",
+              "description": "AI sustainability venture; the bookmark title gives no further detail.",
+              "flags": []
+            },
+            {
+              "name": "Terra Cognita",
+              "url": "https://www.terra-cognita.ai/en",
+              "description": "AI and climate organisation; the bookmark title gives no further detail.",
+              "flags": []
+            },
+            {
+              "name": "Carbon 2c",
+              "url": "https://www.carbon2c.com/",
+              "description": "Carbon-related service site; the bookmark title gives no further detail.",
+              "flags": []
+            },
+            {
+              "name": "TreeClicks",
+              "url": "https://www.treeclicks.com/#why-free",
+              "description": "Chrome extension funding tree planting; offsetting, not a build tool.",
+              "flags": []
+            },
+            {
+              "name": "Search For Trees",
+              "url": "https://www.searchfortrees.com/#gsc.tab=0",
+              "description": "Search engine that funds tree planting; offsetting.",
+              "flags": []
+            },
+            {
+              "name": "Offset AI",
+              "url": "https://chromewebstore.google.com/detail/offset-ai/cmbidpkgjeeobhifdhhjkbmfbjicoalk",
+              "description": "Chrome extension that offsets AI usage; offset-based.",
+              "flags": []
+            },
+            {
+              "name": "ClimoraLens app",
+              "url": "https://apps.apple.com/us/app/climoralens/id6808344842",
+              "description": "Climate app on the App Store; the bookmark title gives no further detail.",
+              "flags": []
+            },
+            {
+              "name": "DocSend document",
+              "url": "https://docsend.com/view/tah9nsaz3qkxsud2",
+              "description": "DocSend-hosted document; the bookmark title gives no subject, so its content is unidentified.",
+              "flags": []
+            },
+            {
+              "name": "Garbology NYC",
+              "url": "https://devpost.com/software/garbology-nyc",
+              "description": "Hackathon project on NYC waste sorting; unrelated to software carbon, kept for completeness.",
+              "flags": []
+            },
+            {
+              "name": "Ask Professor Green",
+              "url": "https://sanitation.lacity.gov/services/ask-professor-green-your-247-sorting-expert",
+              "description": "LA sanitation sorting assistant; unrelated to software carbon, kept for completeness.",
+              "flags": []
+            },
+            {
+              "name": "Poets for Science",
+              "url": "https://poetsforscience.org/",
+              "description": "Science communication project; adjacent only.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet": "Communities & Events",
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "Climate Action Tech",
+              "url": "https://climateaction.tech",
+              "description": "Slack-based community of practice with over 10,000 tech workers driving climate action through green software, sustainable product design and low-carbon infrastructure.",
+              "flags": []
+            },
+            {
+              "name": "Climate Collective",
+              "url": "https://climatecollective.org/",
+              "description": "Climate tech community and network; bookmark title only.",
+              "flags": []
+            },
+            {
+              "name": "Circuit Breakers — Tech Workers Coalition",
+              "url": "https://techworkerscoalition.org/circuit-breakers/",
+              "description": "Conference on workers organising in tech.",
+              "flags": []
+            },
+            {
+              "name": "Green IO London 2026",
+              "url": "https://greenio.tech/conference/22/london-2026-september",
+              "description": "Sustainable tech conference listing; source of talks and speakers.",
+              "flags": []
+            },
+            {
+              "name": "Carbon as a First-Class Signal: OpenTelemetry standard",
+              "url": "https://ocgroups.dev/cncf/group/j4uafrf/event/tfwy223",
+              "description": "CNCF session on designing a standard for carbon as an OpenTelemetry signal.",
+              "flags": []
+            },
+            {
+              "name": "Green Tech South West",
+              "url": "https://greentechsouthwest.org/",
+              "description": "Regional green tech community and events.",
+              "flags": []
+            },
+            {
+              "name": "Women in Cleantech — LACI",
+              "url": "https://laincubator.org/women-in-cleantech/",
+              "description": "Programme supporting women in cleantech.",
+              "flags": []
+            },
+            {
+              "name": "Women in Cleantech and Sustainability",
+              "url": "https://www.womenincleantechsustainability.org/",
+              "description": "Network, events and jobs for women in cleantech.",
+              "flags": []
+            },
+            {
+              "name": "Crewz events",
+              "url": "https://crewz.co/events?organizer=Women%20in%20Cleantech%20and%20Sustainability",
+              "description": "Event listings for the Women in Cleantech and Sustainability network.",
+              "flags": []
+            },
+            {
+              "name": "ECO:NECT",
+              "url": "https://econect.life/",
+              "description": "Digital business card for eco-conscious professionals; networking only.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet": "Learning & Certifications",
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "Learn Green Software",
+              "url": "https://learn.greensoftware.foundation/",
+              "description": "Free learning material from the Green Software Foundation.",
+              "flags": []
+            },
+            {
+              "name": "Sustainable Software Engineering by openHPI",
+              "url": "https://open.hpi.de/courses/sustainablesoftware2022",
+              "description": "Free two-week self-paced MOOC from the Hasso Plattner Institute on resource-efficient software development, aimed at developers and architects.",
+              "flags": []
+            },
+            {
+              "name": "Harvard ENVR S-186: Enabling a Sustainable Digital Transformation",
+              "url": "https://coursebrowser.dce.harvard.edu/course/enabling-a-sustainable-digital-transformation/",
+              "description": "Course taught online, covering digital carbon footprints, sustainable digital transformation and digital justice.",
+              "flags": []
+            },
+            {
+              "name": "MOOC Numérique Responsable",
+              "url": "https://gridboy.github.io/MOOC-Numerique-Responsable/",
+              "description": "Free CC0-licensed catalog aggregating French-language courses on responsible digital practices, green IT and responsible AI.",
+              "flags": []
+            },
+            {
+              "name": "Curso de Desarrollo de software medioambientalmente sostenible",
+              "url": "https://www.adrformacion.com/cursos/greensoft/greensoft.html",
+              "description": "Paid 20-hour Spanish-language online course from ADR Formación covering data-centre footprints, green coding, carbon measurement and nine practical exercises.",
+              "flags": []
+            },
+            {
+              "name": "Carbon Literacy Project — Digital & Tech",
+              "url": "https://carbonliteracy.com/digital-tech/",
+              "description": "Carbon literacy training aimed at digital and tech teams.",
+              "flags": []
+            },
+            {
+              "name": "Principles of Sustainable Software Engineering — Microsoft Learn",
+              "url": "https://learn.microsoft.com/training/modules/sustainable-software-engineering-overview/",
+              "description": "Free beginner-level Learn module covering the six principles of sustainable software engineering across ten self-paced units with an assessment.",
+              "flags": []
+            },
+            {
+              "name": "Using AI without costing the earth: Frugal AI",
+              "url": "https://maven.com/p/d3010c/using-ai-without-costing-the-earth-frugal-ai",
+              "description": "Course on frugal AI practice, for the ai-flagged decisions.",
+              "flags": []
+            },
+            {
+              "name": "Sustainability of AI (Maven)",
+              "url": "https://maven.com/p/6d33b9",
+              "description": "Course listing on sustainability of AI; the bookmark title gives no further detail.",
+              "flags": []
+            },
+            {
+              "name": "AI and Sustainability (Maven)",
+              "url": "https://maven.com/p/e0be94/ai-and-sustainability",
+              "description": "Course on AI and sustainability.",
+              "flags": []
+            },
+            {
+              "name": "101 Green Software: A Practical Guide for Developers & Architects",
+              "url": "https://www.amazon.com/dp/B0BPPF82H9",
+              "description": "Ioannis Kolaxis's short self-published guide with practical guidelines for reducing the resources used by data centres, networks and end-user devices.",
+              "flags": []
+            },
+            {
+              "name": "Building Green Software: A Sustainable Approach to Software Development and Operations",
+              "url": "https://www.oreilly.com/library/view/building-green-software/9781098150617/",
+              "description": "O'Reilly book by Anne Currie, Sarah Hsu and Sara Bergman on carbon awareness, code and hardware efficiency, and operating greener cloud systems.",
+              "flags": []
+            },
+            {
+              "name": "Designing for Sustainability: A Guide to Building Greener Digital Products and Services",
+              "url": "https://www.amazon.co.uk/dp/1491935774",
+              "description": "Tim Frick's O'Reilly book presenting a sustainability framework for digital products spanning content strategy, performance, user experience and green hosting.",
+              "flags": []
+            },
+            {
+              "name": "Empowering Green Initiatives with IT: A Strategy and Implementation Guide",
+              "url": "https://www.amazon.co.uk/dp/0470587520",
+              "description": "Carl H. Speshock's Wiley guide to aligning IT departments and tooling with corporate green initiatives, sustainability reporting and environmental management systems.",
+              "flags": []
+            },
+            {
+              "name": "Green IT For Dummies",
+              "url": "https://www.amazon.co.uk/dp/0470386886",
+              "description": "Carol Baroudi and co-authors' Wiley introduction to energy audits, data-centre efficiency, equipment lifespan and organisation-wide green IT programmes.",
+              "flags": []
+            },
+            {
+              "name": "Green Software Essentials: A Q&A Guide for Practitioners",
+              "url": "https://www.amazon.com/dp/B0CNPZ3465",
+              "description": "Question-and-answer primer by Sanjay Podder and Navveen Balani introducing green software concepts and practices for engineering practitioners.",
+              "flags": []
+            },
+            {
+              "name": "GreenOps & GreenCoding: Practical Approaches for Sustainable Software",
+              "url": "https://greenops.fabiocicerchia.it/",
+              "description": "Free early-release ebook by Fabio Cicerchia covering energy-efficient code, GreenOps for cloud and DevOps, and lifecycle thinking across thirteen chapters.",
+              "flags": []
+            },
+            {
+              "name": "Sustainable IT Playbook for Technology Leaders",
+              "url": "https://www.amazon.co.uk/dp/1803230347",
+              "description": "Niklas Sundberg's Packt playbook on sustainable IT strategy, carbon accounting, data-centre efficiency and circular economy, with corporate case studies.",
+              "flags": []
+            },
+            {
+              "name": "Sustainable Web Design",
+              "url": "https://www.goodreads.com/en/book/show/56861271-sustainable-web-design",
+              "description": "Tom Greenwood's A Book Apart title on measuring and reducing website carbon emissions through design, code and hosting choices.",
+              "flags": []
+            },
+            {
+              "name": "The Green IT Guide",
+              "url": "https://www.oreilly.com/library/view/the-green-it/9781484280577/",
+              "description": "Mike Halsey's Apress guide to ten steps toward carbon-neutral IT infrastructure, covering power management, cloud provider policies and e-waste reduction.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet": "Jobs",
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "ClimateTechList",
+              "url": "https://www.climatetechlist.com/",
+              "description": "Directory of climate tech companies and jobs.",
+              "flags": []
+            },
+            {
+              "name": "ClimateTechList jobs",
+              "url": "https://www.climatetechlist.com/jobs",
+              "description": "Job board for climate tech roles, for staffing a green project.",
+              "flags": []
+            },
+            {
+              "name": "Climate Tech Careers",
+              "url": "https://www.climatetechcareers.com/",
+              "description": "Climate tech job board.",
+              "flags": []
+            },
+            {
+              "name": "Greentown Labs jobs",
+              "url": "https://jobs.greentown.org/jobs",
+              "description": "Roles at Greentown climate tech companies.",
+              "flags": []
+            },
+            {
+              "name": "Work on Climate — data job guide",
+              "url": "https://workonclimate.notion.site/The-Absolute-Beginner-s-Guide-to-Getting-a-Data-Job-in-Climate-e54eaa96e8a64c9ca9627b8fc5994417",
+              "description": "Beginner guide to climate data roles.",
+              "flags": []
+            }
+          ]
+        },
+        {
+          "heading": "Articles",
+          "resources": [
+            {
+              "name": "How can software engineers help to build climate solutions?",
+              "url": "https://leventov.medium.com/how-can-software-engineers-help-to-build-climate-solutions-31fdf6af2e91",
+              "description": "Essay on where engineers fit in climate work.",
+              "flags": []
+            },
+            {
+              "name": "How to find a job in a tech company helping to combat climate change",
+              "url": "https://leventov.medium.com/how-to-find-a-job-in-a-tech-company-helping-to-combat-climate-change-practical-guide-e212e262a32",
+              "description": "Practical job-search guide for climate tech.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sheet": "News & Media",
+      "groups": [
+        {
+          "heading": null,
+          "resources": [
+            {
+              "name": "BetterTech",
+              "url": "https://bettertech.blog/",
+              "description": "Blog on more responsible technology, including frugal AI.",
+              "flags": []
+            },
+            {
+              "name": "The AI Sustainability Podcast",
+              "url": "https://open.spotify.com/show/0XiTRyxqQ5V6JbcujkTB3h",
+              "description": "Podcast series on AI and sustainability.",
+              "flags": []
+            },
+            {
+              "name": "the-sustainable.dev",
+              "url": "https://the-sustainable.dev/",
+              "description": "Site named the-sustainable.dev; the bookmark title gives no further detail.",
+              "flags": []
+            },
+            {
+              "name": "Branch — A Just and Sustainable Internet for All",
+              "url": "https://branch.climateaction.tech/",
+              "description": "Publication from Climate Action Tech on a just and sustainable internet.",
+              "flags": []
+            }
+          ]
+        },
+        {
+          "heading": "Articles",
+          "resources": [
+            {
+              "name": "AI: Five charts that put data-centre energy use and emissions into context",
+              "url": "https://www.carbonbrief.org/ai-five-charts-that-put-data-centre-energy-use-and-emissions-into-context",
+              "description": "Carbon Brief piece contextualising data centre energy use and emissions.",
+              "flags": []
+            },
+            {
+              "name": "We asked Big Tech about AI's fossil fuel problem",
+              "url": "https://heated.world/p/we-asked-big-tech-about-ais-fossil",
+              "description": "Journalism on AI's fossil fuel use; context and vendor scrutiny.",
+              "flags": []
+            },
+            {
+              "name": "Stop asking whether your AI is green (LinkedIn)",
+              "url": "https://www.linkedin.com/pulse/stop-asking-whether-your-ai-green-ask-deserves-all-wilco-burggraaf-j2l7f/",
+              "description": "Essay arguing the first question is whether AI deserves the resources at all.",
+              "flags": []
+            },
+            {
+              "name": "Cloud Capital's Hidden Thirst: Scope 2 Water and US Data Center Electricity (SSRN)",
+              "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7392118",
+              "description": "Paper on Scope 2 water impacts of US data centre electricity.",
+              "flags": []
+            },
+            {
+              "name": "Data center cooling choices shift water impacts across the grid (arXiv)",
+              "url": "https://arxiv.org/abs/2609.25437",
+              "description": "Integrated water-energy model of data centre cooling choices.",
+              "flags": []
+            },
+            {
+              "name": "State of the Fossil-Free Internet Report",
+              "url": "https://fossilfree.greenweb.org/2026/",
+              "description": "Green Web Foundation report on the fossil-free internet.",
+              "flags": []
+            },
+            {
+              "name": "Software Developers on Climate Change, AI and Sustainable Software (Yale survey)",
+              "url": "https://climatecommunication.yale.edu/publications/github-survey/",
+              "description": "Survey of GitHub users on climate, AI and sustainable software practice.",
+              "flags": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

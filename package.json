@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test",
     "data": "node scripts/import-kanban.mjs && node scripts/import-resources.mjs",
+    "audit": "node scripts/audit-links.mjs",
     "verify": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [],
