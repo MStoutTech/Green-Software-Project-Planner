@@ -40,9 +40,12 @@ export function estimate(
   const headlineHigh: number[] = [];
 
   for (const id of selectedIds) {
+    if (!Object.prototype.hasOwnProperty.call(itemCategory, id)) continue;
     const category = itemCategory[id];
     if (!category) continue;
-    const band = overrides[id] ?? CATEGORY_BANDS[category];
+    const band = Object.prototype.hasOwnProperty.call(overrides, id)
+      ? overrides[id]!
+      : CATEGORY_BANDS[category];
     if (category === "measured") {
       measuredLow.push(band.low);
       measuredHigh.push(band.high);

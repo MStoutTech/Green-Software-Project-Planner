@@ -141,3 +141,14 @@ test("estimate of every item stays below 100 on every category", () => {
 test("estimate of an unknown id contributes nothing", () => {
   assert.deepEqual(estimate(["nope"]), estimate([]));
 });
+
+test("estimate treats inherited property names as unknown ids", () => {
+  assert.deepEqual(estimate(["toString"]), estimate([]));
+  assert.deepEqual(estimate(["constructor"]), estimate([]));
+  assert.deepEqual(estimate(["__proto__"]), estimate([]));
+});
+
+test("estimate ignores inherited override properties", () => {
+  const result = estimate(["toString"], { toString: "data" }, {});
+  assert.deepEqual(result.byCategory.data, { low: 5, high: 25 });
+});
