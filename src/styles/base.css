@@ -12,6 +12,16 @@
 }
 body {
   margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+.page-footer {
+  margin-block-start: var(--space-6);
+  padding-block: var(--space-4);
+  border-top: var(--border-thin) solid var(--color-line);
+}
+.page-footer a {
+  color: var(--color-accent);
 }
 h1,
 h2,

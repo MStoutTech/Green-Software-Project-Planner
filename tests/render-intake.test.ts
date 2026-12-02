@@ -1,0 +1,23 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { renderIntake } from "../src/ui/intake.ts";
+import { DEFAULT_STATE } from "../src/model/state.ts";
+
+test("intake renders one checkbox per flag, checked to match state", () => {
+  const html = renderIntake(DEFAULT_STATE);
+  assert.equal((html.match(/data-flag=/g) ?? []).length, 8);
+  assert.equal((html.match(/data-flag="[^"]+" checked/g) ?? []).length, 4);
+});
+
+test("intake explains what a flag does", () => {
+  const html = renderIntake(DEFAULT_STATE);
+  assert.match(html, /conditional/i);
+  assert.match(html, /greyed out/i);
+});
+
+test("intake labels every flag with its human phrase", () => {
+  const html = renderIntake(DEFAULT_STATE);
+  for (const label of ["user interface", "stored data", "AI capability", "Kubernetes"]) {
+    assert.match(html, new RegExp(label));
+  }
+});
