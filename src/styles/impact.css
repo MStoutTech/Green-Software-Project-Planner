@@ -1,0 +1,26 @@
+.headline-value {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.confidence {
+  border-radius: 999px;
+  border: var(--border-thin) solid var(--color-line);
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.confidence--unverified,
+.confidence--low {
+  background: var(--color-warn);
+}
+
+.confidence--medium {
+  background: var(--color-info);
+}
+
+.confidence--high {
+  background: var(--color-accent-soft);
+}
