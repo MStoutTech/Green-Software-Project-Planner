@@ -1,6 +1,6 @@
-﻿# Green Project Planner — design system review candidate
+﻿# Green Project Planner — design system
 
-> **REVIEW CANDIDATE ONLY.** This constraint-compliant edition was manually curated after rejecting the off-topic generator output. It is not production CSS. Token and icon implementation remains blocked on user approval.
+> **APPROVED FOR PRODUCTION.** This constraint-compliant design was manually curated after rejecting the off-topic generator output. Its design decisions and pinned token values are implemented as written.
 
 ## Product and page direction
 
@@ -105,4 +105,4 @@ Pinned content counts remain eight stages; 113 checklist items distributed `14, 
 
 ---
 
-**Status:** review candidate only. Production tokens, icon sprite, CSS, tests, and checks await user sign-off.
+**Status:** approved; production tokens, icon sprite, CSS, tests, and checks are complete.

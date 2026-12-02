@@ -31,6 +31,10 @@ function tokens(source: string): Record<string, string> {
   return out;
 }
 
+function tokenValue(name: string): string | undefined {
+  return css.match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1]?.trim();
+}
+
 function luminance(hex: string): number {
   const n = parseInt(hex.slice(1), 16);
   const channel = (v: number) => {
@@ -52,18 +56,61 @@ function ratio(a: string, b: string): number {
 const L = tokens(light);
 const D = tokens(dark);
 
-test("light mode declares every colour token", () => {
-  for (const t of [
-    "color-bg", "color-surface", "color-ink", "color-muted", "color-line",
-    "color-accent", "color-accent-soft", "color-warn", "color-info", "color-focus",
-  ]) {
-    assert.match(L[t] ?? "", /^#[0-9a-f]{6}$/, `light --${t} missing`);
+test("light mode pins every colour token to the plan values", () => {
+  for (const [token, value] of [
+    ["color-bg", "#e4f8fa"],
+    ["color-surface", "#f2fcfc"],
+    ["color-ink", "#1d1c18"],
+    ["color-muted", "#3c3f2a"],
+    ["color-line", "#818650"],
+    ["color-accent", "#616a3f"],
+    ["color-accent-soft", "#dcf6d6"],
+    ["color-warn", "#b0af6a"],
+    ["color-info", "#d1e2d9"],
+    ["color-focus", "#616a3f"],
+  ] as const) {
+    assert.equal(L[token], value, `light --${token}`);
   }
 });
 
-test("dark mode overrides every colour token", () => {
-  for (const t of Object.keys(L)) {
-    assert.match(D[t] ?? "", /^#[0-9a-f]{6}$/, `dark --${t} missing`);
+test("dark mode pins every colour token to the plan values", () => {
+  for (const [token, value] of [
+    ["color-bg", "#1d1c18"],
+    ["color-surface", "#2d2c28"],
+    ["color-ink", "#e4f8fa"],
+    ["color-muted", "#c6c896"],
+    ["color-line", "#7d7c4d"],
+    ["color-accent", "#9baf78"],
+    ["color-accent-soft", "#313324"],
+    ["color-warn", "#42412c"],
+    ["color-info", "#4b523e"],
+    ["color-focus", "#9baf78"],
+  ] as const) {
+    assert.equal(D[token], value, `dark --${token}`);
+  }
+});
+
+test("spacing tokens match the plan values", () => {
+  for (const [token, value] of [
+    ["space-1", "0.25rem"],
+    ["space-2", "0.5rem"],
+    ["space-3", "0.75rem"],
+    ["space-4", "1rem"],
+    ["space-5", "1.5rem"],
+    ["space-6", "2rem"],
+  ] as const) {
+    assert.equal(tokenValue(token), value, `--${token}`);
+  }
+});
+
+test("dimension tokens match the plan values", () => {
+  for (const [token, value] of [
+    ["radius", "12px"],
+    ["radius-sm", "6px"],
+    ["border-thin", "1px"],
+    ["measure", "68ch"],
+  ] as const) {
+    assert.equal(tokenValue(token), value, `--${token}`);
   }
 });
 
@@ -124,6 +171,9 @@ test("the icon sprite is outline-only and shares one viewBox", () => {
     "icon-clock", "icon-database", "icon-external", "icon-leaf", "icon-ruler",
   ]);
   assert.equal(new Set([...ICON_SPRITE.matchAll(/viewBox="([^"]+)"/g)].map((m) => m[1])).size, 1);
+  for (const path of ICON_SPRITE.matchAll(/<path\b[^>]*>/g)) {
+    assert.match(path[0], /stroke="currentColor"/);
+  }
   assert.doesNotMatch(ICON_SPRITE, /fill="(?!none)/);
   assert.doesNotMatch(ICON_SPRITE, /href="http|src="http/);
 });

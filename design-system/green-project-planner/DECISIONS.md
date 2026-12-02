@@ -1,4 +1,4 @@
-﻿# Task 7 candidate decisions
+﻿# Task 7 decisions
 
 ## Required style brief
 
@@ -10,7 +10,7 @@
 
 ## Generator outcome and decision
 
-The exact Step 1 query completed, but its output identified a **Developer Tool / IDE** with a **FAQ/Documentation Landing** pattern. The plan's one fallback query also completed and produced the same off-topic category/pattern. The raw generated `MASTER.md` was rejected at the user's direction; it is not retained as design guidance. This `MASTER.md` is manually curated as a constraint-compliant review edition, not regenerated output. No further generator retry.
+The exact Step 1 query completed, but its output identified a **Developer Tool / IDE** with a **FAQ/Documentation Landing** pattern. The plan's one fallback query also completed and produced the same off-topic category/pattern. The raw generated `MASTER.md` was rejected at the user's direction; it is not retained as design guidance. This `MASTER.md` is manually curated as a constraint-compliant production design, not regenerated output. It is approved, with no further generator retry.
 
 ## Required rejections and overrides
 
@@ -24,6 +24,6 @@ The exact Step 1 query completed, but its output identified a **Developer Tool /
 - Reject external font/runtime requests. No generated Google Fonts or GSAP request is permitted.
 - Reject “power efficient”/OLED claims as unsupported green-software claims. Preserve the plan rule: any sustainability claim needs a date, guidelines title and URI, and criteria met; every emissions or efficiency number must be labelled as an illustrative estimate. Do not claim measured savings or total sustainability without evidence.
 
-## Scope and approval gate
+## Scope and approval
 
-MASTER is a manually curated review candidate; `kanban-preview.html` is a throwaway visual companion sample. No production tokens, styles, icons, tests, or checks were created. Production implementation remains blocked on human approval.
+MASTER is the approved production design; `kanban-preview.html` is a throwaway visual companion sample. Production tokens, styles, icons, tests, and checks are complete.
