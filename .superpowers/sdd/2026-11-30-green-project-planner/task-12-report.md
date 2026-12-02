@@ -25,3 +25,14 @@ Status: complete. Task 12 only.
 - Every ordinary file under `dist/` is included recursively and assigned by extension; unrecognized extensions count toward `other` and total. Missing/unreadable `dist/` fails rather than reporting a false zero.
 - CI has no deployment step. Checklist rows distinguish build-time gzip measurement from actual host compression, flag unmeasured runtime/device carbon or performance, and do not claim host configuration that this repository cannot prove.
 - No dependencies, `.gitignore`, source documents, workbook, `docs/idea.html`, or unrelated worktree files were changed. The existing dev server was left running.
+
+## Fix round 1 — T12-I1
+
+Finding: `.mjs` and `.cjs` assets were categorized as `other`, bypassing the JavaScript-specific limit.
+
+- **RED:** Created a temporary 12 KiB random `dist/budget-probe.mjs`, then ran `npm run budget`. Before the fix it reported JavaScript `34.75 KB / 45 KB`, Other `12.02 KB`, Total `48.12 KB / 60 KB`, 4 requests, and incorrectly printed `budget OK` (exit 0).
+- **GREEN:** Classified `.js`, `.mjs`, and `.cjs` under `js`. With the same probe, `npm run budget` reported JavaScript `46.77 KB / 45 KB`, Other `0.00 KB`, Total `48.12 KB / 60 KB`, 4 requests, printed `budget exceeded`, and exited 1.
+- Removed the temporary probe; verified `Test-Path 'dist\budget-probe.mjs'` returned `False`.
+- Post-fix `npm run budget` on the real build: JavaScript `34.75 KB / 45 KB`, CSS `0.94 KB / 8 KB`, HTML `0.40 KB / 6 KB`, Total `36.09 KB / 60 KB`, 3 requests; `budget OK`.
+- Post-fix `npm run verify` passed: typecheck, 109 tests (109 pass, 0 fail), build, and budget. `bash docs/superpowers/plans/checks/task12.sh` printed `task12 OK`.
+- Fix is limited to extension classification. Deferred Task 12 minors were not changed.

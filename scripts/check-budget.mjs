@@ -24,7 +24,9 @@ try {
 const sizes = { js: 0, css: 0, html: 0, other: 0 };
 for (const file of files) {
   const extension = extname(file).slice(1).toLowerCase();
-  const category = Object.hasOwn(sizes, extension) ? extension : "other";
+  const category = ["js", "mjs", "cjs"].includes(extension)
+    ? "js"
+    : Object.hasOwn(sizes, extension) ? extension : "other";
   sizes[category] += gzipSync(readFileSync(file)).length;
 }
 
