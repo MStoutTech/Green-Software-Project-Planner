@@ -1,0 +1,134 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { ICON_SPRITE } from "../src/ui/icons.ts";
+
+const css = readFileSync("src/styles/tokens.css", "utf8");
+
+function block(source: string, start: number): string {
+  const open = source.indexOf("{", start);
+  let depth = 0;
+  for (let i = open; i < source.length; i++) {
+    if (source[i] === "{") depth++;
+    else if (source[i] === "}") {
+      depth--;
+      if (depth === 0) return source.slice(open + 1, i);
+    }
+  }
+  throw new Error("unbalanced braces");
+}
+
+const lightStart = css.indexOf(":root");
+const darkStart = css.indexOf("@media (prefers-color-scheme: dark)");
+const light = block(css, lightStart);
+const dark = block(css, darkStart);
+
+function tokens(source: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const m of source.matchAll(/--([a-z-]+):\s*(#[0-9a-f]{6})/gi)) {
+    out[m[1]!] = m[2]!.toLowerCase();
+  }
+  return out;
+}
+
+function luminance(hex: string): number {
+  const n = parseInt(hex.slice(1), 16);
+  const channel = (v: number) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return (
+    0.2126 * channel((n >> 16) & 255) +
+    0.7152 * channel((n >> 8) & 255) +
+    0.0722 * channel(n & 255)
+  );
+}
+
+function ratio(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const L = tokens(light);
+const D = tokens(dark);
+
+test("light mode declares every colour token", () => {
+  for (const t of [
+    "color-bg", "color-surface", "color-ink", "color-muted", "color-line",
+    "color-accent", "color-accent-soft", "color-warn", "color-info", "color-focus",
+  ]) {
+    assert.match(L[t] ?? "", /^#[0-9a-f]{6}$/, `light --${t} missing`);
+  }
+});
+
+test("dark mode overrides every colour token", () => {
+  for (const t of Object.keys(L)) {
+    assert.match(D[t] ?? "", /^#[0-9a-f]{6}$/, `dark --${t} missing`);
+  }
+});
+
+test("body text clears 4.5:1 on every light surface", () => {
+  for (const bg of ["color-bg", "color-surface", "color-accent-soft", "color-warn", "color-info"]) {
+    assert.ok(ratio(L["color-ink"]!, L[bg]!) >= 4.5, `ink on ${bg}`);
+  }
+});
+
+test("muted text clears 4.5:1 on every light surface", () => {
+  for (const bg of ["color-bg", "color-surface", "color-accent-soft", "color-warn", "color-info"]) {
+    assert.ok(ratio(L["color-muted"]!, L[bg]!) >= 4.5, `muted on ${bg}`);
+  }
+});
+
+test("accent text clears 4.5:1 on the light page and surface", () => {
+  assert.ok(ratio(L["color-accent"]!, L["color-bg"]!) >= 4.5);
+  assert.ok(ratio(L["color-accent"]!, L["color-surface"]!) >= 4.5);
+});
+
+test("body text clears 4.5:1 on every dark surface", () => {
+  for (const bg of ["color-bg", "color-surface", "color-accent-soft", "color-warn", "color-info"]) {
+    assert.ok(ratio(D["color-ink"]!, D[bg]!) >= 4.5, `ink on ${bg}`);
+  }
+});
+
+test("muted text clears 4.5:1 on every dark surface", () => {
+  for (const bg of ["color-bg", "color-surface", "color-accent-soft", "color-warn", "color-info"]) {
+    assert.ok(ratio(D["color-muted"]!, D[bg]!) >= 4.5, `muted on ${bg}`);
+  }
+});
+
+test("accent text clears 4.5:1 on the dark page and surface", () => {
+  assert.ok(ratio(D["color-accent"]!, D["color-bg"]!) >= 4.5);
+  assert.ok(ratio(D["color-accent"]!, D["color-surface"]!) >= 4.5);
+});
+
+test("the focus ring clears 3:1 against both backgrounds", () => {
+  assert.ok(ratio(L["color-focus"]!, L["color-bg"]!) >= 3);
+  assert.ok(ratio(L["color-focus"]!, L["color-surface"]!) >= 3);
+  assert.ok(ratio(D["color-focus"]!, D["color-bg"]!) >= 3);
+  assert.ok(ratio(D["color-focus"]!, D["color-surface"]!) >= 3);
+});
+
+test("borders clear 3:1 against the page so they are visible", () => {
+  assert.ok(ratio(L["color-line"]!, L["color-bg"]!) >= 3);
+  assert.ok(ratio(D["color-line"]!, D["color-bg"]!) >= 3);
+});
+
+test("tokens.css loads no webfont", () => {
+  assert.doesNotMatch(css, /fonts\.googleapis|@import\s+url|@font-face/);
+});
+
+test("the icon sprite is outline-only and shares one viewBox", () => {
+  const symbols = [...ICON_SPRITE.matchAll(/<symbol[^>]*id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(symbols.sort(), [
+    "icon-arrow-left", "icon-arrow-right", "icon-ban", "icon-bolt", "icon-check",
+    "icon-clock", "icon-database", "icon-external", "icon-leaf", "icon-ruler",
+  ]);
+  assert.equal(new Set([...ICON_SPRITE.matchAll(/viewBox="([^"]+)"/g)].map((m) => m[1])).size, 1);
+  assert.doesNotMatch(ICON_SPRITE, /fill="(?!none)/);
+  assert.doesNotMatch(ICON_SPRITE, /href="http|src="http/);
+});
+
+test("the sprite uses whole-number coordinates only", () => {
+  const coords = ICON_SPRITE.match(/\d+\.\d+/g) ?? [];
+  assert.deepEqual(coords, []);
+});
