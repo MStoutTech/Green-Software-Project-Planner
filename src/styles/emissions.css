@@ -1,0 +1,79 @@
+.emissions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.emissions h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.emissions h3 {
+  margin: var(--space-2) 0 0;
+  font-size: 0.9375rem;
+}
+
+.emissions p {
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.emissions-measured,
+.emissions-external {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.emissions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: baseline;
+  justify-content: space-between;
+  padding: var(--space-2);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+
+.emissions-row dt {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.emissions-row dd {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0;
+  text-align: end;
+}
+
+.emissions-value {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.emissions-source,
+.emissions-missing {
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+}
+
+.emissions-missing {
+  font-style: italic;
+}
+
+.emissions-outstanding {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}

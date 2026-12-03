@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/measure-emissions.mjs && vite build",
+    "emissions": "node scripts/measure-emissions.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "node --test",

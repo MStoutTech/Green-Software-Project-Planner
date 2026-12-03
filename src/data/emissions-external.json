@@ -1,0 +1,10 @@
+{
+  "hostingProvider": { "value": null, "unit": "provider name", "source": null, "measuredAt": null, "method": null, "todo": "Set once GitHub Pages is live." },
+  "hostingRegion": { "value": null, "unit": "region", "source": null, "measuredAt": null, "method": null, "todo": "Read from the Pages deployment." },
+  "gridCarbonIntensity": { "value": null, "unit": "gCO2e/kWh", "source": null, "measuredAt": null, "method": null, "todo": "Use an hourly grid-intensity feed for the hosting region, not a yearly average." },
+  "pue": { "value": null, "unit": "ratio", "source": null, "measuredAt": null, "method": null, "todo": "Use the provider's published PUE, or 1.0 and say so." },
+  "monthlyPageViews": { "value": null, "unit": "views", "source": null, "measuredAt": null, "method": null, "todo": "Set from the host's analytics once there is traffic." },
+  "lighthousePerformance": { "value": null, "unit": "score 0-100", "source": null, "measuredAt": null, "method": null, "todo": "Run Lighthouse against the live URL." },
+  "websiteCarbon": { "value": null, "unit": "gCO2e/page", "source": null, "measuredAt": null, "method": null, "todo": "Run websitecarbon.com against the live URL." },
+  "digitalBeacon": { "value": null, "unit": "gCO2e/page", "source": null, "measuredAt": null, "method": null, "todo": "Run digitalbeacon.co against the live URL." }
+}

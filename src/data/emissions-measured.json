@@ -1,0 +1,19 @@
+{
+  "measuredAt": "2026-12-03T23:10:39.686Z",
+  "assets": [
+    {
+      "path": "assets/index-CIpTz-Kt.js",
+      "gzippedBytes": 57078
+    },
+    {
+      "path": "assets/index-UyKekvoK.css",
+      "gzippedBytes": 3690
+    },
+    {
+      "path": "index.html",
+      "gzippedBytes": 518
+    }
+  ],
+  "totalGzippedBytes": 61286,
+  "requestCount": 3
+}
