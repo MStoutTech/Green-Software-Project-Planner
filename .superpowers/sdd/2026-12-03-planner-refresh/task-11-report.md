@@ -30,5 +30,5 @@ No GitHub repository, remote, push, Pages setting, or publication was created or
 - RED: `node --test tests/smoke.test.ts` — `# tests 4`, `# pass 3`, `# fail 1`; workflow assertion failed because input had `workflow_dispatch` without `:`.
 - GREEN: `node --test tests/smoke.test.ts` — `# tests 4`, `# pass 4`, `# fail 0`.
 - Full suite: `npm.cmd test` — `# tests 207`, `# pass 207`, `# fail 0`.
-- Fix commit: `5c1796c` (`Fix workflow_dispatch YAML syntax`).
+- Fix commit: `eca208b` (`Fix workflow_dispatch YAML syntax`).
 - No build, server, remote, or publication operation was performed for this fix.
