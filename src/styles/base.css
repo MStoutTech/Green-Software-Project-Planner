@@ -46,10 +46,8 @@ body {
   color: var(--color-muted);
 }
 
+/* `#app > section > p` already sets max-width, margin and colour at higher specificity. */
 .section-subtitle {
-  max-width: var(--measure);
-  margin: 0 0 var(--space-3);
-  color: var(--color-muted);
   font-size: 0.875rem;
 }
 
