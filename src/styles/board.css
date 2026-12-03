@@ -107,6 +107,7 @@
   border: var(--border-thin) solid var(--color-line);
   border-radius: 999px;
   background: var(--color-bg);
+  color: var(--color-muted);
   font-family: var(--font-sans);
   font-size: 0.6875rem;
 }
@@ -241,8 +242,26 @@
   font-size: 0.75rem;
 }
 
+/* Shared disabled language, derived from .card-nav button:disabled:
+   a muted surface and muted ink, never opacity, because opacity would also
+   fade the reason text that explains why the item does not apply. */
 .item--inactive {
-  color: var(--color-muted);
+  color: var(--color-disabled-ink);
+}
+
+.item--inactive .item-estimate,
+.item--inactive .item-reason {
+  color: var(--color-disabled-ink);
+}
+
+.item--inactive .dropdown {
+  border-color: var(--color-line);
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-ink);
+}
+
+.item--inactive .dropdown summary:hover {
+  background: var(--color-disabled-bg);
 }
 
 .flag {

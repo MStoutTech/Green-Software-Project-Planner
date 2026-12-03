@@ -7,7 +7,7 @@ function renderGroups(groups: ResourceGroup[]): string {
 }
 
 export function renderBeyond(beyond: BeyondSheet[]): string {
-  return `<section aria-labelledby="beyond-title"><h2 id="beyond-title">Beyond the board</h2><p>More resources for sustainable software projects.</p>${beyond.map((sheet) => {
+  return `<section class="beyond" aria-labelledby="beyond-title"><h2 id="beyond-title">Beyond the board</h2><p>More resources for sustainable software projects.</p>${beyond.map((sheet) => {
     const count = sheet.groups.reduce((total, group) => total + group.resources.length, 0);
     return `<details class="dropdown dropdown--sheet" data-dropdown="sheet-${escapeHtml(sheet.sheet)}"><summary><span class="dropdown-label">${escapeHtml(sheet.sheet)}</span><span class="dropdown-count">${count}</span><svg class="chevron" aria-hidden="true" width="16" height="16"><use href="#icon-arrow-right"></use></svg></summary><div class="dropdown-body"><div class="dropdown-inner">${renderGroups(sheet.groups)}</div></div></details>`;
   }).join("")}</section>`;

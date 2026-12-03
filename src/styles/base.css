@@ -71,8 +71,7 @@ body {
 .lede {
   max-width: var(--measure);
   margin: 0;
-  color: var(--color-hero-ink);
-  opacity: 0.82;
+  color: var(--color-hero-muted);
 }
 
 .page-footer {
@@ -112,6 +111,19 @@ body {
   font-size: 0.75rem;
 }
 
+.beyond {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* `#app > section > h2` and `#app > section > p` set margins at (1,0,2);
+   the id keeps this reset above them so the flex gap is the only spacing. */
+#app > .beyond > h2,
+#app > .beyond > p {
+  margin: 0;
+}
+
 .flag-chips {
   display: flex;
   flex-wrap: wrap;
@@ -134,6 +146,7 @@ body {
   border: var(--border-thin) solid var(--color-line);
   border-radius: 999px;
   background: var(--color-bg);
+  color: var(--color-muted);
   font-size: 0.8125rem;
   cursor: pointer;
   transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
@@ -154,6 +167,7 @@ body {
 .flag-chip input:checked + label {
   border-color: var(--color-accent);
   background: var(--color-accent-soft);
+  color: var(--color-ink);
 }
 
 .flag-chip input:checked + label .tick {
