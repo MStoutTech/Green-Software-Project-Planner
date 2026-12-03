@@ -44,6 +44,11 @@ test("an inactive item's dropdown does not light up on hover", () => {
   assert.match(hover, /background:\s*var\(--color-disabled-bg\)/);
 });
 
+test("an inactive item's resource descriptions use the shared disabled ink", () => {
+  const description = rule(board, ".item--inactive .resource-description");
+  assert.match(description, /color:\s*var\(--color-disabled-ink\)/);
+});
+
 test("the disabled Previous button stays the reference for disabled styling", () => {
   const disabled = rule(board, ".card-nav button:disabled");
   assert.match(disabled, /cursor:\s*not-allowed/);
