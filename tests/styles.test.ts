@@ -93,6 +93,11 @@ test("the header bar title drops the stacked-header bottom margin", () => {
   assert.match(title, /margin:\s*0\s*;/);
 });
 
+test("the grid bar and theme toggle share available header width", () => {
+  assert.match(rule(base, ".header-tools"), /flex:\s*1\s*;/);
+  assert.match(rule(base, ".header-tools gaw-info-bar"), /flex:\s*1\s*;/);
+});
+
 test("a manual theme choice repaints native controls", () => {
   assert.match(base, /:root\[data-theme="light"\]\s*\{[^}]*color-scheme:\s*light/);
   assert.match(base, /:root\[data-theme="dark"\]\s*\{[^}]*color-scheme:\s*dark/);
