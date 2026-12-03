@@ -87,3 +87,13 @@ test("the sticky stage title truncates instead of overflowing its fixed height",
   assert.match(title, /text-overflow:\s*ellipsis/);
   assert.match(title, /white-space:\s*nowrap/);
 });
+
+test("the header bar title drops the stacked-header bottom margin", () => {
+  const title = rule(base, ".header-bar h1");
+  assert.match(title, /margin:\s*0\s*;/);
+});
+
+test("a manual theme choice repaints native controls", () => {
+  assert.match(base, /:root\[data-theme="light"\]\s*\{[^}]*color-scheme:\s*light/);
+  assert.match(base, /:root\[data-theme="dark"\]\s*\{[^}]*color-scheme:\s*dark/);
+});

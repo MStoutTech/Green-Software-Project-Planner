@@ -3,16 +3,22 @@ import "./styles/base.css";
 import "./styles/board.css";
 import "./styles/impact.css";
 
+import "./vendor/gaw-info-bar.mjs";
+
 import kanban from "./data/kanban.json";
 import resources from "./data/resources.json";
+import { gridLevelForHour } from "./data/grid.ts";
 import { STRETCH_TOOLS } from "./data/stretch.ts";
 import { estimate } from "./model/impact.ts";
 import { ALL_FLAGS, moveCard, setStage, toggle } from "./model/state.ts";
 import type { BoardState } from "./model/state.ts";
 import { STORAGE_KEY, loadState, saveState } from "./model/storage.ts";
+import { THEME_KEY, applyTheme, nextTheme, parseTheme } from "./model/theme.ts";
+import type { ThemeChoice } from "./model/theme.ts";
 import type { Flag, KanbanDoc, ResourcesDoc } from "./types.ts";
 import { renderBeyond, renderStretch } from "./ui/beyond.ts";
 import { renderBoard } from "./ui/board.ts";
+import { renderHeader } from "./ui/header.ts";
 import { ICON_SPRITE } from "./ui/icons.ts";
 import { renderImpact } from "./ui/impact-readout.ts";
 import { renderIntake } from "./ui/intake.ts";
@@ -23,6 +29,14 @@ const app = document.querySelector<HTMLElement>("#app");
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+function readTheme(): string | null {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch {
+    return null;
+  }
+}
+
 if (app) {
   let stored: string | null = null;
   try {
@@ -31,6 +45,8 @@ if (app) {
     // Keep the default state when browser storage is unavailable.
   }
   let state: BoardState = loadState(stored);
+  let theme: ThemeChoice = parseTheme(readTheme());
+  applyTheme(theme, document.documentElement);
   const openDropdowns = new Set<string>();
 
   let cardMoved = false;
@@ -108,8 +124,9 @@ if (app) {
 
   const render = () => {
     const focusId = document.activeElement?.id;
+    const focusToggle = document.activeElement?.matches("[data-theme-toggle]") ?? false;
     app.innerHTML = ICON_SPRITE
-      + `<header class="page-header"><h1>Green Software Planner</h1><p class="lede">Use this 8 stage example framework to improve the sustainability and emissions of your projects.</p></header>`
+      + renderHeader(theme, gridLevelForHour(new Date().getHours()))
       + renderIntake(state)
       + renderBoard(boardData, state, resourceData)
       + renderImpact(estimate(state.checked), state.checked.length)
@@ -123,6 +140,7 @@ if (app) {
       if (key && openDropdowns.has(key)) details.open = true;
     }
     if (focusId) app.querySelector<HTMLElement>(`#${focusId}`)?.focus();
+    else if (focusToggle) app.querySelector<HTMLElement>("[data-theme-toggle]")?.focus();
     placeCard(cardMoved, false);
     watchCard();
   };
@@ -153,6 +171,17 @@ if (app) {
 
   app.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
+    if (event.target.closest("[data-theme-toggle]")) {
+      theme = nextTheme(theme);
+      applyTheme(theme, document.documentElement);
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch {
+        // Keep the choice for this session when storage is unavailable.
+      }
+      render();
+      return;
+    }
     const button = event.target.closest<HTMLButtonElement>("[data-move]");
     if (button) {
       const direction = button.dataset.move === "-1" ? -1 : button.dataset.move === "1" ? 1 : null;
