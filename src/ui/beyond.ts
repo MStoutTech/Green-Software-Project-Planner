@@ -13,6 +13,8 @@ export function renderBeyond(beyond: BeyondSheet[]): string {
   }).join("")}</section>`;
 }
 
+const WARMING_STRIPES = `<iframe src="https://www.warmingwatch.com/embed/stripes/?place=city-los-angeles" title="Warming stripes: Los Angeles – Warming Watch" width="100%" height="200" style="border:0" loading="lazy"></iframe>`;
+
 export function renderStretch(tools: StretchTool[]): string {
-  return `<div class="footer-checks"><h2 id="stretch-title">Check your own project</h2><p>These are optional third-party checks. Each link opens in a new tab; nothing is embedded, so no third-party script runs on this page.</p><ul aria-label="Optional third party checks">${tools.map((tool) => `<li><a class="stretch-link" href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(tool.name)}</span><span class="stretch-tells">${escapeHtml(tool.tells)}</span></a></li>`).join("")}</ul></div>`;
+  return `<div class="footer-checks"><h2 id="stretch-title">Website Flair</h2><ul aria-label="Website flair checks">${tools.map((tool) => `<li><a class="stretch-link" href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(tool.name)}</span><span class="stretch-tells">${escapeHtml(tool.tells)}</span></a></li>`).join("")}</ul>${WARMING_STRIPES}</div>`;
 }

@@ -198,6 +198,12 @@ body {
   font-size: 0.75rem;
 }
 
+.footer-checks iframe {
+  display: block;
+  margin-block-start: var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
 #app > section ul {
   margin: 0;
   padding: 0;

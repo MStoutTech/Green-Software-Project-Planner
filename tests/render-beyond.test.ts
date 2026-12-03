@@ -47,17 +47,33 @@ test("stretch renders as footer content, not a bordered section", () => {
 
 test("stretch lists every tool as an external link", () => {
   const html = renderStretch(STRETCH_TOOLS);
-  assert.equal((html.match(/class="stretch-link"/g) ?? []).length, 11);
+  assert.equal((html.match(/class="stretch-link"/g) ?? []).length, 9);
   for (const tag of html.match(/<a [^>]*>/g) ?? []) {
     assert.match(tag, /rel="noopener noreferrer"/);
     assert.match(tag, /target="_blank"/);
   }
 });
 
-test("stretch explains that the checks are optional and third party", () => {
+test("stretch is headed Website Flair with no subtitle", () => {
   const html = renderStretch(STRETCH_TOOLS);
-  assert.match(html, /optional/i);
-  assert.match(html, /third party/i);
+  assert.match(html, /<h2 id="stretch-title">Website Flair<\/h2>/);
+  assert.doesNotMatch(html, /<p>/);
+  assert.doesNotMatch(html, /optional/i);
+  assert.doesNotMatch(html, /third party/i);
+});
+
+test("Branch and Warming Watch are no longer listed as tools", () => {
+  const names = STRETCH_TOOLS.map((tool) => tool.name);
+  assert.ok(!names.includes("Branch"));
+  assert.ok(!names.includes("Warming Watch"));
+});
+
+test("the Warming Watch stripes embed replaces the Warming Watch link", () => {
+  const html = renderStretch(STRETCH_TOOLS);
+  assert.match(html, /<iframe src="https:\/\/www\.warmingwatch\.com\/embed\/stripes\/\?place=city-los-angeles"/);
+  assert.match(html, /title="Warming stripes: Los Angeles – Warming Watch"/);
+  assert.match(html, /loading="lazy"/);
+  assert.equal((html.match(/<iframe/g) ?? []).length, 1);
 });
 
 test("stretch escapes tool names and descriptions", () => {
