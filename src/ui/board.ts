@@ -76,7 +76,7 @@ export function renderLane(stage: KanbanStage, state: BoardState): string {
     ? `${checked} of ${stage.items.length} checked`
     : `${checked} of ${stage.items.length} items checked`;
 
-  return `<section class="lane${active ? " lane--active" : ""}" data-stage="${stage.number}" aria-labelledby="lane-${stage.number}"><h2 id="lane-${stage.number}"><span class="lane-number">${stage.number}</span><span class="lane-title">${escapeHtml(stage.title)}</span></h2><p class="lane-progress">${progress}</p>${active ? renderCard(stage, state) : ""}</section>`;
+  return `<section class="lane${active ? " lane--active" : ""}" data-stage="${stage.number}" aria-labelledby="lane-${stage.number}"><h2 id="lane-${stage.number}"><span class="lane-number">${stage.number}</span><span class="lane-title">${escapeHtml(stage.title)}</span></h2><p class="lane-progress">${progress}</p>${active ? `<div class="card-slot" data-card-slot>${renderCard(stage, state)}</div>` : ""}</section>`;
 }
 
 export function renderBoard(doc: KanbanDoc, state: BoardState, resources: ResourcesDoc): string {
@@ -93,5 +93,5 @@ export function renderBoard(doc: KanbanDoc, state: BoardState, resources: Resour
   const articles = groups.filter((group) => group.heading !== null).flatMap((group) => group.resources);
 
   return strip
-    + `<section class="lane-detail" aria-labelledby="detail-title"><h2 id="detail-title"><span class="lane-number">${active.number}</span>${escapeHtml(active.title)}</h2><div class="detail-grid"><div class="detail-main">${renderChecklist(active, state, toolsByName)}</div><aside class="detail-aside" aria-label="Articles for this stage">${renderDropdown("articles", "Articles for this stage", articles)}</aside></div></section>`;
+    + `<section class="lane-detail" aria-labelledby="detail-title"><h2 id="detail-title"><span class="lane-number">${active.number}</span>${escapeHtml(active.title)}</h2><div class="detail-grid"><div class="detail-main">${renderChecklist(active, state, toolsByName)}</div><aside class="detail-aside" aria-label="Articles for this stage"><div class="card-sentinel" aria-hidden="true"></div>${renderDropdown("articles", "Articles for this stage", articles)}</aside></div></section>`;
 }

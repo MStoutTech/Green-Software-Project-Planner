@@ -172,3 +172,19 @@ test("no rendered link is missing rel or target", () => {
     assert.match(tag, /target="_blank"/);
   }
 });
+
+test("the active lane wraps its card in an observable slot", () => {
+  const html = renderBoard(doc, DEFAULT_STATE, resources);
+  assert.equal((html.match(/class="card-slot" data-card-slot/g) ?? []).length, 1);
+  assert.match(html, /<div class="card-slot" data-card-slot><article class="card"/);
+});
+
+test("the aside carries a sentinel above the articles dropdown", () => {
+  const html = renderBoard(doc, DEFAULT_STATE, resources);
+  assert.match(html, /<aside class="detail-aside"[^>]*><div class="card-sentinel" aria-hidden="true"><\/div>/);
+});
+
+test("the sentinel is hidden from assistive technology", () => {
+  const html = renderBoard(doc, DEFAULT_STATE, resources);
+  assert.match(html, /class="card-sentinel" aria-hidden="true"/);
+});

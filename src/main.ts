@@ -21,6 +21,8 @@ const boardData = kanban as unknown as KanbanDoc;
 const resourceData = resources as unknown as ResourcesDoc;
 const app = document.querySelector<HTMLElement>("#app");
 
+const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 if (app) {
   let stored: string | null = null;
   try {
@@ -30,6 +32,71 @@ if (app) {
   }
   let state: BoardState = loadState(stored);
   const openDropdowns = new Set<string>();
+
+  let cardMoved = false;
+  let observer: IntersectionObserver | null = null;
+
+  const placeCard = (moved: boolean, animate: boolean) => {
+    const slot = app.querySelector<HTMLElement>("[data-card-slot]");
+    const aside = app.querySelector<HTMLElement>(".detail-aside");
+    const card = app.querySelector<HTMLElement>("[data-card]");
+    if (!slot || !aside || !card) return;
+    if ((card.parentElement === aside) === moved) return;
+
+    const active = document.activeElement;
+    const keepFocus = active instanceof HTMLElement && card.contains(active) ? active.id : "";
+    const first = card.getBoundingClientRect();
+
+    if (moved) {
+      slot.style.minHeight = `${first.height}px`;
+      const sentinel = aside.querySelector(".card-sentinel");
+      aside.insertBefore(card, sentinel ? sentinel.nextSibling : aside.firstChild);
+    } else {
+      slot.style.minHeight = "";
+      slot.append(card);
+    }
+
+    if (animate && !reduceMotion()) {
+      const last = card.getBoundingClientRect();
+      card.animate(
+        [
+          { transform: `translate(${first.left - last.left}px, ${first.top - last.top}px)` },
+          { transform: "none" },
+        ],
+        { duration: 220, easing: "ease-out" },
+      );
+    }
+
+    if (keepFocus) app.querySelector<HTMLElement>(`#${keepFocus}`)?.focus({ preventScroll: true });
+    cardMoved = moved;
+  };
+
+  const asideIsBeside = () => {
+    const main = app.querySelector<HTMLElement>(".detail-main");
+    const aside = app.querySelector<HTMLElement>(".detail-aside");
+    if (!main || !aside) return false;
+    return aside.getBoundingClientRect().left > main.getBoundingClientRect().left;
+  };
+
+  const watchCard = () => {
+    observer?.disconnect();
+    observer = null;
+    const slot = app.querySelector<HTMLElement>("[data-card-slot]");
+    if (!slot || typeof IntersectionObserver === "undefined") return;
+    if (!asideIsBeside()) {
+      placeCard(false, false);
+      return;
+    }
+    let first = true;
+    observer = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      const animate = !first;
+      first = false;
+      placeCard(!entry.isIntersecting && entry.boundingClientRect.top < 0, animate);
+    }, { threshold: 0 });
+    observer.observe(slot);
+  };
 
   const persist = () => {
     try {
@@ -56,6 +123,8 @@ if (app) {
       if (key && openDropdowns.has(key)) details.open = true;
     }
     if (focusId) app.querySelector<HTMLElement>(`#${focusId}`)?.focus();
+    placeCard(cardMoved, false);
+    watchCard();
   };
 
   render();
@@ -148,4 +217,6 @@ if (app) {
     persist();
     render();
   });
+
+  window.addEventListener("resize", watchCard);
 }
