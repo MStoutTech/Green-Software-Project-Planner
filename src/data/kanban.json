@@ -85,7 +85,7 @@
           "flags": [
             "ai"
           ],
-          "text": "`ai` — justification for a model at all; model card; where inference runs; prompt and data governance"
+          "text": "`ai` — Justification for a model at all; model card; where inference runs; prompt and data governance"
         },
         {
           "id": "s1-11",
@@ -95,7 +95,7 @@
           "flags": [
             "auth"
           ],
-          "text": "`auth` — retention schedule and the energy cost of encryption acknowledged as a trade-off"
+          "text": "`auth` — Retention schedule and the energy cost of encryption acknowledged as a trade-off"
         },
         {
           "id": "s1-12",
@@ -105,7 +105,7 @@
           "flags": [
             "third-party"
           ],
-          "text": "`third-party` — request region, energy data and procurement evidence from the vendor, and mark it verified or unverified"
+          "text": "`third-party` — Request region, energy data and procurement evidence from the vendor, and mark it verified or unverified"
         },
         {
           "id": "s1-13",
@@ -115,7 +115,7 @@
           "flags": [
             "traffic"
           ],
-          "text": "`traffic` — expected request volume and peak profile, which decides caching and hosting strategy"
+          "text": "`traffic` — Expected request volume and peak profile, which decides caching and hosting strategy"
         },
         {
           "id": "s1-14",
@@ -129,7 +129,7 @@
     },
     {
       "number": 2,
-      "title": "Architecture and technology selection",
+      "title": "Architecture and Technology Selection",
       "items": [
         {
           "id": "s2-1",
@@ -227,7 +227,7 @@
           "flags": [
             "ai"
           ],
-          "text": "`ai` — edge inference where latency and transport cost justify it; right-sized accelerators and instance types; on-demand execution instead of always-warm endpoints; orchestration capped to the minimum model calls; pre-trained models and transfer learning over training from scratch; efficient ML framework and inference runtime chosen explicitly; training and inference data stored in formats optimized for sequential read"
+          "text": "`ai` — Edge inference where latency and transport cost justify it; right-sized accelerators and instance types; on-demand execution instead of always-warm endpoints; orchestration capped to the minimum model calls; pre-trained models and transfer learning over training from scratch; efficient ML framework and inference runtime chosen explicitly; training and inference data stored in formats optimized for sequential read"
         },
         {
           "id": "s2-13",
@@ -237,7 +237,7 @@
           "flags": [
             "k8s"
           ],
-          "text": "`k8s` — autoscale on demand metrics such as queue depth or concurrency rather than CPU alone"
+          "text": "`k8s` — Autoscale on demand metrics such as queue depth or concurrency rather than CPU alone"
         },
         {
           "id": "s2-14",
@@ -247,7 +247,7 @@
           "flags": [
             "data"
           ],
-          "text": "`data` — storage format and compression chosen for read and write cost, with a TTL on every table"
+          "text": "`data` — Storage format and compression chosen for read and write cost, with a TTL on every table"
         },
         {
           "id": "s2-15",
@@ -267,7 +267,7 @@
           "flags": [
             "ui"
           ],
-          "text": "`ui` — framework weighed by bundle size and hydration cost, not familiarity"
+          "text": "`ui` — Framework weighed by bundle size and hydration cost, not familiarity"
         },
         {
           "id": "s2-17",
@@ -277,7 +277,7 @@
           "flags": [
             "third-party"
           ],
-          "text": "`third-party` — exit plan if the vendor disappears, changes terms or raises emissions"
+          "text": "`third-party` — Exit plan if the vendor disappears, changes terms or raises emissions"
         },
         {
           "id": "s2-18",
@@ -414,7 +414,7 @@
             "ui",
             "traffic"
           ],
-          "text": "`ui` `traffic` — sprite sheet: `<symbol>` definitions in one external file, cached once and reused across pages, instead of separate linked SVG image files downloaded per instance"
+          "text": "`ui` `traffic` — Sprite sheet: `<symbol>` definitions in one external file, cached once and reused across pages, instead of separate linked SVG image files downloaded per instance"
         },
         {
           "id": "s3-16",
@@ -424,7 +424,7 @@
           "flags": [
             "ui"
           ],
-          "text": "`ui` — generate weight, color and size variants from a single source so the set stays consistent and unique symbol IDs are not duplicated"
+          "text": "`ui` — Generate weight, color and size variants from a single source so the set stays consistent and unique symbol IDs are not duplicated"
         },
         {
           "id": "s3-17",
@@ -442,7 +442,7 @@
           "flags": [
             "media"
           ],
-          "text": "`media` — poster frames and captions instead of autoplay; bitrate ladder defined"
+          "text": "`media` — Poster frames and captions instead of autoplay; bitrate ladder defined"
         },
         {
           "id": "s3-19",
@@ -452,7 +452,7 @@
           "flags": [
             "ui"
           ],
-          "text": "`ui` — progressive enhancement for maps, charts and interactive widgets"
+          "text": "`ui` — Progressive enhancement for maps, charts and interactive widgets"
         },
         {
           "id": "s3-20",
@@ -462,7 +462,7 @@
           "flags": [
             "auth"
           ],
-          "text": "`auth` — forms that avoid repeated submission and validation round trips"
+          "text": "`auth` — Forms that avoid repeated submission and validation round trips"
         },
         {
           "id": "s3-21",
@@ -582,7 +582,7 @@
           "flags": [
             "ai"
           ],
-          "text": "`ai` — tight, direct prompts; right-sized and energy-efficient models; a split of a cheap model to gather and a stronger one to reason; agent orchestration capped so no unnecessary model calls occur; the AI Fluency frame applied (Delegation, Description, Discernment, Diligence) with a 20-60-20 split of planning, working and review"
+          "text": "`ai` — Tight, direct prompts; right-sized and energy-efficient models; a split of a cheap model to gather and a stronger one to reason; agent orchestration capped so no unnecessary model calls occur; the AI Fluency frame applied (Delegation, Description, Discernment, Diligence) with a 20-60-20 split of planning, working and review"
         },
         {
           "id": "s4-14",
@@ -592,7 +592,7 @@
           "flags": [
             "ai"
           ],
-          "text": "`ai` — batch or cache identical inference requests rather than re-running them"
+          "text": "`ai` — Batch or cache identical inference requests rather than re-running them"
         },
         {
           "id": "s4-15",
@@ -602,7 +602,7 @@
           "flags": [
             "ui"
           ],
-          "text": "`ui` — reuse already-optimized components rather than rebuilding them per feature"
+          "text": "`ui` — Reuse already-optimized components rather than rebuilding them per feature"
         },
         {
           "id": "s4-16",
@@ -616,7 +616,7 @@
     },
     {
       "number": 5,
-      "title": "Testing & optimization",
+      "title": "Testing & Optimization",
       "items": [
         {
           "id": "s5-1",
@@ -666,7 +666,7 @@
           "flags": [
             "ai"
           ],
-          "text": "`ai` — measure tokens, model calls and inference time per task; compare model sizes on the real workload"
+          "text": "`ai` — Measure tokens, model calls and inference time per task; compare model sizes on the real workload"
         },
         {
           "id": "s5-7",
@@ -676,7 +676,7 @@
           "flags": [
             "media"
           ],
-          "text": "`media` — measure delivered bytes per image or video variant"
+          "text": "`media` — Measure delivered bytes per image or video variant"
         },
         {
           "id": "s5-8",
@@ -686,7 +686,7 @@
           "flags": [
             "data"
           ],
-          "text": "`data` — measure query cost, indices actually used, and storage growth"
+          "text": "`data` — Measure query cost, indices actually used, and storage growth"
         },
         {
           "id": "s5-9",
@@ -750,7 +750,7 @@
           "flags": [
             "traffic"
           ],
-          "text": "`traffic` — static generation at build time; drop client hydration where interaction is not needed"
+          "text": "`traffic` — Static generation at build time; drop client hydration where interaction is not needed"
         },
         {
           "id": "s6-7",
@@ -760,7 +760,7 @@
           "flags": [
             "ai"
           ],
-          "text": "`ai` — route inference to the lowest-carbon region available"
+          "text": "`ai` — Route inference to the lowest-carbon region available"
         },
         {
           "id": "s6-8",
@@ -770,7 +770,7 @@
           "flags": [
             "media"
           ],
-          "text": "`media` — pre-generate the bitrate ladder instead of transcoding on demand"
+          "text": "`media` — Pre-generate the bitrate ladder instead of transcoding on demand"
         },
         {
           "id": "s6-9",
@@ -780,7 +780,7 @@
           "flags": [
             "third-party"
           ],
-          "text": "`third-party` — verify the CDN and host region pinned in the live configuration, not just the contract"
+          "text": "`third-party` — Verify the CDN and host region pinned in the live configuration, not just the contract"
         },
         {
           "id": "s6-10",
@@ -794,7 +794,7 @@
     },
     {
       "number": 7,
-      "title": "Operations & maintenance",
+      "title": "Operations & Maintenance",
       "items": [
         {
           "id": "s7-1",
@@ -876,7 +876,7 @@
           "flags": [
             "k8s"
           ],
-          "text": "`k8s` — scale on the demand metric that matters (queue depth, concurrency); time-shift cron jobs to low-carbon hours"
+          "text": "`k8s` — Scale on the demand metric that matters (queue depth, concurrency); time-shift cron jobs to low-carbon hours"
         },
         {
           "id": "s7-11",
@@ -886,7 +886,7 @@
           "flags": [
             "ai"
           ],
-          "text": "`ai` — carbon-aware scheduling and region selection for batch inference; optimize power draw for edge inference"
+          "text": "`ai` — Carbon-aware scheduling and region selection for batch inference; optimize power draw for edge inference"
         },
         {
           "id": "s7-12",
@@ -896,7 +896,7 @@
           "flags": [
             "data"
           ],
-          "text": "`data` — storage utilization review and retention enforcement check"
+          "text": "`data` — Storage utilization review and retention enforcement check"
         },
         {
           "id": "s7-13",
@@ -906,7 +906,7 @@
           "flags": [
             "third-party"
           ],
-          "text": "`third-party` — annual necessity review; terminate unused seats and services"
+          "text": "`third-party` — Annual necessity review; terminate unused seats and services"
         },
         {
           "id": "s7-14",
@@ -920,7 +920,7 @@
     },
     {
       "number": 8,
-      "title": "Retirement & reuse",
+      "title": "Retirement & Reuse",
       "items": [
         {
           "id": "s8-1",
@@ -986,7 +986,7 @@
           "flags": [
             "ai"
           ],
-          "text": "`ai` — retire fine-tuned models, embedding stores and inference endpoints"
+          "text": "`ai` — Retire fine-tuned models, embedding stores and inference endpoints"
         },
         {
           "id": "s8-9",
@@ -996,7 +996,7 @@
           "flags": [
             "third-party"
           ],
-          "text": "`third-party` — confirm contract exit and data deletion in writing"
+          "text": "`third-party` — Confirm contract exit and data deletion in writing"
         },
         {
           "id": "s8-10",
@@ -1006,7 +1006,7 @@
           "flags": [
             "data"
           ],
-          "text": "`data` — verify retention obligations before deletion"
+          "text": "`data` — Verify retention obligations before deletion"
         },
         {
           "id": "s8-11",

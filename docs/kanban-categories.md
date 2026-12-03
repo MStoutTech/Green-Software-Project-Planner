@@ -34,15 +34,15 @@ The two sources are cut differently, and the difference is what makes them work 
 - [ ] Declare redundancy and availability targets as a deliberate energy cost, since replicas and failover draw power permanently
 
 ◇ IF
-- [ ] `ai` — justification for a model at all; model card; where inference runs; prompt and data governance
-- [ ] `auth` — retention schedule and the energy cost of encryption acknowledged as a trade-off
-- [ ] `third-party` — request region, energy data and procurement evidence from the vendor, and mark it verified or unverified
-- [ ] `traffic` — expected request volume and peak profile, which decides caching and hosting strategy
+- [ ] `ai` — Justification for a model at all; model card; where inference runs; prompt and data governance
+- [ ] `auth` — Retention schedule and the energy cost of encryption acknowledged as a trade-off
+- [ ] `third-party` — Request region, energy data and procurement evidence from the vendor, and mark it verified or unverified
+- [ ] `traffic` — Expected request volume and peak profile, which decides caching and hosting strategy
 
 ○ STRETCH
 - [ ] Set a carbon budget per user journey, or an SCI-style intensity target in gCO₂e per functional unit
 
-## Stage 2 — Architecture and technology selection
+## Stage 2 — Architecture and Technology Selection
 
 ◆ CORE
 - [ ] Choose serverless, managed service, container or self-hosted, and record the energy rationale
@@ -58,12 +58,12 @@ The two sources are cut differently, and the difference is what makes them work 
 - [ ] Record hosting region and any published PUE or energy figures for each chosen service
 
 ◇ IF
-- [ ] `ai` — edge inference where latency and transport cost justify it; right-sized accelerators and instance types; on-demand execution instead of always-warm endpoints; orchestration capped to the minimum model calls; pre-trained models and transfer learning over training from scratch; efficient ML framework and inference runtime chosen explicitly; training and inference data stored in formats optimized for sequential read
-- [ ] `k8s` — autoscale on demand metrics such as queue depth or concurrency rather than CPU alone
-- [ ] `data` — storage format and compression chosen for read and write cost, with a TTL on every table
+- [ ] `ai` — Edge inference where latency and transport cost justify it; right-sized accelerators and instance types; on-demand execution instead of always-warm endpoints; orchestration capped to the minimum model calls; pre-trained models and transfer learning over training from scratch; efficient ML framework and inference runtime chosen explicitly; training and inference data stored in formats optimized for sequential read
+- [ ] `k8s` — Autoscale on demand metrics such as queue depth or concurrency rather than CPU alone
+- [ ] `data` — Storage format and compression chosen for read and write cost, with a TTL on every table
 - [ ] `traffic` — CDN and edge caching in the design; server-side rendering for high-traffic templates
-- [ ] `ui` — framework weighed by bundle size and hydration cost, not familiarity
-- [ ] `third-party` — exit plan if the vendor disappears, changes terms or raises emissions
+- [ ] `ui` — Framework weighed by bundle size and hydration cost, not familiarity
+- [ ] `third-party` — Exit plan if the vendor disappears, changes terms or raises emissions
 
 ○ STRETCH
 - [ ] Carbon-aware routing between regions for batch or deferrable workloads
@@ -93,16 +93,16 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 - [ ] One grid and one viewBox across the whole set so icons align and scale predictably at small sizes and can be bulk-styled, packed and replaced without visual drift
 
 ◇ IF
-- [ ] `ui` `traffic` — sprite sheet: `<symbol>` definitions in one external file, cached once and reused across pages, instead of separate linked SVG image files downloaded per instance
-- [ ] `ui` — generate weight, color and size variants from a single source so the set stays consistent and unique symbol IDs are not duplicated
+- [ ] `ui` `traffic` — Sprite sheet: `<symbol>` definitions in one external file, cached once and reused across pages, instead of separate linked SVG image files downloaded per instance
+- [ ] `ui` — Generate weight, color and size variants from a single source so the set stays consistent and unique symbol IDs are not duplicated
 
 ○ STRETCH
 - [ ] Use a set already built to these constraints — Susty Icons publishes an average of about 200 bytes per icon against sets that run to multiple kilobytes (the project's own figure; its formal test results were still pending)
 
 ◇ IF
-- [ ] `media` — poster frames and captions instead of autoplay; bitrate ladder defined
-- [ ] `ui` — progressive enhancement for maps, charts and interactive widgets
-- [ ] `auth` — forms that avoid repeated submission and validation round trips
+- [ ] `media` — Poster frames and captions instead of autoplay; bitrate ladder defined
+- [ ] `ui` — Progressive enhancement for maps, charts and interactive widgets
+- [ ] `auth` — Forms that avoid repeated submission and validation round trips
 
 ○ STRETCH
 - [ ] A low-carbon mode that drops imagery and third-party scripts on request
@@ -124,14 +124,14 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 - [ ] Server-side render high-traffic pages
 
 ◇ IF
-- [ ] `ai` — tight, direct prompts; right-sized and energy-efficient models; a split of a cheap model to gather and a stronger one to reason; agent orchestration capped so no unnecessary model calls occur; the AI Fluency frame applied (Delegation, Description, Discernment, Diligence) with a 20-60-20 split of planning, working and review
-- [ ] `ai` — batch or cache identical inference requests rather than re-running them
-- [ ] `ui` — reuse already-optimized components rather than rebuilding them per feature
+- [ ] `ai` — Tight, direct prompts; right-sized and energy-efficient models; a split of a cheap model to gather and a stronger one to reason; agent orchestration capped so no unnecessary model calls occur; the AI Fluency frame applied (Delegation, Description, Discernment, Diligence) with a 20-60-20 split of planning, working and review
+- [ ] `ai` — Batch or cache identical inference requests rather than re-running them
+- [ ] `ui` — Reuse already-optimized components rather than rebuilding them per feature
 
 ○ STRETCH
 - [ ] A shared library of optimized components so the next card starts ahead
 
-## Stage 5 — Testing & optimization
+## Stage 5 — Testing & Optimization
 
 ◆ CORE
 - [ ] Measure on a throttled network and a low-end device — the client device carries most of the energy, and a fast laptop hides it
@@ -141,9 +141,9 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 - [ ] Compare against the Stage 1 baseline and record the delta
 
 ◇ IF
-- [ ] `ai` — measure tokens, model calls and inference time per task; compare model sizes on the real workload
-- [ ] `media` — measure delivered bytes per image or video variant
-- [ ] `data` — measure query cost, indices actually used, and storage growth
+- [ ] `ai` — Measure tokens, model calls and inference time per task; compare model sizes on the real workload
+- [ ] `media` — Measure delivered bytes per image or video variant
+- [ ] `data` — Measure query cost, indices actually used, and storage growth
 
 ○ STRETCH
 - [ ] Test on older hardware and slower networks that represent the actual audience
@@ -158,15 +158,15 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 - [ ] Confirm the environment count and its idle cost before going live
 
 ◇ IF
-- [ ] `traffic` — static generation at build time; drop client hydration where interaction is not needed
-- [ ] `ai` — route inference to the lowest-carbon region available
-- [ ] `media` — pre-generate the bitrate ladder instead of transcoding on demand
-- [ ] `third-party` — verify the CDN and host region pinned in the live configuration, not just the contract
+- [ ] `traffic` — Static generation at build time; drop client hydration where interaction is not needed
+- [ ] `ai` — Route inference to the lowest-carbon region available
+- [ ] `media` — Pre-generate the bitrate ladder instead of transcoding on demand
+- [ ] `third-party` — Verify the CDN and host region pinned in the live configuration, not just the contract
 
 ○ STRETCH
 - [ ] Deploy in a region chosen for grid intensity where latency permits
 
-## Stage 7 — Operations & maintenance
+## Stage 7 — Operations & Maintenance
 
 ◆ CORE
 - [ ] Monitor request volume, allocated versus actual CPU, and storage growth
@@ -180,15 +180,15 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 - [ ] Keep AI off the runtime hot path unless a model genuinely belongs there
 
 ◇ IF
-- [ ] `k8s` — scale on the demand metric that matters (queue depth, concurrency); time-shift cron jobs to low-carbon hours
-- [ ] `ai` — carbon-aware scheduling and region selection for batch inference; optimize power draw for edge inference
-- [ ] `data` — storage utilization review and retention enforcement check
-- [ ] `third-party` — annual necessity review; terminate unused seats and services
+- [ ] `k8s` — Scale on the demand metric that matters (queue depth, concurrency); time-shift cron jobs to low-carbon hours
+- [ ] `ai` — Carbon-aware scheduling and region selection for batch inference; optimize power draw for edge inference
+- [ ] `data` — Storage utilization review and retention enforcement check
+- [ ] `third-party` — Annual necessity review; terminate unused seats and services
 
 ○ STRETCH
 - [ ] Publish a sustainability statement with dates, metrics and the criteria met
 
-## Stage 8 — Retirement & reuse
+## Stage 8 — Retirement & Reuse
 
 ◆ CORE
 - [ ] Set a decommission date and own it
@@ -200,9 +200,9 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 - [ ] Measure the saving — energy, cost, seats, storage — and record it
 
 ◇ IF
-- [ ] `ai` — retire fine-tuned models, embedding stores and inference endpoints
-- [ ] `third-party` — confirm contract exit and data deletion in writing
-- [ ] `data` — verify retention obligations before deletion
+- [ ] `ai` — Retire fine-tuned models, embedding stores and inference endpoints
+- [ ] `third-party` — Confirm contract exit and data deletion in writing
+- [ ] `data` — Verify retention obligations before deletion
 
 ○ STRETCH
 - [ ] Open-source the reusable parts so the next project starts ahead

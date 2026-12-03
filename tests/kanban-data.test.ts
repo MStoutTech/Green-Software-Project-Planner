@@ -13,7 +13,7 @@ test("eight stages in order with the documented titles", () => {
     [1, 2, 3, 4, 5, 6, 7, 8],
   );
   assert.equal(doc.stages[0]?.title, "Ideation & Requirements");
-  assert.equal(doc.stages[7]?.title, "Retirement & reuse");
+  assert.equal(doc.stages[7]?.title, "Retirement & Reuse");
 });
 
 test("113 items distributed 14/18/21/16/9/10/14/11", () => {
