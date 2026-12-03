@@ -1,5 +1,6 @@
 import {
   CATEGORY_BANDS,
+  CONFIDENCE_THRESHOLDS,
   ITEM_CATEGORY,
   ITEM_OVERRIDES,
   type Band,
@@ -68,8 +69,8 @@ export function estimate(
   const coverageLow = combine(measuredLow);
   const coverage = { low: coverageLow, high: combine(measuredHigh) };
   let confidence: Confidence = "unverified";
-  if (coverageLow >= 30) confidence = "high";
-  else if (coverageLow >= 15) confidence = "medium";
+  if (coverageLow >= CONFIDENCE_THRESHOLDS.high) confidence = "high";
+  else if (coverageLow >= CONFIDENCE_THRESHOLDS.medium) confidence = "medium";
   else if (coverageLow > 0) confidence = "low";
 
   return {

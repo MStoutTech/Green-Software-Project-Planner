@@ -34,6 +34,8 @@ export const CATEGORY_BANDS: Record<ImpactCategory, Band> = {
   measured: { low: 15, high: 40 },
 };
 
+export const CONFIDENCE_THRESHOLDS = { high: 30, medium: 15 } as const;
+
 export const CATEGORY_LABELS: Record<ImpactCategory, string> = {
   data: "Less data sent",
   compute: "Less compute",

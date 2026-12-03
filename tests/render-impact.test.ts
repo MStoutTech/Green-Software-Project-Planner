@@ -72,3 +72,35 @@ test("impact announces updates politely", () => {
   const html = renderImpact(estimate([]), 0);
   assert.match(html, /aria-live="polite"/);
 });
+
+test("impact explains what a band is, in plain language", () => {
+  const html = renderImpact(estimate([]), 0);
+  assert.match(html, /class="methodology"/);
+  assert.match(html, /low and a high guess/i);
+  assert.match(html, /written by a person, not measured/i);
+});
+
+test("impact explains why the bands differ per category", () => {
+  const html = renderImpact(estimate([]), 0);
+  assert.match(html, /the work you never do/i);
+  assert.match(html, /25% to 100%/);
+  assert.match(html, /5% to 25%/);
+});
+
+test("impact explains that savings multiply rather than add", () => {
+  const html = renderImpact(estimate([]), 0);
+  assert.match(html, /do not add up/i);
+  assert.match(html, /multiply/i);
+});
+
+test("impact names the confidence thresholds it actually uses", () => {
+  const html = renderImpact(estimate([]), 0);
+  assert.match(html, /30%/);
+  assert.match(html, /15%/);
+  assert.match(html, /measurement coverage/i);
+});
+
+test("the methodology block sits above the breakdown", () => {
+  const html = renderImpact(estimate([]), 0);
+  assert.ok(html.indexOf('class="methodology"') < html.indexOf('class="breakdown"'));
+});

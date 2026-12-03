@@ -1,6 +1,7 @@
 import {
   CATEGORY_BANDS,
   CATEGORY_LABELS,
+  CONFIDENCE_THRESHOLDS,
   ITEM_CATEGORY,
   ITEM_OVERRIDES,
   type Confidence,
@@ -56,6 +57,18 @@ function escapeAttr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+function renderMethodology(): string {
+  const { high, medium } = CONFIDENCE_THRESHOLDS;
+  const avoided = CATEGORY_BANDS.avoided;
+  const data = CATEGORY_BANDS.data;
+  return `<div class="methodology"><h3>How these numbers are made</h3><dl>`
+    + `<dt>What a band is</dt><dd>Each item carries a low and a high guess at how much it could move a metric. Both numbers were written by a person, not measured from your project. They are a starting point for a conversation, not a result.</dd>`
+    + `<dt>Why the bands differ</dt><dd>Removing work entirely (${avoided.low}% to ${avoided.high}%) can save far more than making the same work smaller (${data.low}% to ${data.high}%), because the cheapest work is the work you never do.</dd>`
+    + `<dt>Why savings do not add up</dt><dd>Two 50% savings do not make 100%. They multiply, because the second saving applies only to what is left. That is why the total stays below 100% however many boxes you tick.</dd>`
+    + `<dt>How confidence is decided</dt><dd>Confidence comes from measurement coverage, not from how many boxes are ticked. Coverage is the combined band of the items that measure something. At ${high}% or more coverage the estimate is high confidence, at ${medium}% or more it is medium, above zero it is low, and with no measurement at all it is unverified. Ticking many unmeasured items raises the estimate but not the confidence.</dd>`
+    + `</dl></div>`;
+}
+
 export function renderImpact(result: Estimate, checkedCount: number): string {
   const noReduction = result.headline.low === 0 && result.headline.high === 0;
   const headline = checkedCount === 0
@@ -65,5 +78,5 @@ export function renderImpact(result: Estimate, checkedCount: number): string {
       : `<p class="headline"><output class="headline-value">${percentage(result.headline.low)}% to ${percentage(result.headline.high)}%</output> <span class="confidence confidence--${result.confidence}">${CONFIDENCE_LABELS[result.confidence]}</span> illustrative estimate, not a measurement</p>`;
   const breakdown = categories.map((category) => renderCategory(category, result)).join("");
 
-  return `<aside class="impact" aria-live="polite"><h2>Estimated change methodology</h2>${headline}<p class="checked-count">${checkedCount} item${checkedCount === 1 ? "" : "s"} checked</p><dl class="breakdown">${breakdown}</dl><p class="disclaimer">These are illustrative estimates from authored bands, not a measurement of your project. A sustainability claim needs a date, the guidelines title with its URI, and the list of criteria met. Partial improvement is not evidence of total sustainability. <a href="${guidelinesUrl}" target="_blank" rel="noopener noreferrer">Web Sustainability Guidelines</a></p></aside>`;
+  return `<aside class="impact" aria-live="polite"><h2>Estimated change methodology</h2>${headline}${renderMethodology()}<p class="checked-count">${checkedCount} item${checkedCount === 1 ? "" : "s"} checked</p><dl class="breakdown">${breakdown}</dl><p class="disclaimer">These are illustrative estimates from authored bands, not a measurement of your project. A sustainability claim needs a date, the guidelines title with its URI, and the list of criteria met. Partial improvement is not evidence of total sustainability. <a href="${guidelinesUrl}" target="_blank" rel="noopener noreferrer">Web Sustainability Guidelines</a></p></aside>`;
 }

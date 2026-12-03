@@ -159,3 +159,34 @@
 .disclaimer a {
   color: var(--color-accent);
 }
+
+.methodology {
+  padding: var(--space-3);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+}
+
+.methodology h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 0.875rem;
+}
+
+.methodology dl {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.methodology dt {
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.methodology dd {
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
