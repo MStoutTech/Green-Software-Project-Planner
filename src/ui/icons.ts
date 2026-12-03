@@ -26,6 +26,9 @@ export const ICON_SPRITE = `<svg aria-hidden="true" style="display:none">
   <symbol id="icon-ruler" viewBox="0 0 24 24">
     <path d="M3 7 7 3l14 14-4 4L3 7Zm5 1 2-2m1 5 2-2m1 5 2-2" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   </symbol>
+  <symbol id="icon-info" viewBox="0 0 24 24">
+    <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5v1m0 3v6" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  </symbol>
   <symbol id="icon-external" viewBox="0 0 24 24">
     <path d="M14 4h6v6m0-6-9 9M18 13v6H4V5h6" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   </symbol>

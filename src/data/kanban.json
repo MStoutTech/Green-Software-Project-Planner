@@ -227,7 +227,7 @@
           "flags": [
             "ai"
           ],
-          "text": "`ai` — edge inference where latency and transport cost justify it; right-sized accelerators and instance types; on-demand execution instead of always-warm endpoints; orchestration capped to the minimum model calls; pre-trained models and transfer learning over training from scratch; efficient ML framework and inference runtime chosen explicitly; training and inference data stored in formats optimised for sequential read"
+          "text": "`ai` — edge inference where latency and transport cost justify it; right-sized accelerators and instance types; on-demand execution instead of always-warm endpoints; orchestration capped to the minimum model calls; pre-trained models and transfer learning over training from scratch; efficient ML framework and inference runtime chosen explicitly; training and inference data stored in formats optimized for sequential read"
         },
         {
           "id": "s2-13",
@@ -363,7 +363,7 @@
           "mark": "core",
           "group": null,
           "flags": [],
-          "text": "Specify behaviour for slow networks and low-end devices, not the designer's laptop"
+          "text": "Specify behavior for slow networks and low-end devices, not the designer's laptop"
         },
         {
           "id": "s3-10",
@@ -424,7 +424,7 @@
           "flags": [
             "ui"
           ],
-          "text": "`ui` — generate weight, colour and size variants from a single source so the set stays consistent and unique symbol IDs are not duplicated"
+          "text": "`ui` — generate weight, color and size variants from a single source so the set stays consistent and unique symbol IDs are not duplicated"
         },
         {
           "id": "s3-17",
@@ -540,7 +540,7 @@
           "mark": "core",
           "group": null,
           "flags": [],
-          "text": "Resize and optimise images, serve modern formats, defer offscreen images"
+          "text": "Resize and optimize images, serve modern formats, defer offscreen images"
         },
         {
           "id": "s4-9",
@@ -602,7 +602,7 @@
           "flags": [
             "ui"
           ],
-          "text": "`ui` — reuse already-optimised components rather than rebuilding them per feature"
+          "text": "`ui` — reuse already-optimized components rather than rebuilding them per feature"
         },
         {
           "id": "s4-16",
@@ -610,13 +610,13 @@
           "mark": "stretch",
           "group": null,
           "flags": [],
-          "text": "A shared library of optimised components so the next card starts ahead"
+          "text": "A shared library of optimized components so the next card starts ahead"
         }
       ]
     },
     {
       "number": 5,
-      "title": "Testing & optimisation",
+      "title": "Testing & optimization",
       "items": [
         {
           "id": "s5-1",
@@ -810,7 +810,7 @@
           "mark": "core",
           "group": null,
           "flags": [],
-          "text": "Right-size compute against average and peak utilisation measured separately"
+          "text": "Right-size compute against average and peak utilization measured separately"
         },
         {
           "id": "s7-3",
@@ -886,7 +886,7 @@
           "flags": [
             "ai"
           ],
-          "text": "`ai` — carbon-aware scheduling and region selection for batch inference; optimise power draw for edge inference"
+          "text": "`ai` — carbon-aware scheduling and region selection for batch inference; optimize power draw for edge inference"
         },
         {
           "id": "s7-12",
@@ -896,7 +896,7 @@
           "flags": [
             "data"
           ],
-          "text": "`data` — storage utilisation review and retention enforcement check"
+          "text": "`data` — storage utilization review and retention enforcement check"
         },
         {
           "id": "s7-13",
@@ -968,7 +968,7 @@
           "mark": "core",
           "group": null,
           "flags": [],
-          "text": "Reuse what remains valuable: components, content, hardware, licences"
+          "text": "Reuse what remains valuable: components, content, hardware, licenses"
         },
         {
           "id": "s8-7",

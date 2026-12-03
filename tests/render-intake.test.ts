@@ -9,10 +9,15 @@ test("intake renders one checkbox per flag, checked to match state", () => {
   assert.equal((html.match(/data-flag="[^"]+" checked/g) ?? []).length, 4);
 });
 
-test("intake explains what a flag does", () => {
+test("intake names the example project in its title", () => {
   const html = renderIntake(DEFAULT_STATE);
-  assert.match(html, /conditional/i);
-  assert.match(html, /greyed out/i);
+  assert.match(html, /Project intake: Neighborhood garden guide example project/);
+});
+
+test("intake no longer explains the conditional-item rule", () => {
+  const html = renderIntake(DEFAULT_STATE);
+  assert.doesNotMatch(html, /conditional/i);
+  assert.doesNotMatch(html, /grayed|grayed/i);
 });
 
 test("intake labels every flag with its human phrase", () => {

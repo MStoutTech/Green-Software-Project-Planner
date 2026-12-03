@@ -8,6 +8,7 @@ import {
   checkedInStage,
   itemStatus,
   moveCard,
+  setStage,
   toggle,
 } from "../src/model/state.ts";
 import type { KanbanDoc } from "../src/types.ts";
@@ -21,7 +22,7 @@ test("the default project declares ui, media, traffic and third-party", () => {
   assert.deepEqual(DEFAULT_STATE.checked, []);
 });
 
-test("all eight flags are known and labelled", () => {
+test("all eight flags are known and labeled", () => {
   assert.equal(ALL_FLAGS.length, 8);
   for (const f of ALL_FLAGS) {
     assert.ok(FLAG_LABELS[f].length > 0, `${f} has no label`);
@@ -81,6 +82,29 @@ test("moveCard clamps at both ends", () => {
 test("moveCard does not mutate its input", () => {
   const before = { ...DEFAULT_STATE };
   moveCard(before, 1);
+  assert.equal(before.stage, 1);
+});
+
+test("setStage clamps to the eight stages", () => {
+  assert.equal(setStage(DEFAULT_STATE, 0).stage, 1);
+  assert.equal(setStage(DEFAULT_STATE, -4).stage, 1);
+  assert.equal(setStage(DEFAULT_STATE, 9).stage, 8);
+  assert.equal(setStage(DEFAULT_STATE, 5).stage, 5);
+});
+
+test("setStage rounds a fractional stage", () => {
+  assert.equal(setStage(DEFAULT_STATE, 3.4).stage, 3);
+  assert.equal(setStage(DEFAULT_STATE, 3.6).stage, 4);
+});
+
+test("setStage ignores a non-finite stage", () => {
+  assert.equal(setStage(DEFAULT_STATE, Number.NaN), DEFAULT_STATE);
+  assert.equal(setStage(DEFAULT_STATE, Number.POSITIVE_INFINITY), DEFAULT_STATE);
+});
+
+test("setStage does not mutate its input", () => {
+  const before = { ...DEFAULT_STATE };
+  setStage(before, 6);
   assert.equal(before.stage, 1);
 });
 

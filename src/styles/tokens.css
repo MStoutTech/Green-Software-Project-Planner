@@ -9,6 +9,8 @@
   --color-warn: #b0af6a;
   --color-info: #d1e2d9;
   --color-focus: #616a3f;
+  --color-hero-bg: #1d1c18;
+  --color-hero-ink: #e4f8fa;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -33,5 +35,7 @@
     --color-warn: #42412c;
     --color-info: #4b523e;
     --color-focus: #9baf78;
+    --color-hero-bg: #2d2c28;
+    --color-hero-ink: #e4f8fa;
   }
 }

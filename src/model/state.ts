@@ -58,8 +58,13 @@ export function toggle(list: string[], id: string): string[] {
   return list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
 }
 
+export function setStage(state: BoardState, stage: number): BoardState {
+  if (!Number.isFinite(stage)) return state;
+  return { ...state, stage: Math.max(1, Math.min(8, Math.round(stage))) };
+}
+
 export function moveCard(state: BoardState, direction: -1 | 1): BoardState {
-  return { ...state, stage: Math.max(1, Math.min(8, state.stage + direction)) };
+  return setStage(state, state.stage + direction);
 }
 
 export function checkedInStage(state: BoardState, stage: KanbanStage): string[] {

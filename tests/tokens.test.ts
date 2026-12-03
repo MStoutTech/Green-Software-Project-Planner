@@ -56,7 +56,7 @@ function ratio(a: string, b: string): number {
 const L = tokens(light);
 const D = tokens(dark);
 
-test("light mode pins every colour token to the plan values", () => {
+test("light mode pins every color token to the plan values", () => {
   for (const [token, value] of [
     ["color-bg", "#e4f8fa"],
     ["color-surface", "#f2fcfc"],
@@ -73,7 +73,7 @@ test("light mode pins every colour token to the plan values", () => {
   }
 });
 
-test("dark mode pins every colour token to the plan values", () => {
+test("dark mode pins every color token to the plan values", () => {
   for (const [token, value] of [
     ["color-bg", "#1d1c18"],
     ["color-surface", "#2d2c28"],
@@ -168,7 +168,7 @@ test("the icon sprite is outline-only and shares one viewBox", () => {
   const symbols = [...ICON_SPRITE.matchAll(/<symbol[^>]*id="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(symbols.sort(), [
     "icon-arrow-left", "icon-arrow-right", "icon-ban", "icon-bolt", "icon-check",
-    "icon-clock", "icon-database", "icon-external", "icon-leaf", "icon-ruler",
+    "icon-clock", "icon-database", "icon-external", "icon-info", "icon-leaf", "icon-ruler",
   ]);
   assert.equal(new Set([...ICON_SPRITE.matchAll(/viewBox="([^"]+)"/g)].map((m) => m[1])).size, 1);
   for (const path of ICON_SPRITE.matchAll(/<path\b[^>]*>/g)) {

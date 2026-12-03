@@ -190,7 +190,7 @@
             {
               "name": "Experiment-impact-tracker",
               "url": "https://github.com/Breakend/experiment-impact-tracker",
-              "description": "Drop-in tracker for energy use, carbon emissions and compute utilisation; the awesome list marks it unmaintained, archived October 2025.",
+              "description": "Drop-in tracker for energy use, carbon emissions and compute utilization; the awesome list marks it unmaintained, archived October 2025.",
               "flags": []
             },
             {
@@ -214,7 +214,7 @@
             {
               "name": "Carbonalyser",
               "url": "https://github.com/carbonalyser/Carbonalyser",
-              "description": "Browser add-on visualising the electricity and GHG emissions of browsing.",
+              "description": "Browser add-on visualizing the electricity and GHG emissions of browsing.",
               "flags": []
             },
             {
@@ -292,7 +292,7 @@
             {
               "name": "IF — Impact Framework",
               "url": "https://github.com/Green-Software-Foundation/if",
-              "description": "Green Software Foundation framework for modelling environmental impacts of software.",
+              "description": "Green Software Foundation framework for modeling environmental impacts of software.",
               "flags": []
             },
             {
@@ -352,7 +352,7 @@
             {
               "name": "TCS Estimator",
               "url": "https://github.com/ScottLogic/sl-tech-carbon-estimator",
-              "description": "Maps an organisation's technology emissions using the Tech Carbon Standard structure.",
+              "description": "Maps an organization's technology emissions using the Tech Carbon Standard structure.",
               "flags": []
             },
             {
@@ -495,7 +495,7 @@
             {
               "name": "Azure Carbon Optimization API: Postman setup guide",
               "url": "https://www.matthewdresser.com/sustainability/azure-carbon-optimization-exploration-and-postman-collection",
-              "description": "Walkthrough for querying Azure carbon optimisation data from Postman.",
+              "description": "Walkthrough for querying Azure carbon optimization data from Postman.",
               "flags": []
             },
             {
@@ -519,7 +519,7 @@
             {
               "name": "Green Algorithms: Quantifying the Carbon Emissions of Computation",
               "url": "https://arxiv.org/abs/2007.07610",
-              "description": "Standardised framework and free online tool estimating a computation's CO2e from runtime, hardware and facility location, applied to physics, weather and NLP workloads.",
+              "description": "Standardized framework and free online tool estimating a computation's CO2e from runtime, hardware and facility location, applied to physics, weather and NLP workloads.",
               "flags": []
             },
             {
@@ -543,7 +543,7 @@
             {
               "name": "Assessing GHG Protocol suitability for public cloud workloads",
               "url": "https://link.springer.com/article/10.1186/s13677-020-00185-8",
-              "description": "Concludes cloud customers cannot apply the GHG Protocol's ICT guidance because AWS, Azure and GCP withhold PUE, server counts and utilisation data.",
+              "description": "Concludes cloud customers cannot apply the GHG Protocol's ICT guidance because AWS, Azure and GCP withhold PUE, server counts and utilization data.",
               "flags": []
             },
             {
@@ -555,7 +555,7 @@
             {
               "name": "Bilan Carbone methodological guide (French)",
               "url": "https://www.associationbilancarbone.fr/wp-content/uploads/2018/03/bilan-carbone-v8-guide-methodologique-final.pdf",
-              "description": "Six-step Bilan Carbone v8 procedure for organisational greenhouse gas inventories, boundary setting, emission factors and reduction plans, aligned with ISO 14064-1.",
+              "description": "Six-step Bilan Carbone v8 procedure for organizational greenhouse gas inventories, boundary setting, emission factors and reduction plans, aligned with ISO 14064-1.",
               "flags": []
             },
             {
@@ -631,7 +631,7 @@
             {
               "name": "Leaf",
               "url": "https://github.com/dos-group/leaf",
-              "description": "Simulator modelling energy consumption in cloud, fog and edge environments, for testing placement, routing and energy-aware scheduling before committing.",
+              "description": "Simulator modeling energy consumption in cloud, fog and edge environments, for testing placement, routing and energy-aware scheduling before committing.",
               "flags": []
             },
             {
@@ -763,7 +763,7 @@
             {
               "name": "Laya AI playground — Jev AI",
               "url": "https://thejevai.com/laya-ai",
-              "description": "Playground and workflow examples for trialling routing before committing.",
+              "description": "Playground and workflow examples for trialing routing before committing.",
               "flags": []
             },
             {
@@ -810,7 +810,7 @@
             {
               "name": "The Case for Energy-Proportional Computing",
               "url": "https://static.googleusercontent.com/media/research.google.com/en/us/pubs/archive/33387.pdf",
-              "description": "Servers spend most time at 10–50% utilisation where efficiency is under half of peak; energy-proportional hardware could cut datacenter energy use roughly 50%.",
+              "description": "Servers spend most time at 10–50% utilization where efficiency is under half of peak; energy-proportional hardware could cut datacenter energy use roughly 50%.",
               "flags": []
             },
             {
@@ -945,7 +945,7 @@
             {
               "name": "Quantifying Carbon Emissions due to Online Third-Party Tracking",
               "url": "https://arxiv.org/abs/2304.00927",
-              "description": "Third-party tracking inflates web data transmission by upwards of 21%, implying roughly 11 megatonnes of additional greenhouse gas emissions each year.",
+              "description": "Third-party tracking inflates web data transmission by upwards of 21%, implying roughly 11 megatons of additional greenhouse gas emissions each year.",
               "flags": []
             },
             {
@@ -1110,7 +1110,7 @@
             {
               "name": "Energy-Efficient Node.js: Optimizing Backends for Green Computing",
               "url": "https://systemweakness.com/energy-efficient-node-js-optimizing-backends-for-green-computing-9b8aef72d58f",
-              "description": "Backend optimisation write-up for Node.js: payload, async work and deferral.",
+              "description": "Backend optimization write-up for Node.js: payload, async work and deferral.",
               "flags": []
             },
             {
@@ -1170,7 +1170,7 @@
             {
               "name": "Stop When Reasoning Converges",
               "url": "https://arxiv.org/abs/2605.17672",
-              "description": "Paper on stopping reasoning once a solution has stabilised, to avoid wasted tokens and latency from overthinking.",
+              "description": "Paper on stopping reasoning once a solution has stabilized, to avoid wasted tokens and latency from overthinking.",
               "flags": []
             },
             {
@@ -1192,7 +1192,7 @@
             {
               "name": "CodeWeave",
               "url": "https://github.com/HighTech-Innovators/CodeWeave",
-              "description": "Pipeline that finds energy and CO2 hotspots in a codebase and ships fixes; the code-optimisation side of the stage.",
+              "description": "Pipeline that finds energy and CO2 hotspots in a codebase and ships fixes; the code-optimization side of the stage.",
               "flags": []
             },
             {
@@ -1204,7 +1204,7 @@
             {
               "name": "ecoCode",
               "url": "https://github.com/green-code-initiative/ecoCode",
-              "description": "Collective project providing static analysers that flag code structures with negative ecological impact: energy over-consumption, fatware, shortened device lifespan.",
+              "description": "Collective project providing static analyzers that flag code structures with negative ecological impact: energy over-consumption, fatware, shortened device lifespan.",
               "flags": []
             },
             {
@@ -1216,7 +1216,7 @@
             {
               "name": "EcoCode-ios",
               "url": "https://github.com/green-code-initiative/ecoCode-ios",
-              "description": "iOS-specific edition of ecoCode, same static analysers for battery-limited devices.",
+              "description": "iOS-specific edition of ecoCode, same static analyzers for battery-limited devices.",
               "flags": []
             },
             {
@@ -1252,19 +1252,19 @@
             {
               "name": "oaklean.io",
               "url": "https://oaklean.io/",
-              "description": "VS Code extension and test-framework integration that visualises JavaScript and TypeScript energy consumption, identifies energy-intensive code sections and suggests alternatives.",
+              "description": "VS Code extension and test-framework integration that visualizes JavaScript and TypeScript energy consumption, identifies energy-intensive code sections and suggests alternatives.",
               "flags": []
             },
             {
               "name": "Kernel_tuner",
               "url": "https://github.com/kerneltuner/kernel_tuner",
-              "description": "Builds optimised GPU applications in CUDA, HIP, OpenCL or OpenACC; the project demonstrates optimising GPU code for energy efficiency.",
+              "description": "Builds optimized GPU applications in CUDA, HIP, OpenCL or OpenACC; the project demonstrates optimizing GPU code for energy efficiency.",
               "flags": []
             },
             {
               "name": "pruna",
               "url": "https://github.com/PrunaAI/pruna",
-              "description": "AI inference optimisation framework integrating major model-compression algorithms for faster, smaller, greener models.",
+              "description": "AI inference optimization framework integrating major model-compression algorithms for faster, smaller, greener models.",
               "flags": []
             },
             {
@@ -1282,7 +1282,7 @@
             {
               "name": "Zeus",
               "url": "https://github.com/ml-energy/zeus",
-              "description": "Library for measuring and optimising deep learning energy use across NVIDIA and AMD GPUs, Apple Silicon, Jetson and CPU/DRAM, with power-limit and batch-size optimizers.",
+              "description": "Library for measuring and optimizing deep learning energy use across NVIDIA and AMD GPUs, Apple Silicon, Jetson and CPU/DRAM, with power-limit and batch-size optimizers.",
               "flags": []
             }
           ]
@@ -1393,7 +1393,7 @@
             {
               "name": "How we're making Dropbox data centers 100% carbon neutral",
               "url": "https://dropbox.tech/infrastructure/making-dropbox-data-centers-carbon-neutral",
-              "description": "Details a 15% data-centre footprint cut in 18 months via PUE 17% below industry average and HDD standby saving 50% on storage hosts.",
+              "description": "Details a 15% data-center footprint cut in 18 months via PUE 17% below industry average and HDD standby saving 50% on storage hosts.",
               "flags": []
             },
             {
@@ -1517,7 +1517,7 @@
             {
               "name": "Geopm",
               "url": "https://github.com/geopm/geopm",
-              "description": "Global Extensible Open Power Manager, a framework for exploring power and energy optimisations on platforms with heterogeneous computing hardware.",
+              "description": "Global Extensible Open Power Manager, a framework for exploring power and energy optimizations on platforms with heterogeneous computing hardware.",
               "flags": []
             },
             {
@@ -1535,13 +1535,13 @@
             {
               "name": "Power Hog",
               "url": "https://github.com/green-coding-solutions/hog/",
-              "description": "macOS tool visualising the resource usage (energy, carbon, energy impact) of processes over time.",
+              "description": "macOS tool visualizing the resource usage (energy, carbon, energy impact) of processes over time.",
               "flags": []
             },
             {
               "name": "PowerLetrics",
               "url": "https://github.com/green-kernel/powerletrics",
-              "description": "Framework monitoring and analysing power consumption metrics at process level on Linux.",
+              "description": "Framework monitoring and analyzing power consumption metrics at process level on Linux.",
               "flags": []
             },
             {
@@ -1575,9 +1575,9 @@
               "flags": []
             },
             {
-              "name": "ISO/IEC 30134-1:2016 — Data centre KPIs",
+              "name": "ISO/IEC 30134-1:2016 — Data center KPIs",
               "url": "https://www.iso.org/standard/63450.html",
-              "description": "Overview of data centre key performance indicators, including energy metrics.",
+              "description": "Overview of data center key performance indicators, including energy metrics.",
               "flags": []
             }
           ]
@@ -1594,7 +1594,7 @@
             {
               "name": "Let's Wait Awhile: Temporal Workload Shifting in the Cloud",
               "url": "https://arxiv.org/abs/2110.13234",
-              "description": "Characterising delay-tolerant workloads, it quantifies emission savings from shifting them to low-carbon hours across Germany, Great Britain, France and California during 2020.",
+              "description": "Characterizing delay-tolerant workloads, it quantifies emission savings from shifting them to low-carbon hours across Germany, Great Britain, France and California during 2020.",
               "flags": []
             },
             {
@@ -1606,7 +1606,7 @@
             {
               "name": "Quantifying the Benefits of Carbon-Aware Temporal and Spatial Workload Shifting",
               "url": "https://arxiv.org/abs/2306.06502",
-              "description": "Across carbon-intensity data from 123 cloud regions, practical spatiotemporal shifting gains are limited, simple policies capture most of them, and benefits shrink as grids decarbonise.",
+              "description": "Across carbon-intensity data from 123 cloud regions, practical spatiotemporal shifting gains are limited, simple policies capture most of them, and benefits shrink as grids decarbonize.",
               "flags": []
             },
             {
@@ -1618,7 +1618,7 @@
             {
               "name": "Carbon-Neutralized Task Scheduling for Green Computing Networks",
               "url": "https://arxiv.org/abs/2209.02198",
-              "description": "A carbon-intensity-aware scheduling policy built on Lyapunov drift-plus-penalty optimisation cut cumulative emissions from AI training tasks by 54% versus queue-length-based scheduling.",
+              "description": "A carbon-intensity-aware scheduling policy built on Lyapunov drift-plus-penalty optimization cut cumulative emissions from AI training tasks by 54% versus queue-length-based scheduling.",
               "flags": []
             },
             {
@@ -1630,7 +1630,7 @@
             {
               "name": "Verifiable Sustainability in Data Centers",
               "url": "https://arxiv.org/abs/2307.11993",
-              "description": "Argues existing pipelines for collecting, aggregating and reporting data centre sustainability data are vulnerable to cyberattack and misuse.",
+              "description": "Argues existing pipelines for collecting, aggregating and reporting data center sustainability data are vulnerable to cyberattack and misuse.",
               "flags": []
             }
           ]
@@ -1670,7 +1670,7 @@
             {
               "name": "Green Software Foundation",
               "url": "https://greensoftware.foundation",
-              "description": "Linux Foundation-affiliated nonprofit of over 100 member organisations publishing green software standards, including the ISO-certified SCI specification, plus free practitioner training.",
+              "description": "Linux Foundation-affiliated nonprofit of over 100 member organizations publishing green software standards, including the ISO-certified SCI specification, plus free practitioner training.",
               "flags": []
             },
             {
@@ -1682,7 +1682,7 @@
             {
               "name": "Tech Carbon Standard",
               "url": "https://github.com/ScottLogic/Technology-Carbon-Standard",
-              "description": "Proposed standard giving a unified structure for understanding, quantifying and reducing an organisation's technology emissions.",
+              "description": "Proposed standard giving a unified structure for understanding, quantifying and reducing an organization's technology emissions.",
               "flags": []
             },
             {
@@ -1772,13 +1772,13 @@
             {
               "name": "SustainableIT.org",
               "url": "https://www.sustainableIT.org",
-              "description": "501(c)(6) trade association of 70+ member organisations publishing IT sustainability standards covering 240 ESG topics and metrics.",
+              "description": "501(c)(6) trade association of 70+ member organizations publishing IT sustainability standards covering 240 ESG topics and metrics.",
               "flags": []
             },
             {
               "name": "The Green Grid",
               "url": "https://www.thegreengrid.org/",
-              "description": "ITI-affiliated industry association founded in 2007 that develops data centre efficiency metrics such as Water Usage Impact and Data Center Resource Effectiveness.",
+              "description": "ITI-affiliated industry association founded in 2007 that develops data center efficiency metrics such as Water Usage Impact and Data Center Resource Effectiveness.",
               "flags": []
             },
             {
@@ -1826,13 +1826,13 @@
             {
               "name": "Climate Change AI",
               "url": "https://www.climatechange.ai/",
-              "description": "Global nonprofit catalysing work at the intersection of machine learning and climate change through workshops, summer schools and innovation grants.",
+              "description": "Global nonprofit catalyzing work at the intersection of machine learning and climate change through workshops, summer schools and innovation grants.",
               "flags": []
             },
             {
               "name": "Centre for AI & Climate",
               "url": "https://www.c-ai-c.org/",
-              "description": "Policy and research organisation on AI's climate impact.",
+              "description": "Policy and research organization on AI's climate impact.",
               "flags": []
             },
             {
@@ -1850,7 +1850,7 @@
             {
               "name": "Bits & Trees",
               "url": "https://bits-und-baeume.org/",
-              "description": "German movement for digitalisation and sustainability.",
+              "description": "German movement for digitalization and sustainability.",
               "flags": []
             },
             {
@@ -1904,13 +1904,13 @@
             {
               "name": "Cloud Sustainability Watch",
               "url": "https://cloud.sustainability.watch/",
-              "description": "Advocacy to cut the climate impact of cloud, AI and data centres.",
+              "description": "Advocacy to cut the climate impact of cloud, AI and data centers.",
               "flags": []
             },
             {
               "name": "Data Center Policy Map",
               "url": "https://dcopposition.carbon-direct.com/",
-              "description": "Map of data centre policy positions, for region and policy context.",
+              "description": "Map of data center policy positions, for region and policy context.",
               "flags": []
             },
             {
@@ -1922,7 +1922,7 @@
             {
               "name": "Terra Cognita",
               "url": "https://www.terra-cognita.ai/en",
-              "description": "AI and climate organisation; the bookmark title gives no further detail.",
+              "description": "AI and climate organization; the bookmark title gives no further detail.",
               "flags": []
             },
             {
@@ -2004,7 +2004,7 @@
             {
               "name": "Circuit Breakers — Tech Workers Coalition",
               "url": "https://techworkerscoalition.org/circuit-breakers/",
-              "description": "Conference on workers organising in tech.",
+              "description": "Conference on workers organizing in tech.",
               "flags": []
             },
             {
@@ -2028,7 +2028,7 @@
             {
               "name": "Women in Cleantech — LACI",
               "url": "https://laincubator.org/women-in-cleantech/",
-              "description": "Programme supporting women in cleantech.",
+              "description": "Program supporting women in cleantech.",
               "flags": []
             },
             {
@@ -2086,7 +2086,7 @@
             {
               "name": "Curso de Desarrollo de software medioambientalmente sostenible",
               "url": "https://www.adrformacion.com/cursos/greensoft/greensoft.html",
-              "description": "Paid 20-hour Spanish-language online course from ADR Formación covering data-centre footprints, green coding, carbon measurement and nine practical exercises.",
+              "description": "Paid 20-hour Spanish-language online course from ADR Formación covering data-center footprints, green coding, carbon measurement and nine practical exercises.",
               "flags": []
             },
             {
@@ -2122,7 +2122,7 @@
             {
               "name": "101 Green Software: A Practical Guide for Developers & Architects",
               "url": "https://www.amazon.com/dp/B0BPPF82H9",
-              "description": "Ioannis Kolaxis's short self-published guide with practical guidelines for reducing the resources used by data centres, networks and end-user devices.",
+              "description": "Ioannis Kolaxis's short self-published guide with practical guidelines for reducing the resources used by data centers, networks and end-user devices.",
               "flags": []
             },
             {
@@ -2146,7 +2146,7 @@
             {
               "name": "Green IT For Dummies",
               "url": "https://www.amazon.co.uk/dp/0470386886",
-              "description": "Carol Baroudi and co-authors' Wiley introduction to energy audits, data-centre efficiency, equipment lifespan and organisation-wide green IT programmes.",
+              "description": "Carol Baroudi and co-authors' Wiley introduction to energy audits, data-center efficiency, equipment lifespan and organization-wide green IT programs.",
               "flags": []
             },
             {
@@ -2164,7 +2164,7 @@
             {
               "name": "Sustainable IT Playbook for Technology Leaders",
               "url": "https://www.amazon.co.uk/dp/1803230347",
-              "description": "Niklas Sundberg's Packt playbook on sustainable IT strategy, carbon accounting, data-centre efficiency and circular economy, with corporate case studies.",
+              "description": "Niklas Sundberg's Packt playbook on sustainable IT strategy, carbon accounting, data-center efficiency and circular economy, with corporate case studies.",
               "flags": []
             },
             {
@@ -2276,9 +2276,9 @@
           "heading": "Articles",
           "resources": [
             {
-              "name": "AI: Five charts that put data-centre energy use and emissions into context",
+              "name": "AI: Five charts that put data-center energy use and emissions into context",
               "url": "https://www.carbonbrief.org/ai-five-charts-that-put-data-centre-energy-use-and-emissions-into-context",
-              "description": "Carbon Brief piece contextualising data centre energy use and emissions.",
+              "description": "Carbon Brief piece contextualizing data center energy use and emissions.",
               "flags": []
             },
             {
@@ -2296,13 +2296,13 @@
             {
               "name": "Cloud Capital's Hidden Thirst: Scope 2 Water and US Data Center Electricity (SSRN)",
               "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7392118",
-              "description": "Paper on Scope 2 water impacts of US data centre electricity.",
+              "description": "Paper on Scope 2 water impacts of US data center electricity.",
               "flags": []
             },
             {
               "name": "Data center cooling choices shift water impacts across the grid (arXiv)",
               "url": "https://arxiv.org/abs/2609.25437",
-              "description": "Integrated water-energy model of data centre cooling choices.",
+              "description": "Integrated water-energy model of data center cooling choices.",
               "flags": []
             },
             {

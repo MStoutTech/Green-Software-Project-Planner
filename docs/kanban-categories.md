@@ -1,6 +1,6 @@
 # Green Software Project Kanban
 
-Reference document for a developer-facing Kanban board organised around a sustainable project lifecycle. It lists only practices that are specifically green or sustainable and commonly deprioritised. Sources: the W3C [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) (Group Note Draft, 16 October 2026), the Green Software Foundation [Green Software Patterns](https://patterns.greensoftware.foundation/) catalogue, and [Susty Icons](https://sustyicons.com/why-use-susty-icons/), checked 25 November 2026.
+Reference document for a developer-facing Kanban board organized around a sustainable project lifecycle. It lists only practices that are specifically green or sustainable and commonly deprioritized. Sources: the W3C [Web Sustainability Guidelines](https://www.w3.org/TR/web-sustainability-guidelines/) (Group Note Draft, 16 October 2026), the Green Software Foundation [Green Software Patterns](https://patterns.greensoftware.foundation/) catalog, and [Susty Icons](https://sustyicons.com/why-use-susty-icons/), checked 25 November 2026.
 
 ## Priority marks
 
@@ -18,7 +18,7 @@ Set these on each card at intake. They pull the `◇ IF` items in or leave them 
 
 ## How the sources map onto the stages
 
-The two sources are cut differently, and the difference is what makes them work together. The WSG is organised by role — User Experience, Web Development, Hosting and Infrastructure, and Business and Product — with testable success criteria under each guideline, a separate Impact Ratings supplement scoring guidelines by people, planet and prosperity impact over a stated timeframe, and conformance claimable at success-criterion, guideline, section or full level. The Green Software Patterns catalogue is organised by lifecycle — Requirements, Architecture, Design, Development and Operations — with 53 patterns (Requirements 3, Architecture 11, Design 1, Development 25, Operations 13), each a named change with a proposed solution and an instruction to measure the impact after applying it. So the WSG supplies the criteria that tell you what good looks like at each stage and can be tested; the patterns supply the specific change and the stage it belongs to. The WSG's Business and Product criteria and the Requirements patterns land in Ideation & Requirements; Hosting and Infrastructure criteria and the Architecture patterns land in Architecture; the single Design pattern is too thin to carry a stage, so Design leans on the WSG User Experience section; Web Development criteria and the 25 Development patterns cover Development and Testing & optimisation; Hosting and Infrastructure criteria and the 13 Operations patterns cover Deployment and Operations & maintenance. Three gates have no dedicated pattern set and must be written from the team's own criteria: Testing & optimisation, Deployment and Retirement & reuse. WSG conformance rules also constrain reporting: a claim needs a date, the guidelines title with its URI, and the list of criteria met, and partial improvement must not be presented as evidence of total sustainability — that is greenwashing.
+The two sources are cut differently, and the difference is what makes them work together. The WSG is organized by role — User Experience, Web Development, Hosting and Infrastructure, and Business and Product — with testable success criteria under each guideline, a separate Impact Ratings supplement scoring guidelines by people, planet and prosperity impact over a stated timeframe, and conformance claimable at success-criterion, guideline, section or full level. The Green Software Patterns catalog is organized by lifecycle — Requirements, Architecture, Design, Development and Operations — with 53 patterns (Requirements 3, Architecture 11, Design 1, Development 25, Operations 13), each a named change with a proposed solution and an instruction to measure the impact after applying it. So the WSG supplies the criteria that tell you what good looks like at each stage and can be tested; the patterns supply the specific change and the stage it belongs to. The WSG's Business and Product criteria and the Requirements patterns land in Ideation & Requirements; Hosting and Infrastructure criteria and the Architecture patterns land in Architecture; the single Design pattern is too thin to carry a stage, so Design leans on the WSG User Experience section; Web Development criteria and the 25 Development patterns cover Development and Testing & optimization; Hosting and Infrastructure criteria and the 13 Operations patterns cover Deployment and Operations & maintenance. Three gates have no dedicated pattern set and must be written from the team's own criteria: Testing & optimization, Deployment and Retirement & reuse. WSG conformance rules also constrain reporting: a claim needs a date, the guidelines title with its URI, and the list of criteria met, and partial improvement must not be presented as evidence of total sustainability — that is greenwashing.
 
 ## Stage 1 — Ideation & Requirements
 
@@ -58,7 +58,7 @@ The two sources are cut differently, and the difference is what makes them work 
 - [ ] Record hosting region and any published PUE or energy figures for each chosen service
 
 ◇ IF
-- [ ] `ai` — edge inference where latency and transport cost justify it; right-sized accelerators and instance types; on-demand execution instead of always-warm endpoints; orchestration capped to the minimum model calls; pre-trained models and transfer learning over training from scratch; efficient ML framework and inference runtime chosen explicitly; training and inference data stored in formats optimised for sequential read
+- [ ] `ai` — edge inference where latency and transport cost justify it; right-sized accelerators and instance types; on-demand execution instead of always-warm endpoints; orchestration capped to the minimum model calls; pre-trained models and transfer learning over training from scratch; efficient ML framework and inference runtime chosen explicitly; training and inference data stored in formats optimized for sequential read
 - [ ] `k8s` — autoscale on demand metrics such as queue depth or concurrency rather than CPU alone
 - [ ] `data` — storage format and compression chosen for read and write cost, with a TTL on every table
 - [ ] `traffic` — CDN and edge caching in the design; server-side rendering for high-traffic templates
@@ -79,7 +79,7 @@ The two sources are cut differently, and the difference is what makes them work 
 - [ ] Accessibility built into the component, not audited later: semantic markup, visible focus order, native controls over custom widgets, and respect for `prefers-reduced-motion`
 - [ ] Page-weight and interaction budget set per template
 - [ ] Copy edited for payload: shorter text, no duplicated wording, no decorative filler
-- [ ] Specify behaviour for slow networks and low-end devices, not the designer's laptop
+- [ ] Specify behavior for slow networks and low-end devices, not the designer's laptop
 
 ### SVG icon practice
 
@@ -94,7 +94,7 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 
 ◇ IF
 - [ ] `ui` `traffic` — sprite sheet: `<symbol>` definitions in one external file, cached once and reused across pages, instead of separate linked SVG image files downloaded per instance
-- [ ] `ui` — generate weight, colour and size variants from a single source so the set stays consistent and unique symbol IDs are not duplicated
+- [ ] `ui` — generate weight, color and size variants from a single source so the set stays consistent and unique symbol IDs are not duplicated
 
 ○ STRETCH
 - [ ] Use a set already built to these constraints — Susty Icons publishes an average of about 200 bytes per icon against sets that run to multiple kilobytes (the project's own figure; its formal test results were still pending)
@@ -117,7 +117,7 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 - [ ] Remove unused CSS and JavaScript; tree-shake; delete dead components
 - [ ] Compress transmitted data (Brotli or gzip), compress stored data, reduce payload size
 - [ ] Serve static assets with long-lived immutable cache headers
-- [ ] Resize and optimise images, serve modern formats, defer offscreen images
+- [ ] Resize and optimize images, serve modern formats, defer offscreen images
 - [ ] Terminate TLS at the border gateway so backend compute is not spent on handshakes
 - [ ] Keep deployed environments to the minimum the work needs — idle environments draw power
 - [ ] Track only the data declared in Stage 1
@@ -126,12 +126,12 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 ◇ IF
 - [ ] `ai` — tight, direct prompts; right-sized and energy-efficient models; a split of a cheap model to gather and a stronger one to reason; agent orchestration capped so no unnecessary model calls occur; the AI Fluency frame applied (Delegation, Description, Discernment, Diligence) with a 20-60-20 split of planning, working and review
 - [ ] `ai` — batch or cache identical inference requests rather than re-running them
-- [ ] `ui` — reuse already-optimised components rather than rebuilding them per feature
+- [ ] `ui` — reuse already-optimized components rather than rebuilding them per feature
 
 ○ STRETCH
-- [ ] A shared library of optimised components so the next card starts ahead
+- [ ] A shared library of optimized components so the next card starts ahead
 
-## Stage 5 — Testing & optimisation
+## Stage 5 — Testing & optimization
 
 ◆ CORE
 - [ ] Measure on a throttled network and a low-end device — the client device carries most of the energy, and a fast laptop hides it
@@ -170,7 +170,7 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 
 ◆ CORE
 - [ ] Monitor request volume, allocated versus actual CPU, and storage growth
-- [ ] Right-size compute against average and peak utilisation measured separately
+- [ ] Right-size compute against average and peak utilization measured separately
 - [ ] Scale applications and Kubernetes workloads down or to zero when idle
 - [ ] Delete or auto-expire unused storage, snapshots, logs and orphaned volumes
 - [ ] Remove unused assets and unused services from the estate
@@ -181,8 +181,8 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 
 ◇ IF
 - [ ] `k8s` — scale on the demand metric that matters (queue depth, concurrency); time-shift cron jobs to low-carbon hours
-- [ ] `ai` — carbon-aware scheduling and region selection for batch inference; optimise power draw for edge inference
-- [ ] `data` — storage utilisation review and retention enforcement check
+- [ ] `ai` — carbon-aware scheduling and region selection for batch inference; optimize power draw for edge inference
+- [ ] `data` — storage utilization review and retention enforcement check
 - [ ] `third-party` — annual necessity review; terminate unused seats and services
 
 ○ STRETCH
@@ -196,7 +196,7 @@ The constraint is byte count and rendering cost, not file format. An icon's cost
 - [ ] Decide archive versus delete per data set and record the decision
 - [ ] Shut down environments, projects, service accounts, scheduled jobs and paid seats
 - [ ] Delete backups and replicas, not just the primary
-- [ ] Reuse what remains valuable: components, content, hardware, licences
+- [ ] Reuse what remains valuable: components, content, hardware, licenses
 - [ ] Measure the saving — energy, cost, seats, storage — and record it
 
 ◇ IF

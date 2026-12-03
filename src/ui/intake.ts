@@ -2,5 +2,5 @@ import { ALL_FLAGS, FLAG_LABELS } from "../model/state.ts";
 import type { BoardState } from "../model/state.ts";
 
 export function renderIntake(state: BoardState): string {
-  return `<section aria-labelledby="intake-title"><h2 id="intake-title">Project intake</h2><p>Set the flags that apply to this project. Conditional items are shown in every lane; the ones that do not apply are greyed out with the reason.</p><fieldset><legend>Project flags</legend>${ALL_FLAGS.map((flag) => `<div><input type="checkbox" data-flag="${flag}"${state.flags.includes(flag) ? " checked" : ""} id="flag-${flag}"><label for="flag-${flag}">${FLAG_LABELS[flag]}</label></div>`).join("")}</fieldset></section>`;
+  return `<section class="intake" aria-labelledby="intake-title"><h2 id="intake-title">Project intake: Neighborhood garden guide example project</h2><fieldset><legend>Project flags</legend><div class="flag-chips">${ALL_FLAGS.map((flag) => `<div class="flag-chip"><input type="checkbox" data-flag="${flag}"${state.flags.includes(flag) ? " checked" : ""} id="flag-${flag}"><label for="flag-${flag}"><svg class="tick" aria-hidden="true" width="16" height="16"><use href="#icon-check"></use></svg><span>${FLAG_LABELS[flag]}</span></label></div>`).join("")}</div></fieldset></section>`;
 }

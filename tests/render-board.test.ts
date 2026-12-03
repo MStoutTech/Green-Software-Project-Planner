@@ -4,10 +4,18 @@ import { readFileSync } from "node:fs";
 import { escapeHtml, renderItemText } from "../src/ui/escape.ts";
 import { renderBoard } from "../src/ui/board.ts";
 import { DEFAULT_STATE } from "../src/model/state.ts";
+import { ITEM_RESOURCES } from "../src/data/item-resources.ts";
 import type { KanbanDoc, ResourcesDoc } from "../src/types.ts";
 
 const doc = JSON.parse(readFileSync("src/data/kanban.json", "utf8")) as KanbanDoc;
 const resources = JSON.parse(readFileSync("src/data/resources.json", "utf8")) as ResourcesDoc;
+
+function stageResources(stage: number) {
+  const groups = resources.stages.find((entry) => entry.stage === stage)!.groups;
+  const tools = groups.filter((group) => group.heading === null).flatMap((group) => group.resources);
+  const articles = groups.filter((group) => group.heading !== null).flatMap((group) => group.resources);
+  return { tools, articles };
+}
 
 test("escapeHtml neutralises the five dangerous characters", () => {
   assert.equal(escapeHtml('<script>&"\''), "&lt;script&gt;&amp;&quot;&#39;");
@@ -27,7 +35,7 @@ test("renderItemText does not let a code span smuggle markup", () => {
 
 test("the board renders one section per stage", () => {
   const html = renderBoard(doc, DEFAULT_STATE, resources);
-  assert.equal((html.match(/<section class="lane"/g) ?? []).length, 8);
+  assert.equal((html.match(/<section class="lane[ "]/g) ?? []).length, 8);
 });
 
 test("the card appears in exactly one lane", () => {
@@ -81,7 +89,7 @@ test("checked items render as checked", () => {
   assert.match(html, /id="s1-1"[^>]*checked/);
 });
 
-test("an inactive lane summarises how many of its items are checked", () => {
+test("an inactive lane summarizes how many of its items are checked", () => {
   const html = renderBoard(doc, { ...DEFAULT_STATE, stage: 2, checked: ["s1-1", "s2-1"] }, resources);
   assert.match(html, /1 of 14 items checked/);
   assert.doesNotMatch(html, /1 of 18 items checked/);
@@ -93,9 +101,68 @@ test("the flag prefix is stripped from the visible label", () => {
   assert.match(html, /class="flag">ai</);
 });
 
-test("every lane carries its resource links", () => {
+test("each checklist item carries its own tools dropdown", () => {
   const html = renderBoard(doc, DEFAULT_STATE, resources);
-  assert.equal((html.match(/class="resource-link"/g) ?? []).length, 258);
+  const stage = doc.stages.find((entry) => entry.number === DEFAULT_STATE.stage)!;
+  const withTools = stage.items.filter((item) => (ITEM_RESOURCES[item.id] ?? []).length > 0);
+  assert.equal((html.match(/class="dropdown dropdown--item"/g) ?? []).length, withTools.length);
+  for (const item of withTools) {
+    assert.match(html, new RegExp(`data-dropdown="item-${item.id}"`));
+  }
+});
+
+test("no stage-wide tools dropdown is rendered any more", () => {
+  const html = renderBoard(doc, DEFAULT_STATE, resources);
+  assert.doesNotMatch(html, /dropdown--tools/);
+  assert.doesNotMatch(html, /Tools for this stage/);
+});
+
+test("the articles dropdown stays in the aside", () => {
+  const html = renderBoard(doc, DEFAULT_STATE, resources);
+  assert.match(html, /<details class="dropdown dropdown--articles" data-dropdown="articles">/);
+  assert.equal((html.match(/<details class="dropdown/g) ?? []).length, 15);
+});
+
+test("the active lane carries exactly its own resource links", () => {
+  const html = renderBoard(doc, DEFAULT_STATE, resources);
+  const { tools, articles } = stageResources(DEFAULT_STATE.stage);
+  const stage = doc.stages.find((entry) => entry.number === DEFAULT_STATE.stage)!;
+  const attached = stage.items.reduce(
+    (total, item) => total + (ITEM_RESOURCES[item.id] ?? []).length,
+    0,
+  );
+  assert.equal((html.match(/class="resource-link"/g) ?? []).length, attached + articles.length);
+  assert.ok(tools.length > 0);
+});
+
+test("every stage's articles are reachable by moving the card", () => {
+  for (const stage of doc.stages) {
+    const html = renderBoard(doc, { ...DEFAULT_STATE, stage: stage.number }, resources);
+    const { articles } = stageResources(stage.number);
+    if (articles.length === 0) {
+      assert.doesNotMatch(html, /data-dropdown="articles"/);
+      continue;
+    }
+    assert.match(html, /data-dropdown="articles"/);
+  }
+});
+
+test("the card shows the selected flags as chips", () => {
+  const html = renderBoard(doc, { ...DEFAULT_STATE, flags: ["ai", "auth"] }, resources);
+  assert.match(html, /<ul class="chips" aria-label="Project flags">/);
+  assert.equal((html.match(/<li class="chip">/g) ?? []).length, 2);
+  assert.match(html, /<li class="chip">AI capability<\/li>/);
+});
+
+test("the card says so when no flags are set", () => {
+  const html = renderBoard(doc, { ...DEFAULT_STATE, flags: [] }, resources);
+  assert.match(html, /class="chips-empty">No flags set</);
+});
+
+test("each item carries an illustrative estimate line", () => {
+  const html = renderBoard(doc, DEFAULT_STATE, resources);
+  assert.equal((html.match(/class="item-estimate"/g) ?? []).length, 14);
+  assert.match(html, /Illustrative estimate: \d+%–\d+%/);
 });
 
 test("no rendered link is missing rel or target", () => {
