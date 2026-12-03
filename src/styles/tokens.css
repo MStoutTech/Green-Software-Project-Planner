@@ -11,6 +11,9 @@
   --color-focus: #616a3f;
   --color-hero-bg: #1d1c18;
   --color-hero-ink: #e4f8fa;
+  --color-hero-muted: #c6c896;
+  --color-disabled-bg: #e9f2f0;
+  --color-disabled-ink: #5f6152;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -23,8 +26,10 @@
   --measure: 68ch;
 }
 
+/* A manual light choice must beat the OS preference, so the media query
+   excludes it rather than relying on source order. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-bg: #1d1c18;
     --color-surface: #2d2c28;
     --color-ink: #e4f8fa;
@@ -37,5 +42,26 @@
     --color-focus: #9baf78;
     --color-hero-bg: #2d2c28;
     --color-hero-ink: #e4f8fa;
+    --color-hero-muted: #c6c896;
+    --color-disabled-bg: #26251f;
+    --color-disabled-ink: #9a9b7c;
   }
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #1d1c18;
+  --color-surface: #2d2c28;
+  --color-ink: #e4f8fa;
+  --color-muted: #c6c896;
+  --color-line: #7d7c4d;
+  --color-accent: #9baf78;
+  --color-accent-soft: #313324;
+  --color-warn: #42412c;
+  --color-info: #4b523e;
+  --color-focus: #9baf78;
+  --color-hero-bg: #2d2c28;
+  --color-hero-ink: #e4f8fa;
+  --color-hero-muted: #c6c896;
+  --color-disabled-bg: #26251f;
+  --color-disabled-ink: #9a9b7c;
 }

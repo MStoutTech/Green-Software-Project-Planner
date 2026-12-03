@@ -182,3 +182,47 @@ test("the sprite uses whole-number coordinates only", () => {
   const coords = ICON_SPRITE.match(/\d+\.\d+/g) ?? [];
   assert.deepEqual(coords, []);
 });
+
+const manualDarkStart = css.indexOf(':root[data-theme="dark"]');
+const manualDark = manualDarkStart === -1 ? "" : block(css, manualDarkStart);
+const MD = tokens(manualDark);
+
+test("the three new tokens exist in both modes", () => {
+  for (const token of ["color-hero-muted", "color-disabled-bg", "color-disabled-ink"]) {
+    assert.ok(L[token], `light --${token} missing`);
+    assert.ok(D[token], `dark --${token} missing`);
+  }
+});
+
+test("the new tokens are pinned to the design values", () => {
+  assert.equal(L["color-hero-muted"], "#c6c896");
+  assert.equal(D["color-hero-muted"], "#c6c896");
+  assert.equal(L["color-disabled-bg"], "#e9f2f0");
+  assert.equal(D["color-disabled-bg"], "#26251f");
+  assert.equal(L["color-disabled-ink"], "#5f6152");
+  assert.equal(D["color-disabled-ink"], "#9a9b7c");
+});
+
+test("secondary hero text clears 4.5:1 on the hero in both modes", () => {
+  assert.ok(ratio(L["color-hero-muted"]!, L["color-hero-bg"]!) >= 4.5);
+  assert.ok(ratio(D["color-hero-muted"]!, D["color-hero-bg"]!) >= 4.5);
+});
+
+test("disabled text clears 4.5:1 on its own surface and on the page", () => {
+  for (const [set, name] of [[L, "light"], [D, "dark"]] as const) {
+    assert.ok(ratio(set["color-disabled-ink"]!, set["color-disabled-bg"]!) >= 4.5, `${name} on disabled bg`);
+    assert.ok(ratio(set["color-disabled-ink"]!, set["color-bg"]!) >= 4.5, `${name} on page bg`);
+    assert.ok(ratio(set["color-disabled-ink"]!, set["color-surface"]!) >= 4.5, `${name} on surface`);
+  }
+});
+
+test("the manual dark block mirrors the media-query dark block", () => {
+  assert.ok(manualDarkStart !== -1, "no :root[data-theme=\"dark\"] block");
+  for (const token of Object.keys(D)) {
+    assert.equal(MD[token], D[token], `--${token} differs between dark paths`);
+  }
+});
+
+test("a manual light choice overrides the OS dark preference", () => {
+  assert.match(css, /@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme="light"\]\)/);
+});
