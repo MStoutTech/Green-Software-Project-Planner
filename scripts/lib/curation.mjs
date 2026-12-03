@@ -28,4 +28,6 @@ export const DESCRIPTION_OVERRIDES = {
   "https://greenpt.com/us/pricing": "Pricing for the GreenPT service, from $5.00 per month.",
   "https://chromewebstore.google.com/detail/offset-ai/cmbidpkgjeeobhifdhhjkbmfbjicoalk": "Chrome extension that offsets AI usage. Offset-based, so treat it as an offset rather than a reduction.",
   "https://maven.com/p/6d33b9": "Course listing on the sustainability of AI.",
+  "https://github.com/saintslab/carbontracker/blob/master/readme.md": "README for the carbontracker project, covering installation and usage.",
+  "https://genai-impact.org": "Project page for measuring the energy and carbon impact of generative AI.",
 };

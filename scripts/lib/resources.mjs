@@ -153,7 +153,7 @@ export function parseWorkbook(buffer) {
   return { source: "docs/green-software-resources-by-kanban-stage.xlsx", stages, beyond };
 }
 
-const normalise = (url) => url.trim().replace(/\/$/, "").toLowerCase();
+export const normalise = (url) => url.trim().replace(/\/$/, "").toLowerCase();
 
 const DETAIL = {
   "no-url": "No URL is recorded for this row.",

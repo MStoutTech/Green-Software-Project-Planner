@@ -130,7 +130,7 @@
             {
               "name": "Carbontracker (bookmark copy)",
               "url": "https://github.com/saintslab/carbontracker/blob/master/README.md",
-              "description": "README copy of the carbontracker project saved separately in the bookmarks.",
+              "description": "README for the carbontracker project, covering installation and usage.",
               "flags": []
             },
             {
@@ -160,7 +160,7 @@
             {
               "name": "GenAI Impact",
               "url": "https://genai-impact.org/",
-              "description": "GenAI impact measurement project; the bookmark notes it has joined CodeCarbon.",
+              "description": "Project page for measuring the energy and carbon impact of generative AI.",
               "flags": []
             },
             {
