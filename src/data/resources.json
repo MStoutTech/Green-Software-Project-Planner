@@ -757,7 +757,7 @@
             {
               "name": "Jev router",
               "url": "https://jevrouter.io/",
-              "description": "Model API routing with transparent pricing, per the bookmark title.",
+              "description": "Model API routing with transparent pricing.",
               "flags": []
             },
             {
@@ -921,7 +921,7 @@
             {
               "name": "Sustainable Web Design: How to Build a Sustainable Website? — Bowwe",
               "url": "https://bowwe.com/blog/sustainable-website",
-              "description": "Builder-side guide to sustainable site design; vendor content, useful for component choices.",
+              "description": "Builder-side guide to sustainable site design, useful for component choices.",
               "flags": []
             },
             {
@@ -1316,7 +1316,7 @@
             {
               "name": "Reforest Hosting",
               "url": "https://www.reforesthosting.com/",
-              "description": "Eco web hosting tied to nature restoration; offset-based, so record it as such.",
+              "description": "Eco web hosting tied to nature restoration. Offset-based, so treat it as an offset rather than a reduction.",
               "flags": []
             },
             {
@@ -1820,7 +1820,7 @@
             {
               "name": "Sustainability Exchange — Amazon",
               "url": "https://sustainabilityexchange.amazon.com/",
-              "description": "Amazon sustainability resource hub; vendor content.",
+              "description": "Amazon sustainability resource hub.",
               "flags": []
             },
             {
@@ -1880,7 +1880,7 @@
             {
               "name": "GreenPT pricing",
               "url": "https://greenpt.com/us/pricing",
-              "description": "Pricing page for the same service, from $5.00 per month per the bookmark title.",
+              "description": "Pricing for the GreenPT service, from $5.00 per month.",
               "flags": []
             },
             {
@@ -1914,24 +1914,6 @@
               "flags": []
             },
             {
-              "name": "Koru Labs",
-              "url": "https://www.korulabs.ai/",
-              "description": "AI sustainability venture; the bookmark title gives no further detail.",
-              "flags": []
-            },
-            {
-              "name": "Terra Cognita",
-              "url": "https://www.terra-cognita.ai/en",
-              "description": "AI and climate organization; the bookmark title gives no further detail.",
-              "flags": []
-            },
-            {
-              "name": "Carbon 2c",
-              "url": "https://www.carbon2c.com/",
-              "description": "Carbon-related service site; the bookmark title gives no further detail.",
-              "flags": []
-            },
-            {
               "name": "TreeClicks",
               "url": "https://www.treeclicks.com/#why-free",
               "description": "Chrome extension funding tree planting; offsetting, not a build tool.",
@@ -1946,37 +1928,7 @@
             {
               "name": "Offset AI",
               "url": "https://chromewebstore.google.com/detail/offset-ai/cmbidpkgjeeobhifdhhjkbmfbjicoalk",
-              "description": "Chrome extension that offsets AI usage; offset-based.",
-              "flags": []
-            },
-            {
-              "name": "ClimoraLens app",
-              "url": "https://apps.apple.com/us/app/climoralens/id6808344842",
-              "description": "Climate app on the App Store; the bookmark title gives no further detail.",
-              "flags": []
-            },
-            {
-              "name": "DocSend document",
-              "url": "https://docsend.com/view/tah9nsaz3qkxsud2",
-              "description": "DocSend-hosted document; the bookmark title gives no subject, so its content is unidentified.",
-              "flags": []
-            },
-            {
-              "name": "Garbology NYC",
-              "url": "https://devpost.com/software/garbology-nyc",
-              "description": "Hackathon project on NYC waste sorting; unrelated to software carbon, kept for completeness.",
-              "flags": []
-            },
-            {
-              "name": "Ask Professor Green",
-              "url": "https://sanitation.lacity.gov/services/ask-professor-green-your-247-sorting-expert",
-              "description": "LA sanitation sorting assistant; unrelated to software carbon, kept for completeness.",
-              "flags": []
-            },
-            {
-              "name": "Poets for Science",
-              "url": "https://poetsforscience.org/",
-              "description": "Science communication project; adjacent only.",
+              "description": "Chrome extension that offsets AI usage. Offset-based, so treat it as an offset rather than a reduction.",
               "flags": []
             }
           ]
@@ -1993,12 +1945,6 @@
               "name": "Climate Action Tech",
               "url": "https://climateaction.tech",
               "description": "Slack-based community of practice with over 10,000 tech workers driving climate action through green software, sustainable product design and low-carbon infrastructure.",
-              "flags": []
-            },
-            {
-              "name": "Climate Collective",
-              "url": "https://climatecollective.org/",
-              "description": "Climate tech community and network; bookmark title only.",
               "flags": []
             },
             {
@@ -2041,12 +1987,6 @@
               "name": "Crewz events",
               "url": "https://crewz.co/events?organizer=Women%20in%20Cleantech%20and%20Sustainability",
               "description": "Event listings for the Women in Cleantech and Sustainability network.",
-              "flags": []
-            },
-            {
-              "name": "ECO:NECT",
-              "url": "https://econect.life/",
-              "description": "Digital business card for eco-conscious professionals; networking only.",
               "flags": []
             }
           ]
@@ -2110,7 +2050,7 @@
             {
               "name": "Sustainability of AI (Maven)",
               "url": "https://maven.com/p/6d33b9",
-              "description": "Course listing on sustainability of AI; the bookmark title gives no further detail.",
+              "description": "Course listing on the sustainability of AI.",
               "flags": []
             },
             {
@@ -2256,18 +2196,6 @@
               "name": "The AI Sustainability Podcast",
               "url": "https://open.spotify.com/show/0XiTRyxqQ5V6JbcujkTB3h",
               "description": "Podcast series on AI and sustainability.",
-              "flags": []
-            },
-            {
-              "name": "the-sustainable.dev",
-              "url": "https://the-sustainable.dev/",
-              "description": "Site named the-sustainable.dev; the bookmark title gives no further detail.",
-              "flags": []
-            },
-            {
-              "name": "Branch — A Just and Sustainable Internet for All",
-              "url": "https://branch.climateaction.tech/",
-              "description": "Publication from Climate Action Tech on a just and sustainable internet.",
               "flags": []
             }
           ]

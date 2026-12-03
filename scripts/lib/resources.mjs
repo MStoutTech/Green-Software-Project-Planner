@@ -1,4 +1,5 @@
 import { inflateRawSync } from "node:zlib";
+import { DESCRIPTION_OVERRIDES, DROP_URLS } from "./curation.mjs";
 
 const EOCD_SIGNATURE = 0x06054b50;
 const CENTRAL_HEADER_SIGNATURE = 0x02014b50;
@@ -152,10 +153,13 @@ export function parseWorkbook(buffer) {
   return { source: "docs/green-software-resources-by-kanban-stage.xlsx", stages, beyond };
 }
 
+const normalise = (url) => url.trim().replace(/\/$/, "").toLowerCase();
+
 const DETAIL = {
   "no-url": "No URL is recorded for this row.",
   "not-https": "The URL does not use https.",
   "duplicate-url": "The URL duplicates an earlier row.",
+  dropped: "Removed: not about green software development, or not identifiable.",
 };
 
 export function classifyRows(doc) {
@@ -163,13 +167,26 @@ export function classifyRows(doc) {
   const report = [];
 
   const annotate = (sheet, resources) =>
-    resources.map((resource) => {
+    resources.flatMap((resource) => {
       const url = resource.url.trim();
+      const key = normalise(url);
+
+      if (url && DROP_URLS.has(key)) {
+        report.push({
+          sheet,
+          name: resource.name,
+          url: resource.url,
+          flags: ["dropped"],
+          detail: DETAIL.dropped,
+        });
+        return [];
+      }
+
+      const description = DESCRIPTION_OVERRIDES[key] ?? resource.description;
       const flags = [];
       if (!url) flags.push("no-url");
       else if (!url.startsWith("https://")) flags.push("not-https");
 
-      const key = url.toLowerCase().replace(/\/$/, "");
       if (url && seen.has(key)) flags.push("duplicate-url");
       if (url) seen.add(key);
 
@@ -182,7 +199,7 @@ export function classifyRows(doc) {
           detail: flags.map((flag) => DETAIL[flag]).join(" "),
         });
       }
-      return { ...resource, flags };
+      return [{ ...resource, description, flags }];
     });
 
   const stages = doc.stages.map((stage) => ({

@@ -30,7 +30,7 @@ export interface KanbanDoc {
   stages: KanbanStage[];
 }
 
-export type ResourceFlag = "no-url" | "not-https" | "duplicate-url" | "unreachable";
+export type ResourceFlag = "no-url" | "not-https" | "duplicate-url" | "unreachable" | "dropped";
 
 export interface Resource {
   name: string;

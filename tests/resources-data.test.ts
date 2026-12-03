@@ -15,20 +15,20 @@ test("258 stage resources across the eight stages", () => {
   assert.equal(stageResources.length, 258);
 });
 
-test("100 beyond-the-board resources across five sheets", () => {
+test("88 beyond-the-board resources across five sheets", () => {
   assert.deepEqual(
     doc.beyond.map((b) => b.sheet),
     ["Organizations", "Communities & Events", "Learning & Certifications", "Jobs", "News & Media"],
   );
   assert.deepEqual(
     doc.beyond.map((b) => b.groups.flatMap((g) => g.resources).length),
-    [52, 10, 20, 7, 11],
+    [44, 8, 20, 7, 9],
   );
-  assert.equal(beyondResources.length, 100);
+  assert.equal(beyondResources.length, 88);
 });
 
-test("358 resources in total", () => {
-  assert.equal(stageResources.length + beyondResources.length, 358);
+test("346 resources in total", () => {
+  assert.equal(stageResources.length + beyondResources.length, 346);
 });
 
 test("every resource has an https URL, a name and a description", () => {

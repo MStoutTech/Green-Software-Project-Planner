@@ -101,7 +101,7 @@ Light is the default. Dark support is a `prefers-color-scheme: dark` preference,
 
 Every sustainability claim needs a date, the guidelines title with its URI, and the criteria met. Partial improvement must never be presented as total sustainability. Every emissions or efficiency number must be labelled as an illustrative estimate wherever it appears. Do not assert power savings, carbon reductions, or environmental benefits without the required evidence.
 
-Pinned content counts remain eight stages; 113 checklist items distributed `14, 18, 21, 16, 9, 10, 14, 11`; 258 stage resources; 100 beyond-the-board resources; 358 resources total.
+Pinned content counts remain eight stages; 113 checklist items distributed `14, 18, 21, 16, 9, 10, 14, 11`; 258 stage resources; 88 beyond-the-board resources; 346 resources total.
 
 ---
 
