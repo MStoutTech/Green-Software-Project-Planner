@@ -67,7 +67,7 @@ test("the beyond margin reset outranks the section paragraph rule", () => {
 
 test("the stage title pins to the top of the scrollport", () => {
   assert.match(board, /#app > \.lane-detail > h2\s*\{[^}]*position:\s*sticky/);
-  assert.match(board, /#app > \.lane-detail > h2\s*\{[^}]*top:\s*0/);
+  assert.match(board, /#app > \.lane-detail > h2\s*\{[^}]*top:\s*0\s*;/);
   assert.match(board, /#app > \.lane-detail > h2\s*\{[^}]*block-size:\s*var\(--sticky-title-height\)/);
 });
 
@@ -79,4 +79,11 @@ test("the aside pins below the title and scrolls internally", () => {
 
 test("the lane detail declares the sticky title height the aside reads", () => {
   assert.match(rule(board, ".lane-detail"), /--sticky-title-height:\s*3\.25rem/);
+});
+
+test("the sticky stage title truncates instead of overflowing its fixed height", () => {
+  const title = rule(board, ".detail-title");
+  assert.match(title, /overflow:\s*hidden/);
+  assert.match(title, /text-overflow:\s*ellipsis/);
+  assert.match(title, /white-space:\s*nowrap/);
 });

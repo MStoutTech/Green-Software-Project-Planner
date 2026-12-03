@@ -188,3 +188,11 @@ test("the sentinel is hidden from assistive technology", () => {
   const html = renderBoard(doc, DEFAULT_STATE, resources);
   assert.match(html, /class="card-sentinel" aria-hidden="true"/);
 });
+
+test("the detail title is wrapped so it can truncate", () => {
+  const html = renderBoard(doc, DEFAULT_STATE, resources);
+  assert.match(
+    html,
+    /<h2 id="detail-title" title="[^"]+"><span class="lane-number">\d<\/span><span class="detail-title">[^<]+<\/span><\/h2>/,
+  );
+});

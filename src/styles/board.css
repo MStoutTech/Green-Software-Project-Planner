@@ -191,6 +191,13 @@
   font-size: 1.25rem;
 }
 
+.detail-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .card-slot {
   display: block;
 }
