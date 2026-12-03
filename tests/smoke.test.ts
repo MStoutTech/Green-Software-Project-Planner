@@ -17,6 +17,7 @@ test("vite is configured for the GitHub Pages project path", async () => {
 test("the Pages workflow publishes dist on push to main", () => {
   const workflow = readFileSync(".github/workflows/deploy.yml", "utf8");
   assert.match(workflow, /branches: \["main"\]/);
+  assert.match(workflow, /^  workflow_dispatch:$/m);
   assert.match(workflow, /actions\/upload-pages-artifact/);
   assert.match(workflow, /actions\/deploy-pages/);
   assert.match(workflow, /path: dist/);
