@@ -63,6 +63,20 @@ test("the report says not yet measured instead of printing a zero", () => {
   assert.doesNotMatch(html, /NaN/);
 });
 
+test("the placeholder measured state does not print false zero fields", () => {
+  const placeholder: MeasuredEmissions = {
+    measuredAt: null,
+    assets: [],
+    totalGzippedBytes: 0,
+    requestCount: 0,
+  };
+  const html = renderEmissions(buildReport(placeholder, external));
+  assert.match(html, /Not yet measured/);
+  assert.doesNotMatch(html, /0\.0 KB/);
+  assert.doesNotMatch(html, /0 requests/);
+  assert.doesNotMatch(html, /0\.0000 Wh/);
+});
+
 test("the report names the third-party request this page makes", () => {
   const html = renderEmissions(buildReport(measured, external));
   assert.match(html, /warmingwatch\.com/);
