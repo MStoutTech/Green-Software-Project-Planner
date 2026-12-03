@@ -1,8 +1,8 @@
 {
-  "measuredAt": "2026-12-03T23:14:20.822Z",
+  "measuredAt": "2026-12-03T23:24:25.078Z",
   "assets": [
     {
-      "path": "assets/index-ByOVx-zG.js",
+      "path": "assets/index-ZUABONc3.js",
       "gzippedBytes": 57229
     },
     {
@@ -11,9 +11,9 @@
     },
     {
       "path": "index.html",
-      "gzippedBytes": 519
+      "gzippedBytes": 536
     }
   ],
-  "totalGzippedBytes": 61438,
+  "totalGzippedBytes": 61455,
   "requestCount": 3
 }

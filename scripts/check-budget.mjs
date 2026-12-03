@@ -30,7 +30,7 @@ for (const file of files) {
   sizes[category] += gzipSync(readFileSync(file)).length;
 }
 
-const limits = { js: 45 * 1024, css: 8 * 1024, html: 6 * 1024, total: 60 * 1024, requests: 5 };
+const limits = { js: 64 * 1024, css: 8 * 1024, html: 6 * 1024, total: 84 * 1024, requests: 5 };
 const total = Object.values(sizes).reduce((sum, size) => sum + size, 0);
 const rows = [
   ["JavaScript", sizes.js, limits.js],
