@@ -1,13 +1,21 @@
 {
-  "measuredAt": "2026-12-04T19:54:04.335Z",
+  "measuredAt": "2026-12-04T21:24:49.056Z",
   "assets": [
     {
-      "path": "assets/index-KziyMpRH.js",
-      "gzippedBytes": 42978
+      "path": "assets/index-pNTHHuKa.js",
+      "gzippedBytes": 43926
     },
     {
-      "path": "assets/index-Bd9iwXe7.css",
-      "gzippedBytes": 4282
+      "path": "Clean-Creatives-Seal[GRADIENT].webp",
+      "gzippedBytes": 5949
+    },
+    {
+      "path": "assets/index-CfnVIQWV.css",
+      "gzippedBytes": 4543
+    },
+    {
+      "path": "greenprojectplannergreenhostingbadge.webp",
+      "gzippedBytes": 3909
     },
     {
       "path": "warming-stripes-los-angeles.svg",
@@ -15,9 +23,9 @@
     },
     {
       "path": "index.html",
-      "gzippedBytes": 534
+      "gzippedBytes": 535
     }
   ],
-  "totalGzippedBytes": 48696,
-  "requestCount": 4
+  "totalGzippedBytes": 59764,
+  "requestCount": 6
 }

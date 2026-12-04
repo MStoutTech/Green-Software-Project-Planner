@@ -239,6 +239,69 @@ body {
   font-size: 0.75rem;
 }
 
+.stretch-badge {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+}
+
+.stretch-link[href="https://cleancreatives.org/"] .stretch-badge {
+  width: 160px;
+  max-width: 80%;
+}
+
+.carbon-rating-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.carbon-rating-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.carbon-rating-grade {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.carbon-rating-scale {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  font: 700 0.625rem var(--font-sans);
+  text-align: center;
+}
+
+.carbon-rating-scale > span {
+  padding: 0.2rem 0;
+  background: #167c39;
+  color: #fff;
+}
+
+.carbon-rating-scale > span:nth-child(2) { background: #527b16; }
+.carbon-rating-scale > span:nth-child(3) { background: #806600; }
+.carbon-rating-scale > span:nth-child(4) { background: #ad4b00; }
+.carbon-rating-scale > span:nth-child(5) { background: #b13d0e; }
+.carbon-rating-scale > span:nth-child(6) { background: #a71c36; }
+.carbon-rating-scale > .is-current { z-index: 1; outline: 2px solid var(--color-ink); outline-offset: 2px; }
+
+.footer-checks #wcb.carbonbadge {
+  font-size: 12px;
+}
+
+.footer-checks #wcb #wcb_p {
+  display: flex;
+  justify-content: center;
+}
+
+.footer-checks #wcb #wcb_g {
+  min-width: 0;
+}
+
 .footer-stripes figure {
   display: flex;
   flex-direction: column;

@@ -30,7 +30,13 @@ The grid-aware bar shows an approximate local grid level, with automatic and man
 
 ### Emissions ticker
 
-The small ticker cycles through page-transfer, energy, and emissions estimates. Transfer and request counts are based on the built HTML, JavaScript, CSS, and SVG assets, not measurements of actual visits; caching and network compression can differ. Energy is estimated from transfer, and carbon remains unmeasured until a sourced grid intensity is available.
+The small ticker cycles through page-transfer, energy, and emissions estimates. Transfer and request counts are based on the built HTML, JavaScript, CSS, SVG, PNG, and WebP assets, not measurements of actual visits; caching and network compression can differ. Energy is estimated from transfer, and carbon remains unmeasured until a sourced grid intensity is available.
+
+Footer images load lazily when the browser considers them near the viewport. The build-based ticker and budget still count all of those assets, even when a visitor never scrolls to them.
+
+The Website Carbon footer badge loads its script from unpkg and sends the current page URL to Website Carbon for an independently calculated, cached estimate. Its third-party requests and transfer are not included in the ticker or local build budget; its result can differ from the ticker and change over time.
+
+The Digital Beacon footer badge loads a script from Digital Beacon and sends the current page URL to its badge service for a separate, cached estimate. Its third-party requests and transfer are also excluded from the ticker and local build budget.
 
 ### Resource sheets
 

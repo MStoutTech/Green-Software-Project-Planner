@@ -14,6 +14,12 @@ function rule(source: string, selector: string): string {
   return match[1]!;
 }
 
+test("the Clean Creatives seal is 20% smaller and fits narrow cells", () => {
+  const seal = rule(base, '.stretch-link[href="https://cleancreatives.org/"] .stretch-badge');
+  assert.match(seal, /width:\s*160px/);
+  assert.match(seal, /max-width:\s*80%/);
+});
+
 test("the lede uses the muted hero token, not opacity on the hero ink", () => {
   const lede = rule(base, ".lede");
   assert.match(lede, /color:\s*var\(--color-hero-muted\)/);
@@ -153,6 +159,18 @@ test("the hero keeps the dark surface for the title and lede only", () => {
 test("the warming stripes flair has no separate container styling", () => {
   const card = /\.footer-stripes\s*\{([^}]*)\}/.exec(base)?.[1] ?? "";
   assert.doesNotMatch(card, /padding|border|background|color\s*:/);
+});
+
+test("the carbon badge fits the flair grid without changing its colors or fonts", () => {
+  const badge = rule(base, ".footer-checks #wcb.carbonbadge");
+  assert.match(badge, /font-size:\s*12px/);
+  assert.doesNotMatch(badge, /(?:^|;)\s*(?:color|background|font-family|font-weight)\s*:/);
+  assert.match(rule(base, ".footer-checks #wcb #wcb_p"), /display:\s*flex/);
+  assert.match(rule(base, ".footer-checks #wcb #wcb_g"), /min-width:\s*0/);
+});
+
+test("the selected carbon rating outline is painted above adjacent grades", () => {
+  assert.match(rule(base, ".carbon-rating-scale > .is-current"), /z-index:\s*1\s*;/);
 });
 
 test("the warming stripes image scales without changing its aspect ratio", () => {

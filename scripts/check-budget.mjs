@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs";
-import { extname, join } from "node:path";
+import { basename, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
@@ -32,6 +32,7 @@ for (const file of files) {
 
 const limits = { js: 64 * 1024, css: 8 * 1024, html: 6 * 1024, total: 84 * 1024, requests: 5 };
 const total = Object.values(sizes).reduce((sum, size) => sum + size, 0);
+const requestCount = files.filter((file) => basename(file) !== ".nojekyll").length;
 const rows = [
   ["JavaScript", sizes.js, limits.js],
   ["CSS", sizes.css, limits.css],
@@ -44,9 +45,9 @@ console.log("Asset\tGzipped\tLimit");
 for (const [asset, size, limit] of rows) {
   console.log(`${asset}\t${(size / 1024).toFixed(2)} KB\t${limit === null ? "—" : `${limit / 1024} KB`}`);
 }
-console.log(`Request count\t${files.length}\t${limits.requests}`);
+console.log(`Request count\t${requestCount}\t${limits.requests}`);
 
-if (sizes.js > limits.js || sizes.css > limits.css || sizes.html > limits.html || total > limits.total || files.length > limits.requests) {
+if (sizes.js > limits.js || sizes.css > limits.css || sizes.html > limits.html || total > limits.total || requestCount > limits.requests) {
   console.error("budget exceeded");
   process.exitCode = 1;
 } else {

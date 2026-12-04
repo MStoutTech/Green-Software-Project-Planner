@@ -33,7 +33,7 @@ const boardData = kanban as unknown as KanbanDoc;
 const resourceData = resources as unknown as ResourcesDoc;
 const app = document.querySelector<HTMLElement>("#app");
 
-const FOOTER_HTML = `<footer class="page-footer">${renderStretch(STRETCH_TOOLS, import.meta.env.BASE_URL)}<p class="footer-note">These are illustrative estimates, not carbon measurements. AI generated this webpage. Molly Stout 2026. <a href="https://www.w3.org/TR/web-sustainability-guidelines/" target="_blank" rel="noopener noreferrer">Web Sustainability Guidelines</a></p></footer>`;
+const FOOTER_HTML = `<footer class="page-footer">${renderStretch(STRETCH_TOOLS, import.meta.env.BASE_URL)}<p class="footer-note">Project impact estimates are illustrative, not carbon measurements. AI generated this webpage. Molly Stout 2026. <a href="https://www.w3.org/TR/web-sustainability-guidelines/" target="_blank" rel="noopener noreferrer">Web Sustainability Guidelines</a></p></footer>`;
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const GRID_LEVELS: readonly GridLevel[] = ["low", "moderate", "high"];
@@ -187,6 +187,49 @@ if (app) {
   };
 
   render();
+  let syncBadgeTheme = () => {};
+  const carbonBadge = app.querySelector<HTMLElement>("#wcb");
+  if (carbonBadge) {
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+    syncBadgeTheme = () => { carbonBadge.classList.toggle("wcb-d", theme === "dark" || (theme === "system" && systemTheme.matches)); };
+    syncBadgeTheme();
+    systemTheme.addEventListener("change", syncBadgeTheme);
+    const script = document.createElement("script");
+    script.src = "https://unpkg.com/website-carbon-badges@1.1.3/b.min.js";
+    script.onload = () => {
+      if (carbonBadge.querySelector("#wcb_a")) app.querySelector("[data-carbon-fallback]")?.remove();
+    };
+    script.onerror = () => console.error("Could not load the Website Carbon badge.");
+    document.body.append(script);
+  }
+  const beaconBadge = app.querySelector<HTMLElement>("#dbb");
+  if (beaconBadge) {
+    const linkBeaconBadge = () => {
+      const badge = beaconBadge.querySelector<HTMLElement>(".dbb__el");
+      if (!badge) return;
+      let beaconLink: HTMLAnchorElement;
+      if (badge instanceof HTMLAnchorElement) {
+        beaconLink = badge;
+      } else {
+        beaconLink = document.createElement("a");
+        beaconLink.className = "dbb__link dbb__el";
+        badge.classList.remove("dbb__el");
+        badge.replaceWith(beaconLink);
+        beaconLink.append(badge);
+      }
+      beaconLink.href = "https://digitalbeacon.co/";
+      beaconLink.target = "_blank";
+      beaconLink.rel = "noopener noreferrer";
+      app.querySelector("[data-beacon-fallback]")?.remove();
+    };
+    new MutationObserver(linkBeaconBadge).observe(beaconBadge, { childList: true });
+    const script = document.createElement("script");
+    script.src = "https://digitalbeacon.co/js/badge.min.js";
+    script.async = true;
+    script.defer = true;
+    script.onerror = () => console.error("Could not load the Digital Beacon badge.");
+    document.body.append(script);
+  }
   if (!reduceMotion()) {
     window.setInterval(() => {
       const ticker = app.querySelector<HTMLElement>("[data-emissions-ticker]");
@@ -271,6 +314,7 @@ if (app) {
     if (event.target.closest("[data-theme-toggle]")) {
       theme = nextTheme(theme);
       applyTheme(theme, document.documentElement);
+      syncBadgeTheme();
       try {
         localStorage.setItem(THEME_KEY, theme);
       } catch {

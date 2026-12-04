@@ -35,3 +35,10 @@ test("the footer is rendered once and kept across re-renders", () => {
   assert.doesNotMatch(main, /app\.innerHTML\s*=/);
   assert.match(main, /app\.insertBefore\(next\.content, footer\)/);
 });
+
+test("the Digital Beacon badge link is refreshed when the vendor replaces its content", () => {
+  const main = readFileSync("src/main.ts", "utf8");
+  assert.match(main, /new MutationObserver\(linkBeaconBadge\)/);
+  assert.match(main, /beaconLink\.href = "https:\/\/digitalbeacon\.co\/"/);
+  assert.match(main, /observe\(beaconBadge, \{ childList: true \}\)/);
+});

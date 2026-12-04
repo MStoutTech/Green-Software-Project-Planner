@@ -55,6 +55,44 @@ test("stretch lists every tool as an external link", () => {
   }
 });
 
+test("the Green Web Foundation flair links the local green hosting badge", () => {
+  const html = renderStretch(STRETCH_TOOLS, BASE_URL);
+  assert.match(html, /<a class="stretch-link[^"]*" href="https:\/\/www\.thegreenwebfoundation\.org\/"[^>]*><img class="stretch-badge" src="\/Green-Software-Project-Planner\/greenprojectplannergreenhostingbadge\.webp" alt="[^"]*Green[^"]*"[^>]*>/);
+  assert.doesNotMatch(html, /Whether a host runs on verified green energy/);
+});
+
+test("the Clean Creatives flair links the supplied seal", () => {
+  const html = renderStretch(STRETCH_TOOLS, BASE_URL);
+  assert.match(html, /<a class="stretch-link" href="https:\/\/cleancreatives\.org\/"[^>]*><img class="stretch-badge" src="\/Green-Software-Project-Planner\/Clean-Creatives-Seal\[GRADIENT\]\.webp" alt="Clean Creatives seal"[^>]*>/);
+  assert.doesNotMatch(html, /Whether an agency or vendor works with fossil-fuel clients/);
+});
+
+test("Website Carbon flair provides an official badge container and fallback link", () => {
+  const html = renderStretch(STRETCH_TOOLS, BASE_URL);
+  assert.match(html, /<div id="wcb" class="carbonbadge"><\/div>/);
+  assert.match(html, /<a class="stretch-link" href="https:\/\/www\.websitecarbon\.com\/"[^>]*>Website Carbon badge unavailable<\/a>/);
+  assert.doesNotMatch(html, /A per-page carbon estimate and how it compares/);
+});
+
+test("Digital Beacon flair provides a badge container and fallback link", () => {
+  const html = renderStretch(STRETCH_TOOLS, BASE_URL);
+  assert.match(html, /<div id="dbb"><\/div>/);
+  assert.match(html, /<a class="stretch-link" href="https:\/\/digitalbeacon\.co\/"[^>]*>Digital Beacon badge unavailable<\/a>/);
+  assert.doesNotMatch(html, /A page-level carbon and performance score/);
+});
+
+test("Ecograder flair links the dated report and shows its score and carbon rating", () => {
+  const html = renderStretch(STRETCH_TOOLS, BASE_URL);
+  assert.match(html, /href="https:\/\/ecograder\.com\/pro\/report\/f569dc32-2e92-4e17-ba64-85adfc0c4aec\/combined"/);
+  assert.match(html, /Digital Carbon Rating/);
+  assert.match(html, /A\+/);
+  assert.match(html, /100\/100/);
+  assert.match(html, /2026-12-04/);
+  assert.match(html, /A\+.*A.*B.*C.*D.*E/);
+  assert.doesNotMatch(html, /A graded page audit covering weight, performance and hosting/);
+  assert.doesNotMatch(html, /role="slider"/);
+});
+
 test("stretch is headed Website Flair with no subtitle", () => {
   const html = renderStretch(STRETCH_TOOLS, BASE_URL);
   assert.match(html, /<h2 id="stretch-title">Website Flair<\/h2>/);
@@ -75,6 +113,16 @@ test("the warming stripes card uses an accessible local SVG in the flair grid", 
   assert.match(html, /<ul aria-label="Website flair">[\s\S]*<li class="footer-stripes">[\s\S]*<figure/);
   assert.match(html, /<img src="\/Green-Software-Project-Planner\/warming-stripes-los-angeles\.svg" alt="[^"]+"/);
   assert.match(html, /<figcaption>[\s\S]*Los Angeles[\s\S]*1950–2025[\s\S]*Copernicus ERA5 via World Bank CCKP[\s\S]*Warming Watch/);
+});
+
+test("footer images load lazily and reserve their intrinsic aspect ratios", () => {
+  const html = renderStretch(STRETCH_TOOLS, BASE_URL);
+  const images = html.match(/<img [^>]+>/g) ?? [];
+  assert.equal(images.length, 3);
+  for (const image of images) assert.match(image, /loading="lazy"/);
+  assert.match(images[0]!, /width="200" height="95"/);
+  assert.match(images[1]!, /width="160" height="160"/);
+  assert.match(images[2]!, /width="1600" height="336"/);
 });
 
 test("the warming stripes SVG retains the artwork aspect ratio without its footer", () => {
