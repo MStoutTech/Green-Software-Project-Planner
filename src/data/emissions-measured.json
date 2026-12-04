@@ -1,17 +1,17 @@
 {
-  "measuredAt": "2026-12-04T21:24:49.056Z",
+  "measuredAt": "2026-12-04T21:32:26.293Z",
   "assets": [
     {
-      "path": "assets/index-pNTHHuKa.js",
-      "gzippedBytes": 43926
+      "path": "assets/index-DBfYVjnR.js",
+      "gzippedBytes": 44106
     },
     {
       "path": "Clean-Creatives-Seal[GRADIENT].webp",
       "gzippedBytes": 5949
     },
     {
-      "path": "assets/index-CfnVIQWV.css",
-      "gzippedBytes": 4543
+      "path": "assets/index-C4O0qe3k.css",
+      "gzippedBytes": 4761
     },
     {
       "path": "greenprojectplannergreenhostingbadge.webp",
@@ -23,9 +23,9 @@
     },
     {
       "path": "index.html",
-      "gzippedBytes": 535
+      "gzippedBytes": 536
     }
   ],
-  "totalGzippedBytes": 59764,
+  "totalGzippedBytes": 60163,
   "requestCount": 6
 }

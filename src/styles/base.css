@@ -302,6 +302,52 @@ body {
   min-width: 0;
 }
 
+.carbon-fallback {
+  font: 12px/1.15 -apple-system, BlinkMacSystemFont, sans-serif;
+  text-align: center;
+  color: #0e11a8;
+}
+
+.carbon-fallback-row {
+  display: flex;
+  justify-content: center;
+  margin: 0.2em 0;
+}
+
+.carbon-fallback-row > span,
+.carbon-fallback-row > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3em 0.5em;
+  border: 0.13em solid #00ffbc;
+}
+
+.carbon-fallback-row > span {
+  min-width: 0;
+  border-right: 0;
+  border-radius: 0.3em 0 0 0.3em;
+  background: #fff;
+}
+
+.carbon-fallback-row > a {
+  border-color: #0e11a8;
+  border-radius: 0 0.3em 0.3em 0;
+  background: #0e11a8;
+  color: #fff;
+  font-weight: 700;
+}
+
+.carbon-fallback sub {
+  position: relative;
+  top: 0.3em;
+  font-size: 0.7em;
+}
+
+.carbon-fallback.wcb-d > div:not(.carbon-fallback-row) { color: #fff; }
+.carbon-fallback.wcb-d .carbon-fallback-row > a { color: #0e11a8; background: #00ffbc; border-color: #00ffbc; }
+.carbon-fallback-note { margin-top: 0.3em; }
+
 .footer-stripes figure {
   display: flex;
   flex-direction: column;

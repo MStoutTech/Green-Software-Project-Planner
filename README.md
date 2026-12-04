@@ -36,6 +36,8 @@ Footer images load lazily when the browser considers them near the viewport. The
 
 The Website Carbon footer badge loads its script from unpkg and sends the current page URL to Website Carbon for an independently calculated, cached estimate. Its third-party requests and transfer are not included in the ticker or local build budget; its result can differ from the ticker and change over time.
 
+When the badge cannot show a result, it displays the owner's reported previous result of 0.01g CO2/view and cleaner than 99% of pages tested. Its measurement date is unavailable; this manually maintained fallback is not a live estimate.
+
 The Digital Beacon footer badge loads a script from Digital Beacon and sends the current page URL to its badge service for a separate, cached estimate. Its third-party requests and transfer are also excluded from the ticker and local build budget.
 
 ### Resource sheets

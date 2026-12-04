@@ -67,10 +67,13 @@ test("the Clean Creatives flair links the supplied seal", () => {
   assert.doesNotMatch(html, /Whether an agency or vendor works with fossil-fuel clients/);
 });
 
-test("Website Carbon flair provides an official badge container and fallback link", () => {
+test("Website Carbon flair provides the official badge and a labeled previous result", () => {
   const html = renderStretch(STRETCH_TOOLS, BASE_URL);
-  assert.match(html, /<div id="wcb" class="carbonbadge"><\/div>/);
-  assert.match(html, /<a class="stretch-link" href="https:\/\/www\.websitecarbon\.com\/"[^>]*>Website Carbon badge unavailable<\/a>/);
+  assert.match(html, /<div id="wcb" class="carbonbadge" hidden><\/div>/);
+  assert.match(html, /0\.01g of CO<sub>2<\/sub>\/view/);
+  assert.match(html, /Cleaner than 99% of pages tested/);
+  assert.match(html, /Previous result/);
+  assert.match(html, /href="https:\/\/www\.websitecarbon\.com\/"/);
   assert.doesNotMatch(html, /A per-page carbon estimate and how it compares/);
 });
 

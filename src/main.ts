@@ -189,16 +189,26 @@ if (app) {
   render();
   let syncBadgeTheme = () => {};
   const carbonBadge = app.querySelector<HTMLElement>("#wcb");
-  if (carbonBadge) {
+  const carbonFallback = app.querySelector<HTMLElement>("[data-carbon-fallback]");
+  if (carbonBadge && carbonFallback) {
     const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-    syncBadgeTheme = () => { carbonBadge.classList.toggle("wcb-d", theme === "dark" || (theme === "system" && systemTheme.matches)); };
+    syncBadgeTheme = () => {
+      const dark = theme === "dark" || (theme === "system" && systemTheme.matches);
+      carbonBadge.classList.toggle("wcb-d", dark);
+      carbonFallback.classList.toggle("wcb-d", dark);
+    };
     syncBadgeTheme();
     systemTheme.addEventListener("change", syncBadgeTheme);
+    const showAvailableResult = () => {
+      const value = carbonBadge.querySelector("#wcb_g")?.textContent ?? "";
+      const comparison = carbonBadge.querySelector("#wcb_2")?.textContent ?? "";
+      const available = value.includes("g of CO2/view") && comparison.includes("Cleaner than ");
+      carbonBadge.hidden = !available;
+      carbonFallback.hidden = available;
+    };
+    new MutationObserver(showAvailableResult).observe(carbonBadge, { childList: true, subtree: true, characterData: true });
     const script = document.createElement("script");
     script.src = "https://unpkg.com/website-carbon-badges@1.1.3/b.min.js";
-    script.onload = () => {
-      if (carbonBadge.querySelector("#wcb_a")) app.querySelector("[data-carbon-fallback]")?.remove();
-    };
     script.onerror = () => console.error("Could not load the Website Carbon badge.");
     document.body.append(script);
   }
