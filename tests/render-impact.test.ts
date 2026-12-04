@@ -80,6 +80,15 @@ test("impact explains what a band is, in plain language", () => {
   assert.match(html, /written by a person, not measured/i);
 });
 
+test("static methodology is outside the polite live region", () => {
+  const html = renderImpact(estimate(["s1-1"]), 1);
+  const liveStart = html.indexOf('<aside class="impact"');
+  const liveEnd = html.indexOf("</aside>", liveStart);
+  const live = html.slice(liveStart, liveEnd);
+  assert.doesNotMatch(live, /<aside class="impact"[^>]*aria-live="polite"[\s\S]*class="methodology"/);
+  assert.match(live, /<div class="impact-live" aria-live="polite"/);
+});
+
 test("impact explains why the bands differ per category", () => {
   const html = renderImpact(estimate([]), 0);
   assert.match(html, /the work you never do/i);

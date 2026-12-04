@@ -150,6 +150,16 @@
   transform: translateY(0);
 }
 
+@media (max-width: 480px) {
+  .breakdown .cat .info-tip,
+  .breakdown .cat:last-child .info-tip {
+    position: fixed;
+    inset: auto 1rem 1rem;
+    width: auto;
+    max-width: none;
+  }
+}
+
 .disclaimer {
   max-width: var(--measure);
   color: var(--color-muted);

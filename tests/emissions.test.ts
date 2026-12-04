@@ -88,3 +88,26 @@ test("the report separates measured from estimated", () => {
   assert.match(html, /estimated/i);
   assert.match(html, /illustrative/i);
 });
+
+test("a populated external figure renders its method with escaping", () => {
+  const populated: ExternalEmissions = {
+    ...external,
+    gridCarbonIntensity: {
+      value: 400,
+      unit: "gCO2e/kWh",
+      source: "Example <source>",
+      measuredAt: "2026-12-03",
+      method: "Hourly feed & <validated>",
+    },
+  };
+  const html = renderEmissions(buildReport(measured, populated));
+  assert.match(html, /Hourly feed &amp; &lt;validated&gt;/);
+});
+
+test("the emissions disclosure names the Warming Watch scripts and resources", () => {
+  const html = renderEmissions(buildReport(measured, external));
+  assert.match(html, /scripts and additional resources/i);
+  assert.match(html, /outside the planner's build-time byte\/request measurements/i);
+  assert.doesNotMatch(html, /script-free/);
+  assert.doesNotMatch(html, /only request that leaves this origin/);
+});

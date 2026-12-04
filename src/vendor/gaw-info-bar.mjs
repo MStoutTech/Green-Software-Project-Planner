@@ -1,5 +1,5 @@
-// @greenweb/gaw-info-bar v1.2.1 — MIT — Green Web Foundation
-// Upstream: https://github.com/thegreenwebfoundation/gaw-info-bar
+// @greenweb/gaw-info-bar v1.2.1 — Apache-2.0 — The Green Web Foundation
+// Upstream: https://github.com/thegreenwebfoundation/gaw-web-component
 // Retrieved: 2026-12-03 from https://esm.sh/@greenweb/gaw-info-bar@1.2.1/es2022/gaw-info-bar.bundle.mjs
 // Vendored unmodified. It makes no network request: the grid level is supplied
 // by this page through the data-gaw-level attribute. See src/data/grid.ts.

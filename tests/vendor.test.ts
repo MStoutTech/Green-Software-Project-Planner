@@ -6,8 +6,18 @@ const source = readFileSync("src/vendor/gaw-info-bar.mjs", "utf8");
 
 test("the vendored bundle records its provenance", () => {
   assert.match(source, /@greenweb\/gaw-info-bar v1\.2\.1/);
-  assert.match(source, /MIT/);
+  assert.match(source, /Apache-2\.0/);
+  assert.match(source, /The Green Web Foundation/);
+  assert.match(source, /https:\/\/github\.com\/thegreenwebfoundation\/gaw-web-component/);
+  assert.doesNotMatch(source, /— MIT —/);
   assert.match(source, /Retrieved: 2026-12-03/);
+});
+
+test("the vendored license text includes the full Apache-2.0 terms", () => {
+  const license = readFileSync("src/vendor/gaw-info-bar-LICENSE.txt", "utf8");
+  assert.match(license, /Apache License/);
+  assert.match(license, /Version 2\.0, January 2004/);
+  assert.match(license, /END OF TERMS AND CONDITIONS/);
 });
 
 test("the vendored bundle makes no network request", () => {

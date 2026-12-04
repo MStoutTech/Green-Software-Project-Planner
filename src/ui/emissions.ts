@@ -21,7 +21,8 @@ function renderExternal(report: EmissionsReport): string {
     const provenance = figure.source === null
       ? `<span class="emissions-missing">${escapeHtml(figure.todo ?? "Awaiting measurement.")}</span>`
       : `${escapeHtml(figure.source)}${figure.measuredAt === null ? "" : `, ${escapeHtml(figure.measuredAt)}`}`;
-    return `<div class="emissions-row"><dt>${escapeHtml(EXTERNAL_LABELS[key])}</dt><dd><span class="emissions-value">${value}</span><span class="emissions-source">${provenance}</span></dd></div>`;
+    const method = figure.method === null ? "" : `<span class="emissions-method">Method: ${escapeHtml(figure.method)}</span>`;
+    return `<div class="emissions-row"><dt>${escapeHtml(EXTERNAL_LABELS[key])}</dt><dd><span class="emissions-value">${value}</span><span class="emissions-source">${provenance}</span>${method}</dd></div>`;
   }).join("");
 }
 
@@ -45,6 +46,6 @@ export function renderEmissions(report: EmissionsReport): string {
     + `<div class="emissions-row"><dt>CO2e per view</dt><dd><span class="emissions-value">${grams(report.co2PerViewG)}</span><span class="emissions-source">Energy per view times the grid carbon intensity for the hosting region.</span></dd></div>`
     + `<div class="emissions-row"><dt>CO2e per 1,000 views</dt><dd><span class="emissions-value">${grams(report.co2PerThousandViewsG)}</span><span class="emissions-source">The per-view figure multiplied by 1,000.</span></dd></div></dl>`
     + `<h3>External figures</h3><dl class="emissions-external">${renderExternal(report)}</dl>${outstanding}`
-    + `<h3>Third-party requests</h3><p>This page makes one third-party request: the Warming Watch stripes embed from <code>warmingwatch.com</code>. It is a static, script-free iframe, loaded lazily, and it is the only request that leaves this origin. The grid-aware bar in the header is vendored into this bundle, so it makes no request of its own; it does set three first-party cookies (<code>gaw-ignore</code>, <code>gaw-manual-view</code>, <code>gaw-user-opt-in</code>) when you use its auto/manual toggle.</p>`
+    + `<h3>Third-party requests</h3><p>This page includes the Warming Watch stripes iframe from <code>warmingwatch.com</code>. The approved third-party iframe may run Cloudflare Insights or an Astro module script and load additional resources; those scripts and additional resources are outside the planner's build-time byte/request measurements. The grid-aware bar in the header is vendored into this bundle, so it makes no request of its own. It stores three functional first-party preferences (<code>gaw-ignore</code>, <code>gaw-user-opt-in</code>, <code>gaw-manual-view</code>) when you use its auto/manual toggle. The planner adds no analytics or telemetry.</p>`
     + `<p class="disclaimer">The byte count and request count are ${measuredStatus}. Every carbon figure is an estimated, illustrative value from a published model, not a measurement of your visit. A sustainability claim needs a date, the guidelines title with its URI, and the list of criteria met. <a href="${guidelinesUrl}" target="_blank" rel="noopener noreferrer">Web Sustainability Guidelines</a></p></section>`;
 }

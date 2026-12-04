@@ -5,15 +5,15 @@
   "main": "index.js",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/measure-emissions.mjs && vite build",
-    "emissions": "node scripts/measure-emissions.mjs",
+    "build": "tsc --noEmit && vite build",
+    "emissions": "npm run build && node scripts/measure-emissions.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "node --test",
     "data": "node scripts/import-kanban.mjs && node scripts/import-resources.mjs",
     "audit": "node scripts/audit-links.mjs",
     "budget": "node scripts/check-budget.mjs",
-    "verify": "npm run typecheck && npm test && npm run build && npm run budget"
+    "verify": "npm run typecheck && npm test && npm run emissions && npm run budget"
   },
   "keywords": [],
   "author": "",
