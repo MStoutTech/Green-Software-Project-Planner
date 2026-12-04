@@ -1,9 +1,9 @@
 {
-  "measuredAt": "2026-12-04T00:07:56.869Z",
+  "measuredAt": "2026-12-04T00:45:27.050Z",
   "assets": [
     {
-      "path": "assets/index-B5LZoSCE.js",
-      "gzippedBytes": 57353
+      "path": "assets/index-CCf3H_3T.js",
+      "gzippedBytes": 57403
     },
     {
       "path": "assets/index-CfO7QYD7.css",
@@ -11,9 +11,9 @@
     },
     {
       "path": "index.html",
-      "gzippedBytes": 538
+      "gzippedBytes": 537
     }
   ],
-  "totalGzippedBytes": 61624,
+  "totalGzippedBytes": 61673,
   "requestCount": 3
 }

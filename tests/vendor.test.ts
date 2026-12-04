@@ -20,6 +20,16 @@ test("the vendored license text includes the full Apache-2.0 terms", () => {
   assert.match(license, /END OF TERMS AND CONDITIONS/);
 });
 
+test("the vendored license text carries the bundled BSD-3-Clause notices", () => {
+  const license = readFileSync("src/vendor/gaw-info-bar-LICENSE.txt", "utf8");
+  assert.match(license, /BSD-3-Clause/);
+  assert.match(license, /Copyright 2019 Google LLC/);
+  assert.match(license, /Copyright 2017 Google LLC/);
+  assert.match(license, /Redistributions of source code must retain the above copyright notice/);
+  assert.match(license, /Neither the name of the copyright holder nor the names of its contributors/);
+  assert.match(license, /THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"/);
+});
+
 test("the vendored bundle makes no network request", () => {
   assert.doesNotMatch(source, /\bfetch\s*\(/);
   assert.doesNotMatch(source, /XMLHttpRequest/);

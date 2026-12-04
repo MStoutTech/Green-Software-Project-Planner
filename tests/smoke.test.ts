@@ -26,3 +26,12 @@ test("the Pages workflow publishes dist on push to main", () => {
 test("a .nojekyll file is published so assets are served", () => {
   assert.ok(readFileSync("public/.nojekyll", "utf8") !== undefined);
 });
+
+test("the footer is rendered once and kept across re-renders", () => {
+  // Rebuilding the footer would detach the Warming Watch iframe and restart its
+  // navigation on every interaction, so render() must move the existing node.
+  const main = readFileSync("src/main.ts", "utf8");
+  assert.match(main, /const FOOTER_HTML = `<footer class="page-footer">/);
+  assert.doesNotMatch(main, /app\.innerHTML\s*=/);
+  assert.match(main, /app\.insertBefore\(next\.content, footer\)/);
+});
