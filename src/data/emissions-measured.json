@@ -1,19 +1,23 @@
 {
-  "measuredAt": "2026-12-04T19:29:54.676Z",
+  "measuredAt": "2026-12-04T19:54:04.335Z",
   "assets": [
     {
-      "path": "assets/index-bRZACagW.js",
-      "gzippedBytes": 42977
+      "path": "assets/index-KziyMpRH.js",
+      "gzippedBytes": 42978
     },
     {
       "path": "assets/index-Bd9iwXe7.css",
       "gzippedBytes": 4282
     },
     {
+      "path": "warming-stripes-los-angeles.svg",
+      "gzippedBytes": 902
+    },
+    {
       "path": "index.html",
-      "gzippedBytes": 533
+      "gzippedBytes": 534
     }
   ],
-  "totalGzippedBytes": 47792,
-  "requestCount": 3
+  "totalGzippedBytes": 48696,
+  "requestCount": 4
 }

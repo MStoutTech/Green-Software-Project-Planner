@@ -30,7 +30,7 @@ The grid-aware bar shows an approximate local grid level, with automatic and man
 
 ### Emissions ticker
 
-The small ticker cycles through estimated page-transfer, energy, and emissions statistics. Build measurements locally with `npm run emissions`; the ticker labels estimates and displays values that have not yet been measured.
+The small ticker cycles through page-transfer, energy, and emissions estimates. Transfer and request counts are based on the built HTML, JavaScript, CSS, and SVG assets, not measurements of actual visits; caching and network compression can differ. Energy is estimated from transfer, and carbon remains unmeasured until a sourced grid intensity is available.
 
 ### Resource sheets
 
@@ -89,7 +89,7 @@ To refresh `src/data/emissions-measured.json`, run:
 npm run emissions
 ```
 
-This command builds the site first, then measures the generated assets and writes the results to the JSON file.
+This command builds the site first, then measures the generated assets and writes the results to the JSON file. Run `npm run build` again to include the new figures in the deployed site. The values describe that build, not live traffic or hosting emissions.
 
 ## Packages / Dependencies
 

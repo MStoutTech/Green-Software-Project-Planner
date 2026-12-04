@@ -22,7 +22,7 @@ try {
 }
 
 const assets = files
-  .filter((file) => [".js", ".mjs", ".css", ".html"].includes(extname(file).toLowerCase()))
+  .filter((file) => [".js", ".mjs", ".css", ".html", ".svg"].includes(extname(file).toLowerCase()))
   .map((file) => ({
     path: relative(dist, file).replace(/\\/g, "/"),
     gzippedBytes: gzipSync(readFileSync(file)).length,
