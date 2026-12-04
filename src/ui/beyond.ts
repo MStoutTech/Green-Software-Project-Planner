@@ -7,14 +7,14 @@ function renderGroups(groups: ResourceGroup[]): string {
 }
 
 export function renderBeyond(beyond: BeyondSheet[]): string {
-  return `<section class="beyond" aria-labelledby="beyond-title"><h2 id="beyond-title">Beyond the board</h2><p>More resources for sustainable software projects.</p>${beyond.map((sheet) => {
+  return `<section class="beyond" aria-labelledby="beyond-title"><h2 id="beyond-title">Beyond the board</h2><p>Explore more guidance on making software sustainable.</p>${beyond.map((sheet) => {
     const count = sheet.groups.reduce((total, group) => total + group.resources.length, 0);
     return `<details class="dropdown dropdown--sheet" data-dropdown="sheet-${escapeHtml(sheet.sheet)}"><summary><span class="dropdown-label">${escapeHtml(sheet.sheet)}</span><span class="dropdown-count">${count}</span><svg class="chevron" aria-hidden="true" width="16" height="16"><use href="#icon-arrow-right"></use></svg></summary><div class="dropdown-body"><div class="dropdown-inner">${renderGroups(sheet.groups)}</div></div></details>`;
   }).join("")}</section>`;
 }
 
-const WARMING_STRIPES = `<iframe src="https://www.warmingwatch.com/embed/stripes/?place=city-los-angeles" title="Warming stripes: Los Angeles – Warming Watch" width="100%" height="200" style="border:0" loading="lazy"></iframe>`;
+const WARMING_STRIPES = (baseUrl: string) => `<li class="footer-stripes"><figure><img src="${escapeHtml(baseUrl)}warming-stripes-los-angeles.svg" alt="Warming stripes for Los Angeles, showing annual temperatures from 1950 through 2025."><figcaption><span class="footer-stripes-title">Warming stripes</span><span>Los Angeles, United States · 1950–2025</span><span class="footer-stripes-source">Copernicus ERA5 via World Bank CCKP · concept: Ed Hawkins · <a href="https://www.warmingwatch.com/" target="_blank" rel="noopener noreferrer">Warming Watch</a></span></figcaption></figure></li>`;
 
-export function renderStretch(tools: StretchTool[]): string {
-  return `<div class="footer-checks"><h2 id="stretch-title">Website Flair</h2><ul aria-label="Website flair checks">${tools.map((tool) => `<li><a class="stretch-link" href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(tool.name)}</span><span class="stretch-tells">${escapeHtml(tool.tells)}</span></a></li>`).join("")}</ul>${WARMING_STRIPES}</div>`;
+export function renderStretch(tools: StretchTool[], baseUrl: string): string {
+  return `<div class="footer-checks"><h2 id="stretch-title">Website Flair</h2><ul aria-label="Website flair">${tools.map((tool) => `<li><a class="stretch-link" href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer"><span>${escapeHtml(tool.name)}</span><span class="stretch-tells">${escapeHtml(tool.tells)}</span></a></li>`).join("")}${WARMING_STRIPES(baseUrl)}</ul></div>`;
 }

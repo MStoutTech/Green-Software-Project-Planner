@@ -3,3 +3,9 @@ dist/
 *.local
 .vibewise/
 .superpowers/
+.agents/
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/deploy.yml
+docs/superpowers/

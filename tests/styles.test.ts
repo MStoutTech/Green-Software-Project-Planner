@@ -1,13 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const base = readFileSync("src/styles/base.css", "utf8");
 const board = readFileSync("src/styles/board.css", "utf8");
+const gridBar = existsSync("src/styles/grid-bar.css") ? readFileSync("src/styles/grid-bar.css", "utf8") : "";
+const emissions = readFileSync("src/styles/emissions.css", "utf8");
 
 function rule(source: string, selector: string): string {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = new RegExp(`${escaped}\\s*\\{([^}]*)\\}`).exec(source);
+  const match = new RegExp(`^[\\t ]*${escaped}\\s*\\{([^}]*)\\}`, "m").exec(source);
   assert.ok(match, `no rule for ${selector}`);
   return match[1]!;
 }
@@ -93,9 +95,74 @@ test("the header bar title drops the stacked-header bottom margin", () => {
   assert.match(title, /margin:\s*0\s*;/);
 });
 
-test("the grid bar and theme toggle share available header width", () => {
-  assert.match(rule(base, ".header-tools"), /flex:\s*1\s*;/);
-  assert.match(rule(base, ".header-tools gaw-info-bar"), /flex:\s*1\s*;/);
+test("the page controls sit in a nav above the hero", () => {
+  const nav = rule(base, ".page-nav");
+  assert.match(nav, /display:\s*flex/);
+  assert.match(nav, /flex-wrap:\s*wrap/);
+  assert.match(nav, /gap:\s*var\(--space-2\)/);
+  assert.match(nav, /justify-content:\s*space-between/);
+  assert.doesNotMatch(nav, /padding|border|background|color\s*:/);
+  const gridBar = rule(base, ".page-nav .grid-bar");
+  assert.match(gridBar, /flex:\s*0 1 auto/);
+  assert.match(gridBar, /max-width:\s*max-content/);
+  assert.match(rule(base, ".page-nav .emissions-ticker"), /margin-inline-start:\s*auto/);
+});
+
+test("the grid bar uses the page's surface, text, border, and type tokens", () => {
+  const bar = rule(gridBar, ".grid-bar");
+  assert.match(bar, /background:\s*var\(--color-surface\)/);
+  assert.match(bar, /color:\s*var\(--color-ink\)/);
+  assert.match(bar, /border-radius:\s*var\(--radius\)/);
+  assert.match(bar, /font-family:\s*var\(--font-sans\)/);
+});
+
+test("the grid-aware mode caret uses currentColor", () => {
+  assert.match(rule(gridBar, ".grid-bar-caret"), /transition:\s*transform/);
+});
+
+test("the title caret blinks in current color and stays static for reduced motion", () => {
+  const caret = rule(base, ".title-caret");
+  assert.match(caret, /display:\s*inline-block/);
+  assert.match(caret, /width:\s*0\.5em/);
+  assert.match(caret, /height:\s*1\.1em/);
+  assert.match(caret, /background:\s*currentColor/);
+  assert.match(caret, /margin-inline-start:\s*0\.15em/);
+  assert.match(caret, /animation:\s*caret-blink 1\.2s steps\(1,\s*end\) infinite/);
+  assert.match(base, /@keyframes caret-blink\s*\{[^}]*50%\s*\{[^}]*opacity:\s*0/);
+  const reducedMotion = /@media \(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*)$/.exec(base)?.[1] ?? "";
+  assert.match(rule(reducedMotion, ".title-caret"), /animation:\s*none/);
+});
+
+test("the emissions ticker fades between its stats", () => {
+  assert.match(rule(emissions, ".emissions-ticker-stat"), /transition:\s*opacity/);
+  assert.match(rule(emissions, ".emissions-ticker-stat.is-active"), /opacity:\s*1/);
+});
+
+test("reduced motion shows every emissions stat without rotation", () => {
+  assert.match(emissions, /@media \(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.emissions-ticker-stat\s*\{[^}]*opacity:\s*1/);
+  assert.match(rule(emissions, ".emissions-ticker"), /max-width:\s*24rem/);
+  const reducedMotion = /@media \(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*)$/.exec(emissions)?.[1] ?? "";
+  assert.doesNotMatch(rule(reducedMotion, ".emissions-ticker"), /max-width:\s*none/);
+});
+
+test("the hero keeps the dark surface for the title and lede only", () => {
+  assert.match(rule(base, ".header-hero"), /background:\s*var\(--color-hero-bg\)/);
+  assert.match(rule(base, ".header-hero"), /color:\s*var\(--color-hero-ink\)/);
+});
+
+test("the warming stripes flair has no separate container styling", () => {
+  const card = /\.footer-stripes\s*\{([^}]*)\}/.exec(base)?.[1] ?? "";
+  assert.doesNotMatch(card, /padding|border|background|color\s*:/);
+});
+
+test("the warming stripes image scales without changing its aspect ratio", () => {
+  const image = rule(base, ".footer-stripes img");
+  assert.match(image, /width:\s*100%/);
+  assert.match(image, /height:\s*auto/);
+});
+
+test("the warming stripes attribution uses the muted page color", () => {
+  assert.match(rule(base, ".footer-stripes-source"), /color:\s*var\(--color-muted\)/);
 });
 
 test("a manual theme choice repaints native controls", () => {

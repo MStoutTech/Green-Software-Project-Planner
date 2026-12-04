@@ -1,0 +1,148 @@
+.grid-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+}
+
+.grid-bar-info,
+.grid-bar-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.grid-bar-info {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+}
+
+.grid-bar-info svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.grid-bar-dot {
+  flex: 0 0 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--grid-bar-level);
+}
+
+.grid-bar[data-level="low"] {
+  --grid-bar-level: #86ca7a;
+}
+
+.grid-bar[data-level="moderate"] {
+  --grid-bar-level: #eca75d;
+}
+
+.grid-bar[data-level="high"] {
+  --grid-bar-level: #e4a08a;
+}
+
+.grid-bar-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.grid-bar-toggle {
+  padding: var(--space-1) var(--space-2);
+  white-space: nowrap;
+}
+
+.grid-bar-caret {
+  width: 0.75rem;
+  height: 0.75rem;
+  transition: transform 150ms ease;
+}
+
+.grid-bar-toggle[aria-expanded="true"] .grid-bar-caret {
+  transform: rotate(180deg);
+}
+
+.grid-bar-menu,
+.grid-bar-popover {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  z-index: 2;
+  padding: var(--space-2);
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 18%);
+}
+
+.grid-bar-menu[hidden],
+.grid-bar-popover[hidden] {
+  display: none;
+}
+
+.grid-bar-menu {
+  inset-inline-end: 0;
+  display: grid;
+  min-width: 10rem;
+  gap: var(--space-1);
+}
+
+.grid-bar-menu-label {
+  padding: var(--space-1) var(--space-2) 0;
+  color: var(--color-muted);
+}
+
+.grid-bar-menu button {
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.grid-bar-menu button[aria-pressed="true"] {
+  background: var(--color-accent-soft);
+}
+
+.grid-bar-menu button:hover {
+  background: var(--color-accent-soft);
+}
+
+.grid-bar-popover {
+  inset-inline-start: 0;
+  width: min(26rem, calc(100vw - 2rem));
+  line-height: 1.5;
+}
+
+.grid-bar-popover a {
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.grid-bar :is(button, a):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

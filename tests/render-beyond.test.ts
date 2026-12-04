@@ -6,6 +6,7 @@ import { STRETCH_TOOLS } from "../src/data/stretch.ts";
 import type { BeyondSheet } from "../src/types.ts";
 
 const beyond = JSON.parse(readFileSync("src/data/resources.json", "utf8")).beyond as BeyondSheet[];
+const BASE_URL = "/Green-Software-Project-Planner/";
 
 test("beyond renders one dropdown per sheet", () => {
   const html = renderBeyond(beyond);
@@ -40,13 +41,13 @@ test("beyond renders no heading element for an ungrouped list", () => {
 });
 
 test("stretch renders as footer content, not a bordered section", () => {
-  const html = renderStretch(STRETCH_TOOLS);
+  const html = renderStretch(STRETCH_TOOLS, BASE_URL);
   assert.match(html, /^<div class="footer-checks">/);
   assert.doesNotMatch(html, /<section/);
 });
 
 test("stretch lists every tool as an external link", () => {
-  const html = renderStretch(STRETCH_TOOLS);
+  const html = renderStretch(STRETCH_TOOLS, BASE_URL);
   assert.equal((html.match(/class="stretch-link"/g) ?? []).length, 9);
   for (const tag of html.match(/<a [^>]*>/g) ?? []) {
     assert.match(tag, /rel="noopener noreferrer"/);
@@ -55,7 +56,7 @@ test("stretch lists every tool as an external link", () => {
 });
 
 test("stretch is headed Website Flair with no subtitle", () => {
-  const html = renderStretch(STRETCH_TOOLS);
+  const html = renderStretch(STRETCH_TOOLS, BASE_URL);
   assert.match(html, /<h2 id="stretch-title">Website Flair<\/h2>/);
   assert.doesNotMatch(html, /<p>/);
   assert.doesNotMatch(html, /optional/i);
@@ -68,16 +69,22 @@ test("Branch and Warming Watch are no longer listed as tools", () => {
   assert.ok(!names.includes("Warming Watch"));
 });
 
-test("the Warming Watch stripes embed replaces the Warming Watch link", () => {
-  const html = renderStretch(STRETCH_TOOLS);
-  assert.match(html, /<iframe src="https:\/\/www\.warmingwatch\.com\/embed\/stripes\/\?place=city-los-angeles"/);
-  assert.match(html, /title="Warming stripes: Los Angeles – Warming Watch"/);
-  assert.match(html, /loading="lazy"/);
-  assert.equal((html.match(/<iframe/g) ?? []).length, 1);
+test("the warming stripes card uses an accessible local SVG in the flair grid", () => {
+  const html = renderStretch(STRETCH_TOOLS, BASE_URL);
+  assert.doesNotMatch(html, /<iframe/);
+  assert.match(html, /<ul aria-label="Website flair">[\s\S]*<li class="footer-stripes">[\s\S]*<figure/);
+  assert.match(html, /<img src="\/Green-Software-Project-Planner\/warming-stripes-los-angeles\.svg" alt="[^"]+"/);
+  assert.match(html, /<figcaption>[\s\S]*Los Angeles[\s\S]*1950–2025[\s\S]*Copernicus ERA5 via World Bank CCKP[\s\S]*Warming Watch/);
+});
+
+test("the warming stripes SVG retains the artwork aspect ratio without its footer", () => {
+  const svg = readFileSync("public/warming-stripes-los-angeles.svg", "utf8");
+  assert.match(svg, /viewBox="0 0 1600 336"/);
+  assert.match(svg, /width="1600" height="336"/);
 });
 
 test("stretch escapes tool names and descriptions", () => {
-  const html = renderStretch([{ name: "<b>", url: "https://example.com", tells: "a & b" }]);
+  const html = renderStretch([{ name: "<b>", url: "https://example.com", tells: "a & b" }], BASE_URL);
   assert.match(html, /&lt;b&gt;/);
   assert.match(html, /a &amp; b/);
 });

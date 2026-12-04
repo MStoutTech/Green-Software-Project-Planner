@@ -31,6 +31,6 @@ test("intake carries the attribute subtitle under its heading", () => {
   const html = renderIntake(DEFAULT_STATE);
   assert.match(
     html,
-    /<h2 id="intake-title">[^<]*<\/h2><p class="section-subtitle">Select applicable project attributes to update project checklist<\/p>(?=<fieldset>)/,
+    /<h2 id="intake-title">[^<]*<\/h2><p class="section-subtitle">Choose the project attributes that apply to update its checklist\.<\/p>(?=<fieldset>)/,
   );
 });

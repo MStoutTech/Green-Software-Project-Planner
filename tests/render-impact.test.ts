@@ -10,7 +10,7 @@ test("impact names the methodology in its heading", () => {
 
 test("impact says nothing is checked yet when the list is empty", () => {
   const html = renderImpact(estimate([]), 0);
-  assert.match(html, /Nothing checked yet/);
+  assert.match(html, /No items checked/);
 });
 
 test("impact reports the checked count with correct pluralisation", () => {
@@ -76,8 +76,8 @@ test("impact announces updates politely", () => {
 test("impact explains what a band is, in plain language", () => {
   const html = renderImpact(estimate([]), 0);
   assert.match(html, /class="methodology"/);
-  assert.match(html, /low and a high guess/i);
-  assert.match(html, /written by a person, not measured/i);
+  assert.match(html, /low and high estimates/i);
+  assert.match(html, /A person chose both values; they were not measured in your project/i);
 });
 
 test("static methodology is outside the polite live region", () => {
@@ -91,15 +91,15 @@ test("static methodology is outside the polite live region", () => {
 
 test("impact explains why the bands differ per category", () => {
   const html = renderImpact(estimate([]), 0);
-  assert.match(html, /the work you never do/i);
+  assert.match(html, /work you never do/i);
   assert.match(html, /25% to 100%/);
   assert.match(html, /5% to 25%/);
 });
 
 test("impact explains that savings multiply rather than add", () => {
   const html = renderImpact(estimate([]), 0);
-  assert.match(html, /do not add up/i);
-  assert.match(html, /multiply/i);
+  assert.match(html, /do not equal 100%/i);
+  assert.match(html, /savings multiply/i);
 });
 
 test("impact names the confidence thresholds it actually uses", () => {

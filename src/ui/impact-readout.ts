@@ -20,11 +20,11 @@ const categories: ReductionCategory[] = ["data", "compute", "running", "energy",
 const guidelinesUrl = "https://www.w3.org/TR/web-sustainability-guidelines/";
 
 const CATEGORY_HELP: Record<ReductionCategory, string> = {
-  data: "Bytes moved between the browser and your servers. Measure it in the browser devtools Network panel: reload the page, read the total transfer size, then compare before and after the change.",
-  compute: "Processor and GPU work spent per request. Measure it as CPU seconds per request with a profiler, or compare the same benchmark run before and after.",
-  running: "How long servers, jobs and pipelines stay switched on. Measure it as instance hours or job duration from your billing or scheduler logs.",
-  energy: "How carbon-heavy the electricity is where the work runs. Measure it with a grid carbon-intensity feed for that region at that hour, not with a yearly average.",
-  avoided: "Work you removed instead of making it cheaper: a request never sent, a job never run, a feature never built. Measure it by counting the removed calls or jobs.",
+  data: "Data transferred between the browser and your servers. Measure it in the browser's Network panel: reload the page, note the total transfer size, and compare before and after your change.",
+  compute: "CPU and GPU work for each request. Measure it as CPU seconds per request with a profiler, or compare the same benchmark before and after your change.",
+  running: "Time that servers, jobs, and pipelines are switched on. Measure it in instance hours or job duration using billing or scheduler logs.",
+  energy: "The carbon intensity of electricity where your software runs. Measure it with a regional grid carbon-intensity feed for that hour; yearly averages can hide changes.",
+  avoided: "Work removed entirely, such as a request never sent, a job never run, or a feature never built. Measure it by counting the calls or jobs you eliminated.",
 };
 
 function percentage(value: number): number {
@@ -62,21 +62,21 @@ function renderMethodology(): string {
   const avoided = CATEGORY_BANDS.avoided;
   const data = CATEGORY_BANDS.data;
   return `<div class="methodology"><h3>How these numbers are made</h3><dl>`
-    + `<dt>What a band is</dt><dd>Each item carries a low and a high guess at how much it could move a metric. Both numbers were written by a person, not measured from your project. They are a starting point for a conversation, not a result.</dd>`
-    + `<dt>Why the bands differ</dt><dd>Removing work entirely (${avoided.low}% to ${avoided.high}%) can save far more than making the same work smaller (${data.low}% to ${data.high}%), because the cheapest work is the work you never do.</dd>`
-    + `<dt>Why savings do not add up</dt><dd>Two 50% savings do not make 100%. They multiply, because the second saving applies only to what is left. That is why the total stays below 100% however many boxes you tick.</dd>`
-    + `<dt>How confidence is decided</dt><dd>Confidence comes from measurement coverage, not from how many boxes are ticked. Coverage is the combined band of the items that measure something. At ${high}% or more coverage the estimate is high confidence, at ${medium}% or more it is medium, above zero it is low, and with no measurement at all it is unverified. Ticking many unmeasured items raises the estimate but not the confidence.</dd>`
+    + `<dt>What a band is</dt><dd>Each item has low and high estimates for its possible effect on a metric. A person chose both values; they were not measured in your project. Use them to start a discussion, not as results.</dd>`
+    + `<dt>Why the bands differ</dt><dd>Removing work entirely (${avoided.low}% to ${avoided.high}%) can save more than making that work smaller (${data.low}% to ${data.high}%). Work you never do uses no resources.</dd>`
+    + `<dt>Why savings do not add up</dt><dd>Two 50% savings do not equal 100%. Savings multiply: the second applies to what remains after the first. The total therefore stays below 100%, no matter how many boxes you check.</dd>`
+    + `<dt>How confidence is decided</dt><dd>Confidence reflects measurement coverage. Coverage combines the bands for items that measure something. At ${high}% or higher, confidence is high; at ${medium}% or higher, it is medium; any coverage above zero is low; without measurements, it is unverified. Checking unmeasured items can raise the estimate, but not confidence.</dd>`
     + `</dl></div>`;
 }
 
 export function renderImpact(result: Estimate, checkedCount: number): string {
   const noReduction = result.headline.low === 0 && result.headline.high === 0;
   const headline = checkedCount === 0
-    ? "<p>Nothing checked yet. Check an item to see its estimated effect.</p>"
+    ? "<p>No items checked. Check an item to see its estimated effect.</p>"
     : noReduction
-      ? `<p class="headline"><span class="confidence confidence--${result.confidence}">${CONFIDENCE_LABELS[result.confidence]}</span> No reduction yet — the checked items measure or verify, they do not lower a metric.</p>`
+      ? `<p class="headline"><span class="confidence confidence--${result.confidence}">${CONFIDENCE_LABELS[result.confidence]}</span> No reduction yet. These items help measure or verify metrics; they do not reduce them directly.</p>`
       : `<p class="headline"><output class="headline-value">${percentage(result.headline.low)}% to ${percentage(result.headline.high)}%</output> <span class="confidence confidence--${result.confidence}">${CONFIDENCE_LABELS[result.confidence]}</span> illustrative estimate, not a measurement</p>`;
   const breakdown = categories.map((category) => renderCategory(category, result)).join("");
 
-  return `<aside class="impact"><h2>Estimated change methodology</h2>${renderMethodology()}<div class="impact-live" aria-live="polite">${headline}<p class="checked-count">${checkedCount} item${checkedCount === 1 ? "" : "s"} checked</p><dl class="breakdown">${breakdown}</dl></div><p class="disclaimer">These are illustrative estimates from authored bands, not a measurement of your project. A sustainability claim needs a date, the guidelines title with its URI, and the list of criteria met. Partial improvement is not evidence of total sustainability. <a href="${guidelinesUrl}" target="_blank" rel="noopener noreferrer">Web Sustainability Guidelines</a></p></aside>`;
+  return `<aside class="impact"><h2>Estimated change methodology</h2>${renderMethodology()}<div class="impact-live" aria-live="polite">${headline}<p class="checked-count">${checkedCount} item${checkedCount === 1 ? "" : "s"} checked</p><dl class="breakdown">${breakdown}</dl></div><p class="disclaimer">These authored bands are illustrative estimates, not a measurement of your project. For a sustainability claim, include a date, the Web Sustainability Guidelines title and URI, and the criteria you met. A partial improvement alone does not establish that the system is sustainable. <a href="${guidelinesUrl}" target="_blank" rel="noopener noreferrer">Web Sustainability Guidelines</a></p></aside>`;
 }

@@ -1,19 +1,19 @@
 {
-  "measuredAt": "2026-12-04T00:45:27.050Z",
+  "measuredAt": "2026-12-04T19:29:54.676Z",
   "assets": [
     {
-      "path": "assets/index-CCf3H_3T.js",
-      "gzippedBytes": 57403
+      "path": "assets/index-bRZACagW.js",
+      "gzippedBytes": 42977
     },
     {
-      "path": "assets/index-CfO7QYD7.css",
-      "gzippedBytes": 3733
+      "path": "assets/index-Bd9iwXe7.css",
+      "gzippedBytes": 4282
     },
     {
       "path": "index.html",
-      "gzippedBytes": 537
+      "gzippedBytes": 533
     }
   ],
-  "totalGzippedBytes": 61673,
+  "totalGzippedBytes": 47792,
   "requestCount": 3
 }
